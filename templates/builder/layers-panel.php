@@ -25,4 +25,5 @@ if (!defined('ABSPATH')) {
     <div id="zappoppop-layers-list">
         <!-- Dynamically rendered and sortable layer items -->
     </div>
+    <div id="zappoppop-layers-resize" class="zappoppop-layers-resize-grip" role="separator" aria-orientation="horizontal" tabindex="0" title="<?php esc_attr_e('Drag to Resize Layers Panel (double-click to reset)', 'zappoppop'); ?>" aria-label="<?php esc_attr_e('Resize Layers Panel', 'zappoppop'); ?>"></div>
 </div>

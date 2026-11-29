@@ -55,6 +55,8 @@ class ZapPopPop_Front_Display {
         wp_enqueue_script('zappoppop-front-scale-js', ZAPPOPPOP_URL . 'public/js/front/front-scale.js', ['zappoppop-front-js'], $asset_version, true);
         wp_enqueue_script('zappoppop-front-pickers-js', ZAPPOPPOP_URL . 'public/js/front/front-pickers.js', ['zappoppop-front-js'], $asset_version, true); /* ZAPPOPPOP_FRONT_PICKERS_V1 */
         wp_enqueue_script('zappoppop-front-tracking-js', ZAPPOPPOP_URL . 'public/js/front/front-tracking.js', ['jquery', 'zappoppop-front-js'], $asset_version, true);
+        wp_enqueue_script('zappoppop-front-elements-js', ZAPPOPPOP_URL . 'public/js/front/front-elements.js', ['jquery', 'zappoppop-front-js'], $asset_version, true); /* ZAPPOPPOP_GAMIFIX: gamification module (wheel/scratch/countdown) was never enqueued on the frontend */
+        wp_add_inline_script('zappoppop-front-elements-js', 'jQuery(function(){ if (window.ZapPopPopFront && window.ZapPopPopFront.Elements && window.ZapPopPopFront.Elements.init) { try { window.ZapPopPopFront.Elements.init(); } catch (e) {} } });');
 
         ZapPopPop_Libraries::enqueue_frontend_libraries();
         do_action('zappoppop_front_enqueue');

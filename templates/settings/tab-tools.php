@@ -38,7 +38,7 @@ $db_version         = get_option('zappoppop_db_version', defined('ZAPPOPPOP_VERS
             <th scope="row"><?php esc_html_e('Uninstall Data Removal', 'zappoppop'); ?></th>
             <td>
                 <label>
-                    <input type="checkbox" name="settings[clean_on_uninstall]" value="1" <?php checked($clean_on_uninstall); ?>>
+                    <input type="checkbox" class="zpp-tgl" name="settings[clean_on_uninstall]" value="1" <?php checked($clean_on_uninstall); ?>>
                     <span style="color:#b91c1c;font-weight:600;"><?php esc_html_e('Purge all database tables and settings upon plugin deletion', 'zappoppop'); ?></span>
                 </label>
                 <p class="description"><?php esc_html_e('Warning: If enabled, deleting the plugin will permanently drop campaigns, submissions, and analytics tables.', 'zappoppop'); ?></p>

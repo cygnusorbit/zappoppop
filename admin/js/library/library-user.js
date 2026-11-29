@@ -42,6 +42,21 @@
             });
         });
 
+        /* ZAPPOPPOP_PRESET_HIDE: restore every deleted bundled template */
+        $(document).on('click', '.zappoppop-restore-presets', function (e) {
+            e.preventDefault();
+            var v = vars();
+            $.ajax({
+                url: v.ajax_url, type: 'POST', dataType: 'json',
+                data: { action: 'zappoppop_template_restore_presets', nonce: v.nonce },
+                success: function (res) {
+                    if (res && res.success) { window.location.reload(); }
+                    else { window.alert((res && res.data && res.data.message) || wp.i18n.__('Restore failed.', 'zappoppop')); }
+                },
+                error: function () { window.alert(wp.i18n.__('Server error.', 'zappoppop')); }
+            });
+        });
+
         $(document).on('click', '.zappoppop-usertpl-del', function (e) {
             e.preventDefault();
             if (!window.confirm(wp.i18n.__('Delete this template? Popups already created from it are not affected.', 'zappoppop'))) { return; }

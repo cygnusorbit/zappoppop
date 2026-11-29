@@ -97,6 +97,23 @@
         $('#zappoppop-lc-msg').hide();
     }
 
+    /* ZPP_CAT_ANCHOR_SAVE: keep the URL anchor (#slug) in step with the saved category list. */
+    function anchorAfterSave(sent, saved) {
+        var cur = String(window.location.hash || '').replace(/^#/, ''), target = cur, i, exists = false, newest = '';
+        try { cur = decodeURIComponent(cur); target = cur; } catch (er) {}
+        if (!sent || !saved) { return; }
+        for (i = 0; i < sent.length && i < saved.length; i++) {
+            if (!sent[i].orig && saved[i] && saved[i].slug) { newest = saved[i].slug; }
+            if (cur && sent[i].orig === cur && saved[i] && saved[i].slug) { target = saved[i].slug; }
+        }
+        if (newest) { target = newest; }
+        for (i = 0; i < saved.length; i++) { if (saved[i].slug === target) { exists = true; } }
+        if (!exists || target === 'all') { target = ''; }
+        var url = window.location.pathname + window.location.search + (target ? '#' + encodeURIComponent(target) : '');
+        try { if (window.history && window.history.replaceState) { window.history.replaceState(null, '', url); return; } } catch (er2) {}
+        window.location.hash = target;
+    }
+
     function save() {
         var cats = collect(), v = vars(), $b = $('#zappoppop-lc-save'), seenSlug = {}, k;
         for (k = 0; k < cats.length; k++) {
@@ -112,6 +129,7 @@
             success: function (res) {
                 if (res && res.success) {
                     msg('Saved. Reloading...', true);
+                    anchorAfterSave(cats, res.data && res.data.cats);
                     window.location.reload();
                 } else {
                     msg((res && res.data && res.data.message) || 'Save failed.', false);

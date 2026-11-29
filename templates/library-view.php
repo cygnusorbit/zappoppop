@@ -23,6 +23,7 @@ if (is_array($zappoppop_user_tpls)) {
             'bg_preview'  => 'linear-gradient(135deg, #00a32a, #0f172a)',
             'image'       => isset($ut['image']) ? $ut['image'] : '',
             'user'        => true,
+            'added'       => isset($ut['created']) ? (int) $ut['created'] : 0, /* ZPP_NEW_USER */
             'config'      => [
                 'meta'     => ['width' => isset($ut['width']) ? (int) $ut['width'] : 640, 'height' => isset($ut['height']) ? (int) $ut['height'] : 400, 'bg_mode' => 'solid', 'bg_color' => '#ffffff'],
                 'triggers' => new stdClass(),
@@ -46,6 +47,7 @@ foreach (ZapPopPop_Library_Presets::all() as $zappoppop_pt) {
         'bg_preview'  => 'linear-gradient(135deg, #2563eb, #0f172a)',
         'image'       => $zappoppop_pt['image'],
         'preset'      => true,
+        'added'       => isset($zappoppop_pt['added']) ? (int) $zappoppop_pt['added'] : 0, /* ZPP_NEW_PRESET */
         'tier'        => isset($zappoppop_pt['tier']) ? $zappoppop_pt['tier'] : 'free',
         'badge'       => isset($zappoppop_pt['badge']) ? $zappoppop_pt['badge'] : null,
         'no_download' => !empty($zappoppop_pt['no_download']),
@@ -73,6 +75,15 @@ foreach ($templates as $zappoppop_i => $zappoppop_t) {
 <div class="wrap zappoppop-dash zappoppop-library-wrap">
     <!-- Catalog Header Toolbar & Category Filters -->
     <?php include ZAPPOPPOP_PATH . 'templates/library/header.php'; ?>
+    <?php $zappoppop_hidden_n = count(ZapPopPop_Library_Presets::hidden()); /* ZAPPOPPOP_PRESET_HIDE */
+    if ($zappoppop_hidden_n > 0) : ?>
+        <p class="zappoppop-restore-wrap" style="margin:8px 0 12px;font-size:12px;color:#64748b;">
+            <?php /* translators: %d: number of deleted templates */ printf(esc_html(_n('%d deleted template.', '%d deleted templates.', $zappoppop_hidden_n, 'zappoppop')), (int) $zappoppop_hidden_n); ?>
+            <a href="#" class="zappoppop-restore-presets" style="font-weight:600;"><?php esc_html_e('Restore', 'zappoppop'); ?></a>
+        </p>
+    <?php endif; ?>
+
+    <?php do_action('zappoppop_library_ai_slot'); /* ZPP_AI_LIB_SLOT: Generate with AI (Pro card, or the dismissible Pro hint in core) */ ?>
 
     <!-- Responsive Template Cards Grid -->
     <?php $zappoppop_pg_pos = 'top'; include ZAPPOPPOP_PATH . 'templates/library/pager.php'; ?>

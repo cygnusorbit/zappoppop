@@ -489,6 +489,7 @@
             var self = this;
             var $container = $('#zappoppop-canvas-tabs-container');
             if ($container.length === 0) return;
+            var $zppAiBtn = $container.children('.zappoppop-hdr-ctl').detach(); /* ZPP_BLD_AI_KEEP: add-on header controls (.zappoppop-hdr-ctl) survive the tab rebuild */
             $container.empty();
 
             var canvasKeys = Object.keys(this.state.canvases).map(Number).sort(function(a, b) { return a - b; });
@@ -522,6 +523,7 @@
 
             var $addBtn = $('<button type="button" id="zappoppop-add-canvas-btn" class="zappoppop-canvas-add-btn" title="Add Canvas">+</button>');
             $container.append($addBtn);
+            if ($zppAiBtn.length) { $container.append($zppAiBtn); }
         },
 
         bindCanvasTabs: function() {

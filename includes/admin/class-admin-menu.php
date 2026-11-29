@@ -122,6 +122,7 @@ class ZapPopPop_Admin_Menu {
             'zappoppop-theme',
             'zappoppop-extend',
             'zappoppop-tools',
+            'zappoppop-ai', /* ZPP_MENU_AI_ABOVE_SETTINGS */
             'zappoppop-settings',
         ];
         $filtered = apply_filters('zappoppop_menu_order', $order);

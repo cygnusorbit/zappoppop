@@ -76,8 +76,9 @@ html body #zappoppop-settings-drawer .zappoppop-toggle-switch.is-active .zappopp
     background-color: var(--zpp-builder-accent-color) !important;
 }
 
-/* Plain check-marks drawn as slide-toggles */
-html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch {
+/* Plain check-marks drawn as slide-toggles (Popup Settings drawer + Layer Settings drawer) ZPP_INSP_SWITCH */
+html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch,
+html body #zappoppop-inspector-drawer input[type="checkbox"].zpp-switch {
     -webkit-appearance: none !important;
     -moz-appearance: none !important;
     appearance: none !important;
@@ -104,7 +105,8 @@ html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch {
     -webkit-transition: none;
     transition: none;
 }
-html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch::before {
+html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch::before,
+html body #zappoppop-inspector-drawer input[type="checkbox"].zpp-switch::before {
     content: "" !important;
     display: block !important;
     position: absolute !important;
@@ -121,17 +123,21 @@ html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch::before {
     -webkit-transition: -webkit-transform .15s ease;
     transition: transform .15s ease;
 }
-html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch:checked {
+html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch:checked,
+html body #zappoppop-inspector-drawer input[type="checkbox"].zpp-switch:checked {
     background-color: var(--zpp-builder-accent-color) !important;
 }
-html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch:checked::before {
+html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch:checked::before,
+html body #zappoppop-inspector-drawer input[type="checkbox"].zpp-switch:checked::before {
     -webkit-transform: translateX(16px) !important;
     transform: translateX(16px) !important;
 }
-html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch:focus-visible {
+html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch:focus-visible,
+html body #zappoppop-inspector-drawer input[type="checkbox"].zpp-switch:focus-visible {
     box-shadow: 0 0 0 2px var(--zpp-builder-accent-color) !important;
 }
-html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch:disabled {
+html body #zappoppop-settings-drawer input[type="checkbox"].zpp-switch:disabled,
+html body #zappoppop-inspector-drawer input[type="checkbox"].zpp-switch:disabled {
     opacity: .5;
     cursor: not-allowed;
 }

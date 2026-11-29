@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
  * Accepts a raw popup export, or {"template": {...meta}, "data": {...export}}.
  */
 class ZapPopPop_Library_Presets {
-    const MAX_FILES = 100;
+    const MAX_FILES = 300;
     const MAX_BYTES = 1572864;
 
     public static function dir() {
@@ -44,6 +44,37 @@ class ZapPopPop_Library_Presets {
         }
         if ($out['text'] === '') { $out['hide'] = true; }
         return $out;
+    }
+
+    /* ZPP_TITLE_CATEGORY: group (text before " - " in the title, lower case) => category slug. Filter: zappoppop_library_title_category_map */
+    public static function title_category_map() {
+        $g = array(
+            'ecommerce'    => array('sales', 'ecommerce', 'black friday'),
+            'lead-gen'     => array('high opt-in', 'webinar', 'saas'),
+            'business'     => array('car dealer', 'online course', 'dental', 'hotel', 'insurance', 'law firm', 'pet store', 'restaurant', 'spa', 'travel', 'bakery', 'real estate', 'nonprofit'),
+            'fashion'      => array('fashion', 'activewear', 'bridal', 'denim', 'sustainable fashion', 'luxury', 'jewellery', "kids' fashion", 'sneakers', 'streetwear'),
+            'festive'      => array('christmas', 'chinese new year', 'halloween', 'new year', 'hari raya', "valentine's"),
+            'gaming'       => array('retro arcade', 'esports', 'shooter', 'mobile game', 'horror', 'racing', 'rpg', 'space game', 'streamer', 'sandbox'),
+            'sports'       => array('badminton', 'basketball', 'boxing', 'cycling', 'football', 'golf', 'youth sports', 'running', 'sports', 'swimming', 'fitness'),
+            'scenes'       => array('scene', 'fantasy film'),
+            'feedback'     => array('survey', 'feedback'),
+        );
+        $map = array();
+        foreach ($g as $slug => $names) { foreach ($names as $n) { $map[$n] = $slug; } }
+        $map = apply_filters('zappoppop_library_title_category_map', $map);
+        return is_array($map) ? $map : array();
+    }
+
+    /** Category slug for a title such as "Sales - Flash Sale 40% Off", or '' when no group matches. */
+    public static function category_for_title($title) {
+        $title = (string) $title;
+        if (!preg_match('/^(.+?)\s+[-\x{2013}\x{2014}]\s+/u', $title, $m)) { return ''; }
+        $key = function_exists('mb_strtolower') ? mb_strtolower(trim($m[1]), 'UTF-8') : strtolower(trim($m[1]));
+        $key = str_replace(array("\xE2\x80\x99", "\xE2\x80\x98"), "'", $key);
+        $map = self::title_category_map();
+        if (!isset($map[$key])) { return ''; }
+        $slug = sanitize_key((string) $map[$key]);
+        return $slug;
     }
 
     /** @return array id => template (same shape as saved user templates, plus 'preset' => true) */
@@ -147,10 +178,20 @@ class ZapPopPop_Library_Presets {
             $img = ($img !== '' && strpos($img, '..') === false) ? esc_url_raw($img) : '';
 
             $cat = isset($meta['category']) ? sanitize_key((string) $meta['category']) : '';
+            if ($cat === '' || $cat === 'custom' || $cat === 'premade') { /* ZPP_TITLE_CATEGORY_USE */
+                $zappoppop_tc = self::category_for_title($title);
+                if ($zappoppop_tc !== '') { $cat = $zappoppop_tc; }
+            }
             /* template.json "template": {"hide_download": true} (or {"download": false}) hides the Download button */
             $no_dl = false;
             if (isset($meta['hide_download'])) { $no_dl = filter_var($meta['hide_download'], FILTER_VALIDATE_BOOLEAN); }
             elseif (isset($meta['download'])) { $no_dl = !filter_var($meta['download'], FILTER_VALIDATE_BOOLEAN); }
+            /* ZPP_NEW_ADDED: optional template.json "added" (YYYY-MM-DD or unix time) drives the Library "New" badge */
+            $added = 0;
+            if (isset($meta['added']) && (is_string($meta['added']) || is_int($meta['added']))) {
+                $added = is_numeric($meta['added']) ? (int) $meta['added'] : (int) strtotime(sanitize_text_field((string) $meta['added']) . ' 00:00:00 UTC');
+                if ($added < 0) { $added = 0; }
+            }
             $id  = 'preset-' . $slug;
             if (isset($cache[$id])) { continue; }
             $cache[$id] = array(
@@ -166,12 +207,37 @@ class ZapPopPop_Library_Presets {
                 'elements'    => $thumb,
                 'data'        => (string) $json,
                 'preset'      => true,
+                'added'       => $added, /* ZPP_NEW_ADDED_KEY */
                 'no_download' => $no_dl,
                 'tier'        => ($root['source'] === 'pro' || (isset($meta['tier']) && $meta['tier'] === 'pro')) ? 'pro' : 'free',
                 'source'      => $root['source'],
                 'badge'       => self::badge(($root['source'] === 'pro' || (isset($meta['tier']) && $meta['tier'] === 'pro')) ? 'pro' : 'free', $meta),
             );
         }
+        /* ZAPPOPPOP_PRESET_HIDE: templates the admin deleted are hidden (plugin files are never removed) */
+        foreach (self::hidden() as $zappoppop_hid) { unset($cache[$zappoppop_hid]); }
         return $cache;
+    }
+
+    const HIDDEN_OPT = 'zappoppop_hidden_presets';
+
+    /** @return string[] ids of bundled templates the admin deleted */
+    public static function hidden() {
+        $h = get_option(self::HIDDEN_OPT, array());
+        if (!is_array($h)) { return array(); }
+        $out = array();
+        foreach ($h as $id) { $id = sanitize_key((string) $id); if ($id !== '' && strpos($id, 'preset-') === 0) { $out[] = $id; } }
+        return array_values(array_unique($out));
+    }
+
+    public static function hide($id) {
+        $id = sanitize_key((string) $id);
+        if ($id === '' || strpos($id, 'preset-') !== 0) { return false; }
+        $h = self::hidden(); $h[] = $id;
+        return update_option(self::HIDDEN_OPT, array_values(array_unique($h)), false);
+    }
+
+    public static function restore_all() {
+        return delete_option(self::HIDDEN_OPT);
     }
 }

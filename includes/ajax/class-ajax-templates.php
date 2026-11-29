@@ -18,6 +18,7 @@ class ZapPopPop_Ajax_Templates {
         add_action('wp_ajax_zappoppop_template_save', array($this, 'save'));
         add_action('wp_ajax_zappoppop_template_use', array($this, 'use_template'));
         add_action('wp_ajax_zappoppop_template_delete', array($this, 'delete'));
+        add_action('wp_ajax_zappoppop_template_restore_presets', array($this, 'restore_presets'));
         add_action('wp_ajax_zappoppop_template_download', array($this, 'download'));
         add_action('wp_ajax_zappoppop_template_get', array($this, 'get_one'));
         add_action('wp_ajax_zappoppop_template_update', array($this, 'update_info'));
@@ -242,6 +243,13 @@ class ZapPopPop_Ajax_Templates {
 
         $this->guard();
         $id  = isset($_POST['id']) ? sanitize_key(wp_unslash($_POST['id'])) : '';
+        if (strpos($id, 'preset-') === 0) { /* ZAPPOPPOP_PRESET_HIDE: bundled template -> hide it, keep the plugin files */
+            if (!class_exists('ZapPopPop_Library_Presets')) { require_once ZAPPOPPOP_PATH . 'includes/class-zappoppop-library-presets.php'; }
+            $zappoppop_presets = ZapPopPop_Library_Presets::all();
+            if (!isset($zappoppop_presets[$id])) { wp_send_json_error(array('message' => __('Template not found.', 'zappoppop'))); }
+            ZapPopPop_Library_Presets::hide($id);
+            wp_send_json_success(array('message' => __('Template deleted.', 'zappoppop')));
+        }
         $all = $this->all();
         if ($id === '' || !isset($all[$id])) {
             wp_send_json_error(array('message' => __('Template not found.', 'zappoppop')));
@@ -249,6 +257,14 @@ class ZapPopPop_Ajax_Templates {
         unset($all[$id]);
         update_option(self::OPT, $all, false);
         wp_send_json_success(array('message' => __('Template deleted.', 'zappoppop')));
+    }
+
+    /** Bring back every deleted bundled template. */
+    public function restore_presets() {
+        $this->guard();
+        if (!class_exists('ZapPopPop_Library_Presets')) { require_once ZAPPOPPOP_PATH . 'includes/class-zappoppop-library-presets.php'; }
+        ZapPopPop_Library_Presets::restore_all();
+        wp_send_json_success(array('message' => __('Templates restored.', 'zappoppop')));
     }
 
     /** Stage a saved template so the real frontend renderer can show it (admins only). */
@@ -356,10 +372,28 @@ class ZapPopPop_Ajax_Templates {
         if (empty($al)) { delete_option(self::ALIAS_OPT); } else { update_option(self::ALIAS_OPT, $al, false); }
     }
 
+    /* ZPP_TITLE_CATS_BUILTIN: categories that the title-based grouping of bundled templates lands in */
+    public static function title_categories() {
+        return array(
+            array('slug' => 'business', 'label' => __('Business & Services', 'zappoppop')),
+            array('slug' => 'fashion',  'label' => __('Fashion & Retail', 'zappoppop')),
+            array('slug' => 'festive',  'label' => __('Festive & Seasonal', 'zappoppop')),
+            array('slug' => 'gaming',   'label' => __('Gaming & Esports', 'zappoppop')),
+            array('slug' => 'sports',   'label' => __('Sports & Fitness', 'zappoppop')),
+            array('slug' => 'scenes',   'label' => __('Scenes & Fantasy', 'zappoppop')),
+        );
+    }
+
     public static function default_categories() {
         return array(
             array('slug' => 'lead-gen',     'label' => __('Lead Generation', 'zappoppop')),
             array('slug' => 'ecommerce',    'label' => __('E-Commerce & Coupons', 'zappoppop')),
+            array('slug' => 'business',     'label' => __('Business & Services', 'zappoppop')),
+            array('slug' => 'fashion',      'label' => __('Fashion & Retail', 'zappoppop')),
+            array('slug' => 'festive',      'label' => __('Festive & Seasonal', 'zappoppop')),
+            array('slug' => 'gaming',       'label' => __('Gaming & Esports', 'zappoppop')),
+            array('slug' => 'sports',       'label' => __('Sports & Fitness', 'zappoppop')),
+            array('slug' => 'scenes',       'label' => __('Scenes & Fantasy', 'zappoppop')),
             array('slug' => 'gamified',     'label' => __('Gamified & Interactive', 'zappoppop')),
             array('slug' => 'feedback',     'label' => __('Surveys & Feedback', 'zappoppop')),
             array('slug' => 'announcement', 'label' => __('Announcements', 'zappoppop')),
@@ -379,6 +413,20 @@ class ZapPopPop_Ajax_Templates {
             if (!is_array($r) || empty($r['slug']) || !isset($r['label']) || $r['label'] === '') { continue; }
             if ($r['slug'] === 'custom') { $has_custom = true; }
             $out[] = array('slug' => (string) $r['slug'], 'label' => (string) $r['label']);
+        }
+        /* ZPP_TITLE_CATS_MERGE: one-time, add the new built-in categories to a list saved before they existed (later deletes stick) */
+        if ((int) get_option('zappoppop_library_cats_v', 0) < 2 && is_admin()) {
+            $have = array();
+            foreach ($out as $r) { $have[$r['slug']] = 1; }
+            $add = array();
+            foreach (self::title_categories() as $r) { if (!isset($have[$r['slug']])) { $add[] = $r; } }
+            if ($add) {
+                $head = array(); $tail = array();
+                foreach ($out as $r) { if ($r['slug'] === 'custom') { $tail[] = $r; } else { $head[] = $r; } }
+                $out = array_merge($head, $add, $tail);
+                update_option(self::CATS_OPT, $out, false);
+            }
+            update_option('zappoppop_library_cats_v', 2, false);
         }
         if (!$has_custom) {
             $out[] = array('slug' => 'custom', 'label' => __('My Templates', 'zappoppop'));

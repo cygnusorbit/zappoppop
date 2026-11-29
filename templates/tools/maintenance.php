@@ -14,8 +14,8 @@ if (!defined('ABSPATH')) {
         <div class="zpp-tools-panel">
             <h4><?php esc_html_e('Restore options', 'zappoppop'); ?></h4>
             <p class="zpp-tools-help"><?php esc_html_e('Applied the next time you restore a backup above. Original embed UIDs are kept unless they already exist.', 'zappoppop'); ?></p>
-            <label class="zpp-tools-check"><input type="checkbox" id="zappoppop-import-dryrun"> <?php esc_html_e('Preview only (dry run, nothing is written)', 'zappoppop'); ?></label>
-            <label class="zpp-tools-check"><input type="checkbox" id="zappoppop-import-settings"> <?php esc_html_e('Also restore plugin settings and theme', 'zappoppop'); ?></label>
+            <label class="zpp-tools-check"><input type="checkbox" class="zpp-tgl" id="zappoppop-import-dryrun"> <?php esc_html_e('Preview only (dry run, nothing is written)', 'zappoppop'); ?></label>
+            <label class="zpp-tools-check"><input type="checkbox" class="zpp-tgl" id="zappoppop-import-settings"> <?php esc_html_e('Also restore plugin settings and theme', 'zappoppop'); ?></label>
         </div>
 
         <div class="zpp-tools-panel">

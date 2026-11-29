@@ -115,6 +115,8 @@ class ZapPopPop_Admin_Assets {
             wp_enqueue_style('zappoppop-builder-save-menu-css', ZAPPOPPOP_URL . 'admin/css/builder/save-menu.css', ['zappoppop-builder-save-template-css'], file_exists($zappoppop_sm_css) ? (string) filemtime($zappoppop_sm_css) : self::ver());
             $zappoppop_ts_bld = ZAPPOPPOP_PATH . 'admin/css/library/theme-sync-modals.css';
             wp_enqueue_style('zappoppop-builder-theme-modals-css', ZAPPOPPOP_URL . 'admin/css/library/theme-sync-modals.css', ['zappoppop-builder-save-template-css'], file_exists($zappoppop_ts_bld) ? (string) filemtime($zappoppop_ts_bld) : self::ver());
+            $zappoppop_hc_css = ZAPPOPPOP_PATH . 'admin/css/builder/header-controls.css';
+            wp_enqueue_style('zappoppop-builder-hdr-ctl-css', ZAPPOPPOP_URL . 'admin/css/builder/header-controls.css', ['zappoppop-builder-css'], file_exists($zappoppop_hc_css) ? (string) filemtime($zappoppop_hc_css) : self::ver()); /* ZPP_HDR_CTL */
             $zappoppop_ap_css = ZAPPOPPOP_PATH . 'admin/css/zappoppop-alpha-picker.css';
             $zappoppop_ap_js  = ZAPPOPPOP_PATH . 'admin/js/zappoppop-alpha-picker.js';
             wp_enqueue_style('zappoppop-alpha-picker-css', ZAPPOPPOP_URL . 'admin/css/zappoppop-alpha-picker.css', ['zappoppop-builder-css'], file_exists($zappoppop_ap_css) ? (string) filemtime($zappoppop_ap_css) : self::ver());
@@ -179,6 +181,9 @@ class ZapPopPop_Admin_Assets {
             wp_enqueue_script('zappoppop-builder-layer-factory-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-layer-factory.js', ['zappoppop-builder-core-js'], self::ver(), true); /* ZPP_LAYER_FACTORY */
             wp_enqueue_script('zappoppop-builder-canvas-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-canvas.js', ['jquery', 'jquery-ui-draggable', 'jquery-ui-resizable', 'zappoppop-builder-core-js', 'jquery-ui-droppable', 'zappoppop-builder-spawn-place-js', 'zappoppop-builder-layer-factory-js'], self::ver(), true);
             wp_enqueue_script('zappoppop-builder-layers-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-layers.js', ['jquery', 'jquery-ui-sortable', 'zappoppop-builder-core-js'], self::ver(), true);
+            wp_enqueue_script('zappoppop-builder-layers-resize-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-layers-resize.js', ['jquery', 'zappoppop-builder-layers-js'], self::ver(), true); /* ZPP_LAYERS_RESIZE */
+            $zappoppop_lr_css = ZAPPOPPOP_PATH . 'admin/css/builder/layers-resize.css';
+            wp_enqueue_style('zappoppop-builder-layers-resize-css', ZAPPOPPOP_URL . 'admin/css/builder/layers-resize.css', ['zappoppop-builder-css'], file_exists($zappoppop_lr_css) ? (string) filemtime($zappoppop_lr_css) : self::ver());
             wp_enqueue_script('zappoppop-style-toggles-js', ZAPPOPPOP_URL . 'admin/js/builder/registry/registry-style-toggles.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-canvas-js'], self::ver(), true);
             wp_enqueue_script('zappoppop-style-stable-js', ZAPPOPPOP_URL . 'admin/js/builder/registry/registry-style-stable.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-canvas-js'], self::ver(), true);
             wp_enqueue_script('zappoppop-builder-hotkeys-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-hotkeys.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-canvas-js', 'zappoppop-builder-layers-js'], self::ver(), true);
@@ -222,6 +227,7 @@ class ZapPopPop_Admin_Assets {
             wp_enqueue_script('zappoppop-builder-preview-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-preview.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-canvas-js', 'zappoppop-builder-io-js'], self::ver(), true);
             wp_enqueue_media();
             wp_enqueue_script('zappoppop-builder-template-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-template.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-io-js', 'zappoppop-builder-settings-js'], self::ver(), true);
+            wp_enqueue_script('zappoppop-builder-template-drop-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-template-drop.js', ['jquery', 'zappoppop-builder-template-js'], self::ver(), true);
             wp_enqueue_script('zappoppop-builder-save-menu-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-save-menu.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-io-js'], self::ver(), true);
             wp_enqueue_script('zappoppop-builder-save-state-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-save-state.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-io-js', 'zappoppop-builder-settings-js'], self::ver(), true);
             wp_enqueue_script('zappoppop-builder-mode-sync-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-mode-sync.js', ['jquery', 'zappoppop-builder-core-js'], self::ver(), true);

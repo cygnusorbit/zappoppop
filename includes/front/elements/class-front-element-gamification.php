@@ -9,9 +9,6 @@ class ZapPopPop_Front_Element_Gamification {
         ZapPopPop_Front_Element_Registry::register('rating', [__CLASS__, 'render_rating']);
         ZapPopPop_Front_Element_Registry::register('slider', [__CLASS__, 'render_slider']);
         ZapPopPop_Front_Element_Registry::register('signature', [__CLASS__, 'render_signature']);
-        ZapPopPop_Front_Element_Registry::register('wheel', [__CLASS__, 'render_wheel']);
-        ZapPopPop_Front_Element_Registry::register('scratch', [__CLASS__, 'render_scratch']);
-        ZapPopPop_Front_Element_Registry::register('countdown', [__CLASS__, 'render_countdown']);
         ZapPopPop_Front_Element_Registry::register('progress', [__CLASS__, 'render_progress']);
     }
 
@@ -67,49 +64,6 @@ class ZapPopPop_Front_Element_Gamification {
             $color,
             $label,
             esc_attr($field)
-        );
-    }
-
-    public static function render_wheel(array $el, array $config = []) {
-        $slices = !empty($el['slices']) ? esc_attr($el['slices']) : '10% OFF, FREE SHIPPING, 25% OFF, JACKPOT';
-        $btn = !empty($el['btnText']) ? esc_html($el['btnText']) : esc_html__('SPIN TO WIN!', 'zappoppop');
-        $win_msg = !empty($el['winMsg']) ? esc_attr($el['winMsg']) : 'Congratulations! You won {prize}!';
-
-        return sprintf(
-            '<div class="zappoppop-front-wheel-wrap" data-slices="%1$s" data-winmsg="%2$s" style="width:100%%;height:100%%;position:relative;border-radius:50%%;overflow:hidden;"><canvas class="zappoppop-wheel-canvas" style="width:100%%;height:100%%;display:block;border-radius:50%%;"></canvas><button type="button" class="zappoppop-wheel-spin-btn" style="position:absolute;top:50%%;left:50%%;transform:translate(-50%%,-50%%);border-radius:50%%;width:42%%;height:42%%;background:#ffffff;border:none;box-shadow:0 2px 6px rgba(0,0,0,0.25);font-size:10px;font-weight:700;color:#0f172a;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;line-height:1.1;">%3$s</button><div style="position:absolute;top:0;left:50%%;transform:translateX(-50%%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:14px solid #0f172a;z-index:3;"></div></div>',
-            $slices,
-            $win_msg,
-            $btn
-        );
-    }
-
-    public static function render_scratch(array $el, array $config = []) {
-        $prize = !empty($el['prizeText']) ? esc_html($el['prizeText']) : (!empty($el['content']) ? esc_html($el['content']) : 'YOU WON 25% OFF!');
-        $foil = !empty($el['foilColor']) ? esc_attr($el['foilColor']) : '#94a3b8';
-        $reveal = !empty($el['revealPct']) ? intval($el['revealPct']) : 45;
-
-        return sprintf(
-            '<div class="zappoppop-front-scratch-wrap" data-foil="%1$s" data-reveal="%2$d" style="width:100%%;height:100%%;position:relative;border-radius:inherit;overflow:hidden;box-shadow:inset 0 0 10px rgba(0,0,0,0.15);"><div class="zappoppop-scratch-secret" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-weight:700;color:#0f172a;font-size:13px;line-height:1.2;">%3$s</div><canvas class="zappoppop-scratch-canvas" style="position:absolute;inset:0;width:100%%;height:100%%;display:block;cursor:crosshair;"></canvas></div>',
-            $foil,
-            $reveal,
-            $prize
-        );
-    }
-
-    public static function render_countdown(array $el, array $config = []) {
-        $sec = !empty($el['countdownSeconds']) ? intval($el['countdownSeconds']) : 900;
-        $action = !empty($el['expireAction']) ? esc_attr($el['expireAction']) : 'none';
-        $redirect = !empty($el['redirectUrl']) ? esc_url($el['redirectUrl']) : '';
-        $m = floor($sec / 60);
-        $s = $sec % 60;
-        $time_str = sprintf('%02d : %02d', $m, $s);
-
-        return sprintf(
-            '<div class="zappoppop-front-countdown" data-seconds="%1$d" data-action="%2$s" data-redirect="%3$s" style="width:100%%;height:100%%;border-radius:inherit;background:inherit;color:inherit;display:flex;align-items:center;justify-content:center;gap:8px;font-family:monospace;font-weight:700;font-size:22px;letter-spacing:1px;user-select:none;"><span>⏱</span> <span class="zappoppop-countdown-digits">%4$s</span></div>',
-            $sec,
-            $action,
-            $redirect,
-            $time_str
         );
     }
 

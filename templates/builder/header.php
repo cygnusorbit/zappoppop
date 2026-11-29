@@ -34,6 +34,12 @@ $__zappoppop_tpl_on = !empty($__zappoppop_set['builder_save_template']);
                 <span class="zappoppop-tab-delete-canvas" data-canvas="2" title="<?php esc_attr_e('Delete Canvas', 'zappoppop'); ?>">&times;</span>
             </div>
             <button type="button" id="zappoppop-add-canvas-btn" class="zappoppop-canvas-add-btn" title="<?php esc_attr_e('Add Canvas', 'zappoppop'); ?>">+</button>
+            <?php $zappoppop_ai_on = (bool) apply_filters('zappoppop_builder_ai_unlocked', false); /* ZPP_BLD_AI_SLOT: Pro turns this on; without Pro the button stays static with a PRO label */ ?>
+            <button type="button" class="zappoppop-hdr-ctl<?php echo $zappoppop_ai_on ? '' : ' is-locked'; ?>" id="zpp-aib-open"<?php echo $zappoppop_ai_on ? '' : ' aria-disabled="true" tabindex="-1"'; ?> title="<?php echo esc_attr($zappoppop_ai_on ? __('Generate a new popup with AI', 'zappoppop') : __('Generate with AI is part of ZapPopPop Pro', 'zappoppop')); ?>">
+                <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2l2.2 6.3L20.5 10l-6.3 1.7L12 18l-2.2-6.3L3.5 10l6.3-1.7L12 2zm7 12l1 2.8 2.8 1-2.8 1L19 22l-1-2.8-2.8-1 2.8-1L19 14z"/></svg>
+                <span><?php esc_html_e('Generate with AI', 'zappoppop'); ?></span>
+                <?php if (!$zappoppop_ai_on) : ?><span class="zpp-pro-bullet"><?php esc_html_e('PRO', 'zappoppop'); ?></span><?php endif; ?>
+            </button>
         </div>
     </div>
 

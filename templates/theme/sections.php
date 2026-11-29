@@ -27,7 +27,7 @@ if (!defined('ABSPATH')) {
                 <div class="zpp-theme-field<?php echo $is_wide ? ' is-wide' : ''; ?><?php echo $field['type'] === 'bool' ? ' is-bool' : ''; ?>" data-label="<?php echo esc_attr(strtolower($field['label'] . ' ' . $key)); ?>">
                     <label for="<?php echo esc_attr($id); ?>"><?php echo esc_html($field['label']); ?></label>
                     <?php if ($field['type'] === 'bool') : ?>
-                        <input type="checkbox" id="<?php echo esc_attr($id); ?>" name="<?php echo esc_attr($name); ?>" value="1" data-default="<?php echo (int) $zappoppop_defs[$key]; ?>" <?php checked(!empty($val)); ?>>
+                        <input type="checkbox" class="zpp-tgl" id="<?php echo esc_attr($id); ?>" name="<?php echo esc_attr($name); ?>" value="1" data-default="<?php echo (int) $zappoppop_defs[$key]; ?>" <?php checked(!empty($val)); ?>>
                     <?php elseif ($field['type'] === 'media') :
                         $zappoppop_logo_url = $val ? wp_get_attachment_image_url((int) $val, 'full') : '';
                         $zappoppop_def_logo = ZAPPOPPOP_URL . 'admin/img/logo-temp.svg';

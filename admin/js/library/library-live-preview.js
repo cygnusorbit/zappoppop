@@ -94,6 +94,29 @@
         if (!shown) { $('.zappoppop-library-grid').append('<div id="zappoppop-lib-empty-notice" class="zappoppop-library-empty" style="grid-column:1/-1;padding:24px;text-align:center;color:#64748b;">No templates found.</div>'); }
     }
 
+    /* ZPP_LIB_CAT_ANCHOR: remember the active category in the URL hash so a refresh keeps it (ES5, Chrome/Safari/Firefox/Edge). */
+    function readCatHash() {
+        var h = String(window.location.hash || '').replace(/^#/, '');
+        try { h = decodeURIComponent(h); } catch (er) {}
+        return /^[a-z0-9_-]+$/i.test(h) ? h : '';
+    }
+    function writeCatHash(slug) {
+        var url = window.location.pathname + window.location.search + ((slug && slug !== 'all') ? '#' + encodeURIComponent(slug) : '');
+        try {
+            if (window.history && window.history.replaceState) { window.history.replaceState(null, '', url); return; }
+        } catch (er) {}
+        if (slug && slug !== 'all') { window.location.hash = slug; }
+    }
+    function restoreCatFromHash() {
+        var slug = readCatHash();
+        if (!slug) { return; }
+        var $b = $('.zappoppop-cat-btn').filter(function () { return $(this).attr('data-cat') === slug; }).first();
+        if (!$b.length || $b.hasClass('active')) { return; }
+        $('.zappoppop-cat-btn').removeClass('active');
+        $b.addClass('active');
+        applyFilters();
+    }
+
     $(function () {
         $(document)
             .on('click.zppLp', '.zappoppop-tpl-preview-btn', function (e) { e.preventDefault(); open($(this)); })
@@ -111,7 +134,11 @@
                 $('.zappoppop-cat-btn').removeClass('active');
                 $(this).addClass('active');
                 applyFilters();
+                writeCatHash($(this).attr('data-cat'));
             })
             .on('input.zppLp keyup.zppLp', '#zappoppop-lib-search', applyFilters);
+        /* run after the pager and category scripts have initialised */
+        window.setTimeout(restoreCatFromHash, 60);
+        $(window).on('hashchange.zppLp', restoreCatFromHash);
     });
 })(window, jQuery);

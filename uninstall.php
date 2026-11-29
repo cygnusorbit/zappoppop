@@ -40,6 +40,11 @@ if (!function_exists('zappoppop_uninstall_site')) {
 
         // 2. Remove all options
         delete_option('zappoppop_settings');
+        delete_option('zappoppop_ai_access'); /* ZPP_AI_MCP */
+        delete_option('zappoppop_ai_stats');
+        delete_option('zappoppop_ai_platform'); /* ZPP_AI_PROV */
+        delete_option('zappoppop_ai_keys');
+        delete_metadata('user', 0, 'zappoppop_ai_pro_hint', '', true); /* ZPP_AI_PRO_LABEL */
         delete_option('zappoppop_saved_defaults');
         delete_option('zappoppop_db_version');
         delete_option('zappoppop_cookie_epoch');
@@ -48,6 +53,10 @@ if (!function_exists('zappoppop_uninstall_site')) {
         delete_option('zappoppop_modules_state');
         delete_option('zappoppop_modules_orphans');
         delete_option('zappoppop_modules_seeded');
+        delete_option('zappoppop_hidden_presets');
+        delete_option('zappoppop_library_categories');
+        delete_option('zappoppop_library_cat_aliases');
+        delete_option('zappoppop_library_cats_v');
         delete_option('zappoppop_module_categories');
         delete_option('zappoppop_module_category_map');
         delete_option('zappoppop_module_image_map');

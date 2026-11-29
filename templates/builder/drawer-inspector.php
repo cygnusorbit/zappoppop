@@ -316,35 +316,6 @@ if (!defined('ABSPATH')) exit;
 
                 <!-- LINK / ACTION BUTTON -->
                 <!-- CLOSE BUTTON -->
-                <!-- WHEEL -->
-                <div class="element-panel" id="panel-elem-wheel" style="display:none;">
-                    <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;"><?php esc_html_e('Prize Slices (Comma Separated)', 'zappoppop'); ?></label>
-                    <textarea id="prop-wheel-slices" rows="4" class="widefat" placeholder="<?php esc_attr_e( '10% OFF, FREE SHIPPING, 25% OFF, JACKPOT', 'zappoppop' ); ?>" style="font-size:12px;margin-bottom:8px;"></textarea>
-                    <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;"><?php esc_html_e('Spin Button Label', 'zappoppop'); ?></label>
-                    <input type="text" id="prop-wheel-btn-text" value="SPIN TO WIN!" class="widefat" style="font-size:12px;margin-bottom:8px;">
-                    <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;"><?php esc_html_e('Win Message', 'zappoppop'); ?></label>
-                    <input type="text" id="prop-wheel-win-msg" value="Congratulations! You won {prize}!" class="widefat" style="font-size:12px;">
-                </div>
-                <!-- SCRATCH -->
-                <div class="element-panel" id="panel-elem-scratch" style="display:none;">
-                    <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;"><?php esc_html_e('Secret Winning / Reveal Text', 'zappoppop'); ?></label>
-                    <input type="text" id="prop-scratch-prize" value="YOU WON 25% OFF! USE CODE: WIN25" class="widefat" style="font-size:12px;margin-bottom:8px;">
-                    <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;"><?php esc_html_e('Foil Cover Color', 'zappoppop'); ?></label>
-                    <input type="color" id="prop-scratch-foil" value="#94a3b8" class="widefat" style="height:32px;margin-bottom:8px;">
-                    <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;"><?php esc_html_e('Percent Uncovered to Reveal (10-90%)', 'zappoppop'); ?></label>
-                    <input type="number" id="prop-scratch-pct" min="10" max="90" value="45" class="widefat" style="font-size:12px;">
-                </div>
-                <!-- COUNTDOWN -->
-                <div class="element-panel" id="panel-elem-countdown" style="display:none;">
-                    <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;"><?php esc_html_e('Duration (Seconds)', 'zappoppop'); ?></label>
-                    <input type="number" id="prop-countdown-seconds" value="900" class="widefat" placeholder="<?php esc_attr_e('e.g. 900 for 15 minutes', 'zappoppop'); ?>" style="font-size:12px;margin-bottom:8px;">
-                    <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;"><?php esc_html_e('Action on Expire', 'zappoppop'); ?></label>
-                    <select id="prop-countdown-expire" class="widefat" style="font-size:12px;">
-                        <option value="none"><?php esc_html_e('Stay at 00:00', 'zappoppop'); ?></option>
-                        <option value="close"><?php esc_html_e('Close Popup', 'zappoppop'); ?></option>
-                        <option value="redirect"><?php esc_html_e('Redirect URL', 'zappoppop'); ?></option>
-                    </select>
-                </div>
                 <!-- SIGNATURE -->
                 <div class="element-panel" id="panel-elem-signature" style="display:none;">
                     <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;"><?php esc_html_e('Pen Ink Color', 'zappoppop'); ?></label>
@@ -465,9 +436,6 @@ if (!defined('ABSPATH')) exit;
     <div id="panel-elem-link"></div>
     <div id="panel-elem-video"></div>
     <div id="panel-elem-shape"></div>
-    <div id="panel-elem-wheel"></div>
-    <div id="panel-elem-scratch"></div>
-    <div id="panel-elem-countdown"></div>
     <div id="panel-elem-rating"></div>
     <div id="panel-elem-signature"></div>
     <div id="panel-elem-slider"></div>

@@ -15,12 +15,13 @@
         $('.zappoppop-usertpl-use').each(function () {
             var $use = $(this), id = $use.attr('data-id');
             label($use, wp.i18n.__('Import & Edit', 'zappoppop'));
-            if ($use.closest('.zappoppop-tpl-card').attr('data-preset') === '1') { return; }
-            if (!$use.siblings('.zappoppop-usertpl-edit').length) {
+            var isPreset = $use.closest('.zappoppop-tpl-card').attr('data-preset') === '1'; /* ZAPPOPPOP_PRESET_HIDE: bundled templates get Delete (no Edit) */
+            if (!isPreset && !$use.siblings('.zappoppop-usertpl-edit').length) {
                 $('<button type="button" class="button button-small zappoppop-usertpl-edit"></button>').attr('data-id', id).insertAfter($use);
             }
             if (!$use.siblings('.zappoppop-usertpl-del').length) {
-                $('<button type="button" class="button button-small zappoppop-usertpl-del"></button>').attr('data-id', id).insertAfter($use.siblings('.zappoppop-usertpl-edit').first());
+                var $after = isPreset ? ($use.siblings('.zappoppop-usertpl-dl').length ? $use.siblings('.zappoppop-usertpl-dl').first() : $use) : $use.siblings('.zappoppop-usertpl-edit').first();
+                $('<button type="button" class="button button-small zappoppop-usertpl-del"></button>').attr('data-id', id).insertAfter($after);
             }
             label($use.siblings('.zappoppop-usertpl-edit'), 'Edit');
             label($use.siblings('.zappoppop-usertpl-del'), 'Delete');

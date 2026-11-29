@@ -88,11 +88,11 @@ $range_slider          = (!empty($settings['range_slider']) || !empty($settings[
             <th scope="row"><?php esc_html_e('Font Asset Delivery', 'zappoppop'); ?></th>
             <td>
                 <label style="display:block;margin-bottom:6px;">
-                    <input type="checkbox" name="settings[google_fonts]" value="1" <?php checked($google_fonts); ?>>
+                    <input type="checkbox" class="zpp-tgl" name="settings[google_fonts]" value="1" <?php checked($google_fonts); ?>>
                     <?php esc_html_e('Enqueue Google Fonts stylesheets on public frontend pages', 'zappoppop'); ?>
                 </label>
                 <label style="display:block;">
-                    <input type="checkbox" name="settings[font_awesome]" value="1" <?php checked($font_awesome); ?>>
+                    <input type="checkbox" class="zpp-tgl" name="settings[font_awesome]" value="1" <?php checked($font_awesome); ?>>
                     <?php esc_html_e('Enqueue Font Awesome icon font library for popup icon layers', 'zappoppop'); ?>
                 </label>
             </td>
@@ -110,15 +110,15 @@ $range_slider          = (!empty($settings['range_slider']) || !empty($settings[
                 <fieldset>
                     <legend class="screen-reader-text"><?php esc_html_e('Library Extensions', 'zappoppop'); ?></legend>
                     <label style="display:block;margin-bottom:8px;">
-                        <input type="checkbox" name="settings[air_datepicker]" value="1" <?php checked($air_datepicker); ?>>
+                        <input type="checkbox" class="zpp-tgl" name="settings[air_datepicker]" value="1" <?php checked($air_datepicker); ?>>
                         <strong><?php esc_html_e('Air Datepicker', 'zappoppop'); ?></strong> — <?php esc_html_e('Interactive calendar date and appointment picking controls.', 'zappoppop'); ?>
                     </label>
                     <label style="display:block;margin-bottom:8px;">
-                        <input type="checkbox" name="settings[jquery_mask]" value="1" <?php checked($jquery_mask); ?>>
+                        <input type="checkbox" class="zpp-tgl" name="settings[jquery_mask]" value="1" <?php checked($jquery_mask); ?>>
                         <strong><?php esc_html_e('jQuery Mask', 'zappoppop'); ?></strong> — <?php esc_html_e('Input format masks for phone numbers, postal codes, and currency.', 'zappoppop'); ?>
                     </label>
                     <label style="display:block;margin-bottom:8px;">
-                        <input type="checkbox" name="settings[range_slider]" value="1" <?php checked($range_slider); ?>>
+                        <input type="checkbox" class="zpp-tgl" name="settings[range_slider]" value="1" <?php checked($range_slider); ?>>
                         <strong><?php esc_html_e('Range Slider UI', 'zappoppop'); ?></strong> — <?php esc_html_e('Visual range value sliders for interactive surveys and cost estimators.', 'zappoppop'); ?>
                     </label>
                     <?php do_action('zappoppop_settings_library_extensions', $settings); ?>

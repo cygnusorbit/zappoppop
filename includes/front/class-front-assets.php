@@ -25,10 +25,12 @@ class ZapPopPop_Front_Assets {
         wp_enqueue_script('zappoppop-front-form-js', ZAPPOPPOP_URL . 'public/js/front/front-form.js', ['jquery'], ZAPPOPPOP_VERSION, true);
         wp_enqueue_script('zappoppop-front-triggers-js', ZAPPOPPOP_URL . 'public/js/front/front-triggers.js', ['jquery'], ZAPPOPPOP_VERSION, true);
         wp_enqueue_script('zappoppop-front-tokens-js', ZAPPOPPOP_URL . 'public/js/front/front-tokens.js', ['jquery'], ZAPPOPPOP_VERSION, true);
+        wp_enqueue_script('zappoppop-front-elements-js', ZAPPOPPOP_URL . 'public/js/front/front-elements.js', ['jquery'], ZAPPOPPOP_VERSION, true); /* ZAPPOPPOP_GAMIFIX: Elements module (wheel/scratch/countdown/slider/rating/signature) was never enqueued */
         wp_enqueue_script('zappoppop-front-js', ZAPPOPPOP_URL . (file_exists($zappoppop_root . 'public/js/front/zappoppop-front.js') ? 'public/js/front/zappoppop-front.js' : 'public/js/zappoppop-front.js'), [
             'jquery',
             'zappoppop-front-display-js',
             'zappoppop-front-gamification-js',
+            'zappoppop-front-elements-js',
             'zappoppop-front-logic-js',
             'zappoppop-front-form-js',
             'zappoppop-front-triggers-js',

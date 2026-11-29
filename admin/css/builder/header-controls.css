@@ -1,0 +1,39 @@
+/* ZPP_HDR_CTL: STANDARD for every Builder header control (buttons added by core or add-ons).
+   Usage: <button class="zappoppop-hdr-ctl" title="Bubble text">...</button>. Sizes come from --zpp-ctl-* (toolbar.css HDR-UNIFORM). */
+.zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl {
+    box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    gap: 6px !important; flex: 0 0 auto !important; height: var(--zpp-ctl-h, 32px) !important; min-height: var(--zpp-ctl-h, 32px) !important;
+    margin: 0 0 0 6px !important; padding: 0 var(--zpp-ctl-pad-x, 12px) !important;
+    border: 1px solid var(--zpp-ctl-border, #374151) !important; border-radius: 6px !important;
+    background: var(--zpp-ctl-bg, #1f2937) !important; color: var(--zpp-ctl-text, #f1f5f9) !important;
+    font-family: inherit !important; font-size: 12px !important; font-weight: 600 !important; line-height: 1 !important;
+    white-space: nowrap !important; cursor: pointer !important; transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl span { white-space: nowrap !important; line-height: 1 !important; }
+.zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl svg { flex: none; color: #a78bfa; }
+.zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl:not(.is-locked):not(:disabled):hover {
+    background: var(--zpp-ctl-hover, #374151) !important; border-color: #38bdf8 !important; color: #38bdf8 !important; transform: none !important;
+}
+.zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl:not(.is-locked):not(:disabled):hover svg { color: #38bdf8 !important; }
+.zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl:focus-visible { outline: 2px solid #38bdf8 !important; outline-offset: 1px; }
+/* Locked (feature needs Pro): static, no hover colour; the bubble still explains it. */
+.zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl.is-locked { cursor: default !important; opacity: .8; }
+.zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl.is-locked svg { color: #6b7280; }
+.zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl .zpp-pro-bullet {
+    display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: 999px; background: #ff5722; color: #fff;
+    font-size: 9px; font-weight: 700; line-height: 16px; letter-spacing: .04em;
+}
+/* Builder theme (late cascade): same variables the (+) button follows. */
+html body .zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl,
+html body .zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl:hover,
+html body .zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl:focus,
+html body .zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl:active {
+    background: var(--zpp-builder-field-bg, var(--zpp-ctl-bg, #1f2937)) !important; background-image: none !important;
+    border-color: var(--zpp-builder-field-border, var(--zpp-ctl-border, #374151)) !important;
+    color: var(--zpp-builder-icon-color, var(--zpp-ctl-text, #f1f5f9)) !important;
+}
+html body .zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl:not(.is-locked):not(:disabled):hover,
+html body .zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl:not(.is-locked):focus-visible {
+    border-color: var(--zpp-builder-accent-color, #38bdf8) !important;
+}
+html body .zappoppop-builder-wrap .zappoppop-builder-header .zappoppop-hdr-ctl:not(.is-locked):not(:disabled):hover svg { color: var(--zpp-builder-accent-color, #38bdf8) !important; }

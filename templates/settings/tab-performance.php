@@ -29,7 +29,7 @@ $default_embed_type   = (isset($settings['default_embed_type']) && $settings['de
             <th scope="row"><?php esc_html_e('Popup Preloading', 'zappoppop'); ?></th>
             <td>
                 <label>
-                    <input type="checkbox" name="settings[preload_popups]" value="1" <?php checked($preload_popups); ?>>
+                    <input type="checkbox" class="zpp-tgl" name="settings[preload_popups]" value="1" <?php checked($preload_popups); ?>>
                     <?php esc_html_e('Preload published popup HTML containers in the page footer', 'zappoppop'); ?>
                 </label>
                 <p class="description"><?php esc_html_e('Eliminates network latency on rapid exit-intent or short countdown timers.', 'zappoppop'); ?></p>
@@ -39,7 +39,7 @@ $default_embed_type   = (isset($settings['default_embed_type']) && $settings['de
             <th scope="row"><?php esc_html_e('Trigger Events Preload', 'zappoppop'); ?></th>
             <td>
                 <label>
-                    <input type="checkbox" name="settings[preload_events]" value="1" <?php checked($preload_events); ?>>
+                    <input type="checkbox" class="zpp-tgl" name="settings[preload_events]" value="1" <?php checked($preload_events); ?>>
                     <?php esc_html_e('Arm exit-intent, scroll, and timer event listeners immediately on DOM ready', 'zappoppop'); ?>
                 </label>
             </td>
@@ -48,7 +48,7 @@ $default_embed_type   = (isset($settings['default_embed_type']) && $settings['de
             <th scope="row"><?php esc_html_e('External Web Fonts', 'zappoppop'); ?></th>
             <td>
                 <label>
-                    <input type="checkbox" name="settings[disable_google_fonts]" value="1" <?php checked($disable_google_fonts); ?>>
+                    <input type="checkbox" class="zpp-tgl" name="settings[disable_google_fonts]" value="1" <?php checked($disable_google_fonts); ?>>
                     <?php esc_html_e('Disable external Google Fonts (Enforce local system font fallbacks & GDPR compliance)', 'zappoppop'); ?>
                 </label>
             </td>
@@ -57,7 +57,7 @@ $default_embed_type   = (isset($settings['default_embed_type']) && $settings['de
             <th scope="row"><?php esc_html_e('Inline Minification', 'zappoppop'); ?></th>
             <td>
                 <label>
-                    <input type="checkbox" name="settings[minify_css]" value="1" <?php checked($minify_css); ?>>
+                    <input type="checkbox" class="zpp-tgl" name="settings[minify_css]" value="1" <?php checked($minify_css); ?>>
                     <?php esc_html_e('Minify inline popup styling rules to reduce DOM footprint', 'zappoppop'); ?>
                 </label>
             </td>
@@ -66,7 +66,7 @@ $default_embed_type   = (isset($settings['default_embed_type']) && $settings['de
             <th scope="row"><?php esc_html_e('Asset Cache Invalidation', 'zappoppop'); ?></th>
             <td>
                 <label>
-                    <input type="checkbox" name="settings[cache_busting]" value="1" <?php checked($cache_busting); ?>>
+                    <input type="checkbox" class="zpp-tgl" name="settings[cache_busting]" value="1" <?php checked($cache_busting); ?>>
                     <?php esc_html_e('Append dynamic version stamps to popup asset URLs to bypass proxy caches', 'zappoppop'); ?>
                 </label>
             </td>

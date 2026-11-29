@@ -136,7 +136,7 @@ if (!defined('ABSPATH')) {
             <div class="wpt-grid">
                 <div class="wpt-a-img">
                     <span class="wpt-l"><?php esc_html_e('Popup Image', 'zappoppop'); ?></span>
-                    <div class="wpt-prev" id="zappoppop-tpl-prev" role="button" tabindex="0" title="<?php esc_attr_e('Click to upload', 'zappoppop'); ?>"><?php esc_html_e('Click to upload image', 'zappoppop'); ?></div>
+                    <div class="wpt-prev" id="zappoppop-tpl-prev" role="button" tabindex="0" title="<?php esc_attr_e('Click to upload', 'zappoppop'); ?>"><?php esc_html_e('Click to upload image or drop one here', 'zappoppop'); ?></div>
                     <input type="hidden" id="zappoppop-tpl-image" value="">
                 </div>
                 <div class="wpt-a-btns">
@@ -176,3 +176,5 @@ if (!defined('ABSPATH')) {
         </div>
     </div>
 </div>
+
+<?php do_action('zappoppop_builder_modals_end'); /* ZPP_BLD_AI_MODAL: add-ons print their builder modals here */ ?>

@@ -7,7 +7,8 @@
     /* ZAPPOPPOP_HDR_TIPS: top-header icon buttons + both canvas (+) buttons reuse this bubble; their title is shown verbatim */
     var HDR_SEL = '.zappoppop-builder-header .zappoppop-btn-icon, .zappoppop-builder-header .zappoppop-hdr-icon-btn, '
         + '.zappoppop-builder-header .zappoppop-btn-tool, .zappoppop-builder-header .zappoppop-viewport-btn, '
-        + '.zappoppop-builder-header .zappoppop-save-caret, #zappoppop-add-canvas-btn, #zappoppop-settings-add-canvas-bullet';
+        + '.zappoppop-builder-header .zappoppop-save-caret, #zappoppop-add-canvas-btn, #zappoppop-settings-add-canvas-bullet, '
+        + '.zappoppop-builder-header .zappoppop-hdr-ctl'; /* ZPP_AIB_TIP: standard header control class */
     var SEL = '.zappoppop-ribbon-tool, .zappoppop-ribbon-icon-toggle, #zappoppop-alignment-toolbar .zappoppop-align-btn, ' + HDR_SEL; /* ZAPPOPPOP_RIBBON_ICON_TOGGLES */
 
     function isHdr(btn) {

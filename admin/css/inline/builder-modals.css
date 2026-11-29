@@ -16,6 +16,8 @@
 #zappoppop-modal-save-template .wpt-l{display:block;margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#334155}
 #zappoppop-modal-save-template .wpt-prev{width:100%;height:150px;border:2px dashed #94a3b8;border-radius:8px;background:#eaf0fb center/cover no-repeat;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;text-align:center;padding:8px}
 #zappoppop-modal-save-template .wpt-prev.has-img{border-style:solid;border-color:#cbd5e1;color:transparent}
+#zappoppop-modal-save-template .wpt-prev.is-drop{border-color:#0a6bb5;background-color:#dbeafe;box-shadow:0 0 0 3px rgba(10,107,181,.25);color:#0a6bb5}
+#zappoppop-modal-save-template .wpt-prev.is-busy{opacity:.6;cursor:progress;pointer-events:none}
 #zappoppop-modal-save-template .wpt-btn{display:block;width:100%;height:32px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;text-align:center;line-height:30px;padding:0 10px;margin:0;-webkit-appearance:none;appearance:none}
 #zappoppop-modal-save-template .wpt-btn-blue{background:#0a6bb5 !important;border:1px solid #085a99 !important;color:#fff !important}
 #zappoppop-modal-save-template .wpt-btn-blue:hover{background:#085a99 !important}

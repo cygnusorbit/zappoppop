@@ -34,7 +34,7 @@ $__pg_pin = class_exists('ZapPopPop_Admin_Menu') ? ZapPopPop_Admin_Menu::pinned(
             </span>
             <label class="zpp-pg-hide">
                 <input type="hidden" name="<?php echo esc_attr( $__n ); ?>[hidden]" value="0">
-                <input type="checkbox" class="zpp-pg-hidden-cb" name="<?php echo esc_attr( $__n ); ?>[hidden]" value="1" <?php checked(!empty($__r['hidden'])); ?> <?php disabled($__is_pin); ?>>
+                <input type="checkbox" class="zpp-tgl zpp-pg-hidden-cb" name="<?php echo esc_attr( $__n ); ?>[hidden]" value="1" <?php checked(!empty($__r['hidden'])); ?> <?php disabled($__is_pin); ?>>
                 <?php echo $__is_pin ? esc_html__('Always visible', 'zappoppop') : esc_html__('Hide', 'zappoppop'); ?>
             </label>
             <input type="hidden" class="zpp-pg-order" name="<?php echo esc_attr( $__n ); ?>[order]" value="<?php echo (int) ($__i + 1); ?>">

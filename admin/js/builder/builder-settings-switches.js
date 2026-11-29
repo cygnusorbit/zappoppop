@@ -27,8 +27,7 @@
         }
     }
 
-    function init() {
-        var drawer = document.getElementById('zappoppop-settings-drawer');
+    function watch(drawer) {
         if (!drawer) { return; }
         scan(drawer);
         if (typeof window.MutationObserver === 'function') {
@@ -39,6 +38,12 @@
                 }
             }).observe(drawer, { childList: true, subtree: true });
         }
+    }
+
+    /* ZPP_INSP_SWITCH: Popup Settings drawer + Layer Settings (Inspector) drawer */
+    function init() {
+        watch(document.getElementById('zappoppop-settings-drawer'));
+        watch(document.getElementById('zappoppop-inspector-drawer'));
     }
 
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }

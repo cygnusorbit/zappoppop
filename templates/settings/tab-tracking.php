@@ -15,7 +15,7 @@ $chk = function ($key, $title, $label, $desc = '') use ($t) {
         <th scope="row"><?php echo esc_html($title); ?></th>
         <td>
             <input type="hidden" name="settings[<?php echo esc_attr($key); ?>]" value="0">
-            <label><input type="checkbox" name="settings[<?php echo esc_attr($key); ?>]" value="1" <?php checked(!empty($t($key))); ?>> <?php echo esc_html($label); ?></label>
+            <label><input type="checkbox" class="zpp-tgl" name="settings[<?php echo esc_attr($key); ?>]" value="1" <?php checked(!empty($t($key))); ?>> <?php echo esc_html($label); ?></label>
             <?php if ($desc !== '') : ?><p class="description"><?php echo esc_html($desc); ?></p><?php endif; ?>
         </td>
     </tr>

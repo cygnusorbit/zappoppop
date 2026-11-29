@@ -1,0 +1,8 @@
+/* Popups Library > Generate with AI slot (core hint + Pro card). Matches the Theme / AI & MCP card look via --zpp-* variables. */
+.zappoppop-library-wrap .zpp-ai-slot-card { position: relative; box-sizing: border-box; background: var(--zpp-c-bg-card, #fff); border: var(--zpp-bw, 1px) solid var(--zpp-c-border, #dcdcde); border-radius: var(--zpp-r-card, 3px); box-shadow: var(--zpp-shadow-card, 0 1px 1px rgba(0,0,0,.04)); padding: var(--zpp-p-card, 20px); margin: 0 0 16px; }
+.zappoppop-library-wrap .zpp-ai-slot-card h3 { margin: 0 0 8px; font-family: var(--zpp-font-heading, inherit); font-size: var(--zpp-fs-h2, 15px); font-weight: var(--zpp-fw-heading, 600); color: var(--zpp-c-heading, #1d2327); }
+.zappoppop-library-wrap .zpp-ai-slot-card p { color: var(--zpp-c-muted, #646970); margin: 0 0 12px; }
+.zappoppop-library-wrap .zpp-ai-slot-card a:not(.button) { color: var(--zpp-c-link, #2237c9); }
+.zappoppop-library-wrap .zpp-ai-slot-card .zpp-pro-bullet { display: inline-flex; align-items: center; padding: 0 7px; margin-left: 6px; border-radius: var(--zpp-r-badge, 10px); background: var(--zpp-c-primary, #c1272d); color: var(--zpp-c-primary-text, #fff); font-size: 10px; font-weight: 700; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
+.zappoppop-library-wrap .zpp-ai-pro-dismiss { position: absolute; top: 8px; right: 8px; background: none; border: 0; cursor: pointer; color: var(--zpp-c-muted, #787c82); padding: 2px; line-height: 1; }
+.zappoppop-library-wrap .zpp-ai-pro-dismiss:hover { color: var(--zpp-c-text, #1d2327); }

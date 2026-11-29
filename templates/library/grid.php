@@ -35,7 +35,10 @@ if (!defined('ABSPATH')) {
 
             <!-- Card Body -->
             <div style="padding:16px;flex:1;display:flex;flex-direction:column;">
-                <h3 class="zpp-tpl-title" style="margin:0 0 6px 0;font-size:15px;font-weight:700;color:#1e293b;"><?php echo esc_html($tpl['title']); ?></h3>
+                <h3 class="zpp-tpl-title" style="margin:0 0 6px 0;font-size:15px;font-weight:700;color:#1e293b;"><?php echo esc_html($tpl['title']); ?><?php /* ZPP_NEW_BADGE: shown for 30 days after the template was added (filter zappoppop_library_new_days) */
+                    $zappoppop_new_days = max(0, (int) apply_filters('zappoppop_library_new_days', 30));
+                    $zappoppop_added    = isset($tpl['added']) ? (int) $tpl['added'] : 0;
+                    if ($zappoppop_added > 0 && $zappoppop_new_days > 0 && (time() - $zappoppop_added) <= $zappoppop_new_days * DAY_IN_SECONDS) : ?> <span class="zpp-new-badge"><?php esc_html_e('New', 'zappoppop'); ?></span><?php endif; ?></h3>
                 <p class="zpp-tpl-desc" style="margin:0 0 14px 0;font-size:12px;color:#64748b;line-height:1.4;flex:1;"><?php echo esc_html($tpl['description']); ?></p>
                 
                 <div class="zpp-tpl-foot" style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid #f1f5f9;margin-top:auto;">

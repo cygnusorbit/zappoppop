@@ -41,7 +41,7 @@ $net_more        = max(0, $net_total - count($net_sites));
                         </div>
                         <div class="zpp-theme-field is-wide is-bool">
                             <label for="zpp-net-clean"><?php esc_html_e('Remove data when the plugin is deleted (new sites)', 'zappoppop'); ?></label>
-                            <input type="checkbox" id="zpp-net-clean" name="zappoppop_network[clean_on_uninstall]" value="1" <?php checked(!empty($net_values['clean_on_uninstall'])); ?>>
+                            <input type="checkbox" class="zpp-tgl" id="zpp-net-clean" name="zappoppop_network[clean_on_uninstall]" value="1" <?php checked(!empty($net_values['clean_on_uninstall'])); ?>>
                         </div>
                         <p class="description zpp-theme-field is-wide"><?php esc_html_e('When on, deleting the plugin also drops the tables and settings of those sites, and removes these network settings.', 'zappoppop'); ?></p>
                     </div>

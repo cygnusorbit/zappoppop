@@ -355,3 +355,30 @@ body.zappoppop-admin-themed #zappoppop-lib-preview-modal .lp-bar .button.is-on {
 }
 body.zappoppop-admin-themed a.zappoppop-view-btn.current .count,
 body.zappoppop-admin-themed .zappoppop-subs-tabs button.active small { color: var(--zpp-c-active-text) !important; }
+
+/* ZPP_TGL: the one admin Toggle-Slide look. Add class "zpp-tgl" to a checkbox; the same input is drawn as a slide switch.
+   Uses theme tokens; Chrome, Safari, Firefox, Edge. Beats WordPress core's checkbox + checkmark rules. */
+html body #wpbody-content input[type="checkbox"].zpp-tgl {
+    -webkit-appearance: none; -moz-appearance: none; appearance: none;
+    position: relative; box-sizing: border-box; display: inline-block; vertical-align: middle; flex: 0 0 auto;
+    width: 36px; height: 20px; min-width: 36px; min-height: 20px; margin: 0 8px 0 0;
+    border: 0; border-radius: 20px; background: var(--zpp-c-input-border, #c3c4c7); box-shadow: none;
+    cursor: pointer; outline: 0; -webkit-transition: background-color .15s ease; transition: background-color .15s ease;
+}
+html body #wpbody-content input[type="checkbox"].zpp-tgl::before {
+    content: "" !important; position: absolute !important; top: 3px !important; left: 3px !important; float: none !important;
+    width: 14px !important; height: 14px !important; margin: 0 !important; border-radius: 50% !important; background: #fff !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .3) !important; -webkit-transition: -webkit-transform .15s ease; transition: transform .15s ease;
+}
+html body #wpbody-content input[type="checkbox"].zpp-tgl:checked { background: var(--zpp-c-primary, #2271b1); }
+html body #wpbody-content input[type="checkbox"].zpp-tgl:checked::before { -webkit-transform: translateX(16px); transform: translateX(16px); }
+html body #wpbody-content input[type="checkbox"].zpp-tgl:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--zpp-c-primary, #2271b1); }
+html body #wpbody-content input[type="checkbox"].zpp-tgl:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ZPP_ICO_ROBOT: robot icon for AI & MCP (dashicons has none). Drawn as a mask, so it follows the current text colour. */
+.dashicons.zpp-ico-robot:before {
+    content: "" !important; display: inline-block; width: 20px; height: 20px; vertical-align: top;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M11 2h2v3h5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h5V2zM6 7a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H6zM9 10.5a1.5 1.5 0 1 1 0 3a1.5 1.5 0 0 1 0-3zM15 10.5a1.5 1.5 0 1 1 0 3a1.5 1.5 0 0 1 0-3zM8.5 15h7v1.5h-7V15zM1 11h2v4H1v-4zM21 11h2v4h-2v-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M11 2h2v3h5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h5V2zM6 7a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H6zM9 10.5a1.5 1.5 0 1 1 0 3a1.5 1.5 0 0 1 0-3zM15 10.5a1.5 1.5 0 1 1 0 3a1.5 1.5 0 0 1 0-3zM8.5 15h7v1.5h-7V15zM1 11h2v4H1v-4zM21 11h2v4h-2v-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}

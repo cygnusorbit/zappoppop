@@ -45,6 +45,7 @@ class ZapPopPop_Hooks {
                 'zappoppop_layer_catalogue'         => 'Filters the layer-settings catalogue (tab => entries) before it is cached.',
                 'zappoppop_module_roots'            => 'Extra module folders: list of array(path, url).',
                 'zappoppop_preset_roots'            => 'Extra library template folders: list of array(path, url).',
+                'zappoppop_library_new_days'        => 'Days a Library template keeps its "New" badge (default 30, 0 turns it off).',
                 'zappoppop_render_element'          => 'Renders an element type that core does not handle (escaped HTML).',
                 'zappoppop_builder_payload'         => 'Filters the data passed to the builder JavaScript.',
                 'zappoppop_bar_links'               => 'Filters the dashboard bar links: list of array(page slug, label, dashicon).',
