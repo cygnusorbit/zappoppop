@@ -180,7 +180,7 @@ class ZapPopPop_Ajax_Tools {
         }
 
         /* Companion plugins restore their own data here. A WP_Error rolls the whole import back. */
-        $extra = apply_filters('zappoppop_import_extra', ['campaigns' => 0, 'skipped' => 0], $decoded, $uid_map, (bool) $dry_run);
+        $extra = apply_filters('zappoppop_import_extra', ['campaigns' => 0, 'skipped' => 0], ZapPopPop_Sanitizer::deep($decoded), $uid_map, (bool) $dry_run); /* ZAPPOPPOP_P34_IMPORT_EXTRA */
         if (is_wp_error($extra)) {
             if (!$dry_run) { $wpdb->query('ROLLBACK'); }
             return $extra;

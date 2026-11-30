@@ -367,7 +367,8 @@ html[dir="rtl"] .zappoppop-table-wrap a.zappoppop-view-btn.current::after{left:a
 html[dir="rtl"] .zappoppop-table-wrap .zappoppop-inactive-badge,
 html[dir="rtl"] .zappoppop-table-wrap .zappoppop-active-badge{margin-left:0;margin-right:6px}
 /* inline/submissions-header.css */
-html[dir="rtl"] .zappoppop-subs-popup-tabs .zappoppop-ptab{margin:0 0 -1px 4px}
+html[dir="rtl"] .zappoppop-popup-dd-btn{text-align:right}
+html[dir="rtl"] .zappoppop-popup-dd-panel{left:auto;right:0}
 /* inline/submissions-modal-export.css */
 html[dir="rtl"] #zappoppop-export-modal .wex-item input{margin-left:8px;margin-right:0}
 /* inline/submissions-modal-table-options.css */

@@ -596,18 +596,18 @@ class ZapPopPop_Ajax_Builder {
         }
 
         if (isset($el['hoverBgColor'])) {
-            $clean['hoverBgColor'] = sanitize_text_field($el['hoverBgColor']);
+            $clean['hoverBgColor'] = ZapPopPop_Sanitizer::css_color($el['hoverBgColor']);
             $clean['hoverBg'] = $clean['hoverBgColor'];
         } elseif (isset($el['hoverBg'])) {
-            $clean['hoverBg'] = sanitize_text_field($el['hoverBg']);
+            $clean['hoverBg'] = ZapPopPop_Sanitizer::css_color($el['hoverBg']);
             $clean['hoverBgColor'] = $clean['hoverBg'];
         }
 
         /* ZAPPOPPOP_CLOSE_WHITELIST */
-        if (isset($el['hoverTextColor'])) { $clean['hoverTextColor'] = sanitize_text_field($el['hoverTextColor']); $clean['hoverColor'] = $clean['hoverTextColor']; }
-        elseif (isset($el['hoverColor'])) { $clean['hoverColor'] = sanitize_text_field($el['hoverColor']); $clean['hoverTextColor'] = $clean['hoverColor']; }
-        if (isset($el['hoverBorderColor'])) { $clean['hoverBorderColor'] = sanitize_text_field($el['hoverBorderColor']); $clean['hoverBorder'] = $clean['hoverBorderColor']; }
-        elseif (isset($el['hoverBorder'])) { $clean['hoverBorder'] = sanitize_text_field($el['hoverBorder']); $clean['hoverBorderColor'] = $clean['hoverBorder']; }
+        if (isset($el['hoverTextColor'])) { $clean['hoverTextColor'] = ZapPopPop_Sanitizer::css_color($el['hoverTextColor']); $clean['hoverColor'] = $clean['hoverTextColor']; }
+        elseif (isset($el['hoverColor'])) { $clean['hoverColor'] = ZapPopPop_Sanitizer::css_color($el['hoverColor']); $clean['hoverTextColor'] = $clean['hoverColor']; }
+        if (isset($el['hoverBorderColor'])) { $clean['hoverBorderColor'] = ZapPopPop_Sanitizer::css_color($el['hoverBorderColor']); $clean['hoverBorder'] = $clean['hoverBorderColor']; }
+        elseif (isset($el['hoverBorder'])) { $clean['hoverBorder'] = ZapPopPop_Sanitizer::css_color($el['hoverBorder']); $clean['hoverBorderColor'] = $clean['hoverBorder']; }
         if (isset($el['closeGlyph'])) { $clean['closeGlyph'] = sanitize_text_field($el['closeGlyph']); }
         if (isset($el['iconSize'])) { $clean['iconSize'] = intval($el['iconSize']); }
         if (isset($el['sizePresetApplied'])) { $clean['sizePresetApplied'] = !empty($el['sizePresetApplied']); }

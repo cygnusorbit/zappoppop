@@ -41,11 +41,41 @@ if (!empty($all_popups) || true) {
     }
 }
 ?>
-<div class="zappoppop-subs-popup-tabs" id="zappoppop-subs-popup-tabs" role="tablist" aria-label="<?php echo esc_attr__('Select popup', 'zappoppop'); ?>">
-    <a role="tab" class="zappoppop-ptab<?php echo $sel_uid === '' ? ' active' : ''; ?>" aria-selected="<?php echo $sel_uid === '' ? 'true' : 'false'; ?>" href="<?php echo esc_url($zappoppop_tab_base); ?>"><?php esc_html_e('All popups', 'zappoppop'); ?> <small>(<?php echo (int) $zappoppop_tab_total; ?>)</small></a>
-    <?php foreach ((array) $all_popups as $__p) : $__on = ($sel_uid === $__p->uid); ?>
-        <a role="tab" class="zappoppop-ptab<?php echo $__on ? ' active' : ''; ?>" aria-selected="<?php echo $__on ? 'true' : 'false'; ?>" href="<?php echo esc_url(add_query_arg('popup_uid', rawurlencode($__p->uid), $zappoppop_tab_base)); ?>"><?php echo esc_html($__p->title ? $__p->title : $__p->uid); ?> <small>(<?php echo isset($zappoppop_tab_counts[$__p->uid]) ? (int) $zappoppop_tab_counts[$__p->uid] : 0; ?>)</small></a>
-    <?php endforeach; ?>
+<?php /* ZPP_SUBS_POPUP_DD: popup tabs replaced by a searchable dropdown (default "All popups") */
+$zappoppop_dd_label = __('All popups', 'zappoppop');
+$zappoppop_dd_count = (int) $zappoppop_tab_total;
+foreach ((array) $all_popups as $__p) {
+    if ($sel_uid !== '' && $sel_uid === $__p->uid) {
+        $zappoppop_dd_label = $__p->title ? $__p->title : $__p->uid;
+        $zappoppop_dd_count = isset($zappoppop_tab_counts[$__p->uid]) ? (int) $zappoppop_tab_counts[$__p->uid] : 0;
+    }
+}
+?>
+<div class="zappoppop-popup-dd" id="zappoppop-subs-popup-dd">
+    <button type="button" class="zappoppop-popup-dd-btn" id="zappoppop-popup-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="zappoppop-popup-dd-panel" aria-label="<?php echo esc_attr__('Select popup', 'zappoppop'); ?>">
+        <span class="zappoppop-popup-dd-label"><?php echo esc_html($zappoppop_dd_label); ?></span>
+        <small class="zappoppop-popup-dd-count">(<?php echo (int) $zappoppop_dd_count; ?>)</small>
+        <span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+    </button>
+    <div class="zappoppop-popup-dd-panel" id="zappoppop-popup-dd-panel">
+        <div class="zappoppop-popup-dd-search">
+            <input type="search" id="zappoppop-popup-dd-search" autocomplete="off" placeholder="<?php echo esc_attr__('Search popups...', 'zappoppop'); ?>" aria-label="<?php echo esc_attr__('Search popups', 'zappoppop'); ?>">
+        </div>
+        <ul class="zappoppop-popup-dd-list" role="listbox" aria-label="<?php echo esc_attr__('Select popup', 'zappoppop'); ?>">
+            <li role="option" class="zappoppop-popup-dd-item<?php echo $sel_uid === '' ? ' is-active' : ''; ?>" aria-selected="<?php echo $sel_uid === '' ? 'true' : 'false'; ?>" data-name="<?php echo esc_attr(strtolower(__('All popups', 'zappoppop'))); ?>"><a href="<?php echo esc_url($zappoppop_tab_base); ?>"><span class="n"><?php esc_html_e('All popups', 'zappoppop'); ?></span> <small>(<?php echo (int) $zappoppop_tab_total; ?>)</small></a></li>
+            <?php foreach ((array) $all_popups as $__p) : $__on = ($sel_uid === $__p->uid); $__t = $__p->title ? $__p->title : $__p->uid; ?>
+                <li role="option" class="zappoppop-popup-dd-item<?php echo $__on ? ' is-active' : ''; ?>" aria-selected="<?php echo $__on ? 'true' : 'false'; ?>" data-name="<?php echo esc_attr(strtolower($__t . ' ' . $__p->uid)); ?>"><a href="<?php echo esc_url(add_query_arg('popup_uid', rawurlencode($__p->uid), $zappoppop_tab_base)); ?>"><span class="n"><?php echo esc_html($__t); ?></span> <small>(<?php echo isset($zappoppop_tab_counts[$__p->uid]) ? (int) $zappoppop_tab_counts[$__p->uid] : 0; ?>)</small></a></li>
+            <?php endforeach; ?>
+        </ul>
+        <div class="zappoppop-popup-dd-empty"><?php esc_html_e('No popups found.', 'zappoppop'); ?></div>
+    </div>
+    <?php /* data source for the export modal (popup name lookup); never shown */ ?>
+    <select id="zappoppop-subs-popup-filter" tabindex="-1" aria-hidden="true" style="display:none" data-base="<?php echo esc_url($zappoppop_tab_base); ?>">
+        <option value=""><?php echo esc_html__('All popups', 'zappoppop'); ?></option>
+        <?php foreach ((array) $all_popups as $__p) : ?>
+            <option value="<?php echo esc_attr($__p->uid); ?>" <?php selected($sel_uid, $__p->uid); ?>><?php echo esc_html($__p->title ? $__p->title : $__p->uid); ?></option>
+        <?php endforeach; ?>
+    </select>
 </div>
 <div class="zappoppop-subs-toolbar">
     <div class="zappoppop-subs-tabs" id="zappoppop-subs-tabs">

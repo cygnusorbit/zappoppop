@@ -40,6 +40,7 @@ class ZapPopPop_Admin {
         $this->assets = new ZapPopPop_Admin_Assets();
         new ZapPopPop_Admin_Guide();
         new ZapPopPop_Admin_Ai(); /* ZPP_AI_MCP */
+        new ZapPopPop_Admin_Library_Promo(); /* ZPP_LIB_PROMO */
         if (class_exists('ZapPopPop_Admin_Export')) {
             $this->export = new ZapPopPop_Admin_Export();
         }

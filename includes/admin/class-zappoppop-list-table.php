@@ -535,7 +535,7 @@ class ZapPopPop_List_Table extends WP_List_Table {
         if ($action && in_array($action, ['trash', 'untrash', 'delete', 'publish', 'draft', 'duplicate'], true)) {
             $nonce = !empty($_REQUEST['_wpnonce']) ? sanitize_text_field(wp_unslash($_REQUEST['_wpnonce'])) : '';
             $valid = wp_verify_nonce($nonce, 'bulk-' . $this->_args['plural']) || 
-                     wp_verify_nonce($nonce, 'bulk-popups') || 
+                     wp_verify_nonce($nonce, 'zappoppop-bulk-popups') || 
                      wp_verify_nonce($nonce, 'zappoppop_admin_nonce');
 
             if (!$valid) {

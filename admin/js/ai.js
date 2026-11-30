@@ -174,3 +174,29 @@
     $(window).on('hashchange', function () { show((window.location.hash || '').replace(/^#/, ''), false); });
     show((window.location.hash || '').replace(/^#/, ''), false);
 })(jQuery);
+
+/* ZPP_AI_GUIDE: MCP tab = tool list + method tabs (replaces the old client dropdown) */
+(function ($) {
+    'use strict';
+    var $g = $('#zpp-ai-guide');
+    if (!$g.length) { return; }
+    function clean(k) { return String(k).replace(/[^a-z0-9_-]/gi, ''); }
+    function selectTool(k, remember) {
+        var $b;
+        k = clean(k);
+        $b = $g.find('.zpp-ai-tl-item[data-zpp-tool="' + k + '"]');
+        if (!$b.length) { return; }
+        $g.find('.zpp-ai-tl-item').removeClass('is-active').attr('aria-selected', 'false');
+        $b.addClass('is-active').attr('aria-selected', 'true');
+        $g.find('.zpp-ai-tpane').removeClass('is-active').filter('[data-zpp-tpane="' + k + '"]').addClass('is-active');
+        if (remember) { try { window.localStorage.setItem('zppAiTool', k); } catch (e) { /* storage unavailable */ } }
+    }
+    $g.on('click', '.zpp-ai-tl-item', function () { selectTool($(this).attr('data-zpp-tool'), true); });
+    $g.on('click', '.zpp-ai-mtab', function () {
+        var $t = $(this), i = parseInt($t.attr('data-zpp-method'), 10), $pane = $t.closest('.zpp-ai-tpane');
+        $pane.find('.zpp-ai-mtab').removeClass('is-active').attr('aria-selected', 'false');
+        $t.addClass('is-active').attr('aria-selected', 'true');
+        $pane.find('.zpp-ai-mpane').removeClass('is-active').filter('[data-zpp-mpane="' + (isNaN(i) ? 0 : i) + '"]').addClass('is-active');
+    });
+    try { selectTool(window.localStorage.getItem('zppAiTool') || '', false); } catch (e) { /* first tool stays selected */ }
+})(jQuery);

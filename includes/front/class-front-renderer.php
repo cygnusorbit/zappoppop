@@ -627,6 +627,7 @@ class ZapPopPop_Front_Renderer {
         $hover_bg = !empty($el['hoverBg']) ? $el['hoverBg'] : (!empty($el['btnHoverBg']) ? $el['btnHoverBg'] : (!empty($el['hoverBgColor']) ? $el['hoverBgColor'] : ''));
         $hover_color = !empty($el['hoverColor']) ? $el['hoverColor'] : (!empty($el['btnHoverColor']) ? $el['btnHoverColor'] : (!empty($el['hoverTextColor']) ? $el['hoverTextColor'] : ''));
         $hover_border = !empty($el['hoverBorder']) ? $el['hoverBorder'] : (!empty($el['btnHoverBorder']) ? $el['btnHoverBorder'] : (!empty($el['hoverBorderColor']) ? $el['hoverBorderColor'] : ''));
+        $hover_bg = ZapPopPop_Sanitizer::css_color((string) $hover_bg); $hover_color = ZapPopPop_Sanitizer::css_color((string) $hover_color); $hover_border = ZapPopPop_Sanitizer::css_color((string) $hover_border); /* ZAPPOPPOP_P30_RENDER */
         if (!empty($hover_bg) || !empty($hover_color) || !empty($hover_border)) {
             $hover_rules = '';
             if (!empty($hover_bg)) $hover_rules .= 'background-color: ' . esc_attr($hover_bg) . ' !important;';
@@ -653,6 +654,7 @@ class ZapPopPop_Front_Renderer {
             $hover_bg = !empty($el['hoverBgColor']) ? $el['hoverBgColor'] : (!empty($el['hover_bg_color']) ? $el['hover_bg_color'] : '');
             $hover_color = !empty($el['hoverTextColor']) ? $el['hoverTextColor'] : (!empty($el['hover_text_color']) ? $el['hover_text_color'] : '');
             $hover_border = !empty($el['hoverBorderColor']) ? $el['hoverBorderColor'] : (!empty($el['hover_border_color']) ? $el['hover_border_color'] : '');
+            $hover_bg = ZapPopPop_Sanitizer::css_color((string) $hover_bg); $hover_color = ZapPopPop_Sanitizer::css_color((string) $hover_color); $hover_border = ZapPopPop_Sanitizer::css_color((string) $hover_border);
             if (!empty($hover_bg)) {
                 $wrapper_styles[] = '--zappoppop-hover-bg:' . esc_attr($hover_bg) . ';';
             }
@@ -693,7 +695,7 @@ class ZapPopPop_Front_Renderer {
             'box-sizing:border-box'
         ];
 
-        if (!empty($el['fontFamily']) && $el['fontFamily'] !== 'inherit') $style[] = 'font-family:' . esc_attr($el['fontFamily']);
+        $zpp_ff = (!empty($el['fontFamily']) && is_string($el['fontFamily']) && $el['fontFamily'] !== 'inherit') ? ZapPopPop_Sanitizer::css_font_family($el['fontFamily']) : ''; /* ZAPPOPPOP_P31_STYLE */ if ($zpp_ff !== '') $style[] = 'font-family:' . esc_attr($zpp_ff);
         /* ZPP_TEXT_SHADOW: structured X / Y / blur / colour, never free text; inherited by the text inside the layer */
         $zpp_tsx = isset($el['textShadowX']) && is_numeric($el['textShadowX']) ? max(-50, min(50, (float) $el['textShadowX'])) : 0;
         $zpp_tsy = isset($el['textShadowY']) && is_numeric($el['textShadowY']) ? max(-50, min(50, (float) $el['textShadowY'])) : 0;
@@ -709,8 +711,8 @@ class ZapPopPop_Front_Renderer {
         foreach (ZapPopPop_Text_Style::declarations($el) as $zpp_ty_decl) { $style[] = $zpp_ty_decl; } /* ZPP_TYPOGRAPHY: structured, validated */
         if (!empty($el['fontSize'])) $style[] = 'font-size:' . intval($el['fontSize']) . 'px';
         if (!empty($el['fontWeight']) && preg_match('/^[0-9a-z]{3,10}$/i', (string) $el['fontWeight'])) $style[] = 'font-weight:' . $el['fontWeight']; /* ZAPPOPPOP_FRONT_FONT_WEIGHT: form inputs inherit this */
-        if (!empty($el['color'])) $style[] = 'color:' . esc_attr($el['color']);
-        if (!empty($el['bgColor']) && $type !== 'shape' && (empty($el['transparentFill']) || $el['transparentFill'] === 'false')) $style[] = 'background-color:' . esc_attr($el['bgColor']);
+        $zpp_c = !empty($el['color']) ? ZapPopPop_Sanitizer::css_color($el['color']) : ''; if ($zpp_c !== '') $style[] = 'color:' . esc_attr($zpp_c);
+        if (!empty($el['bgColor']) && $type !== 'shape' && (empty($el['transparentFill']) || $el['transparentFill'] === 'false')) $style[] = 'background-color:' . esc_attr(ZapPopPop_Sanitizer::css_color($el['bgColor']));
         if ($type !== 'shape') { foreach (ZapPopPop_Bg_Style::declarations($el) as $zpp_bg_decl) { $style[] = $zpp_bg_decl; } } /* ZPP_BACKGROUND: overlays + clipping, structured and validated */
 
                 $pad_top    = intval($el['paddingTop'] ?? ($el['padding_top'] ?? ($el['padding'] ?? 0)));
@@ -887,7 +889,7 @@ class ZapPopPop_Front_Renderer {
                     "opacity:{$opac}",
                     'box-sizing:border-box'
                 ];
-                if (!empty($el['bgColor']) && empty($el['transparentFill'])) { $shape_style[] = 'background-color:' . sanitize_text_field($el['bgColor']); }
+                if (!empty($el['bgColor']) && empty($el['transparentFill'])) { $shape_style[] = 'background-color:' . ZapPopPop_Sanitizer::css_color($el['bgColor']); }
                 $shape_style[] = 'border-radius:' . ZapPopPop_Box_Style::radius_css($el); /* ZPP_BORDER_SIDES */
                 $shape_style_attr = esc_attr(implode(';', $shape_style) . $anim_style);
                 return '<div class="zappoppop-layer-item zappoppop-element zappoppop-el-shape ' . $anim_class . '" style="' . $shape_style_attr . '">' . $svg . '</div>';

@@ -48,6 +48,8 @@ class ZapPopPop_Sanitizer {
 
     const MAX_JSON_BYTES = 20971520;
     const MAX_DEPTH      = 64;
+    /* ZAPPOPPOP_P30_COLOR: keys that hold one CSS colour. Their value is rebuilt only if it is a real colour, never kept as text. */
+    const COLOR_KEY      = '/(?:colou?r[0-9]?$|^bg$|^(?:btn)?hover(?:bg|border|text|color)(?:colou?r)?$)/i';
     const CSS_KEY        = '/(?:colou?r|background|(?:^|_)bg|border|shadow|gradient|font|margin|padding|width|height|size|radius|transform|filter|style|css|transition|cursor|outline|opacity|spacing|align|weight|decoration|display|position|overflow|index)/i';
 
     /** Raw string of one request field (unslashed). Sanitised by the callers below, never used as is. */
@@ -271,6 +273,29 @@ class ZapPopPop_Sanitizer {
      * each value; this is the second layer. Return false from 'zappoppop_block_output_kses' to bypass it for a
      * site where an exotic custom element is being stripped (support escape hatch).
      */
+    /**
+     * Late escaping for settings-drawer accordions (admin only): the post allow-list plus the form controls and
+     * data-/aria- attributes the accordions need. Scripts, iframes and event attributes are never allowed. ZAPPOPPOP_P36_ADMIN_KSES
+     */
+    public static function kses_admin($html) {
+        $allowed = wp_kses_allowed_html('post');
+        $common  = array('class' => true, 'id' => true, 'style' => true, 'title' => true, 'data-*' => true, 'aria-*' => true, 'hidden' => true, 'role' => true);
+        $extra = array(
+            'input'    => array('type' => true, 'name' => true, 'value' => true, 'min' => true, 'max' => true, 'step' => true, 'placeholder' => true, 'checked' => true, 'disabled' => true, 'readonly' => true, 'maxlength' => true, 'for' => true, 'autocomplete' => true),
+            'select'   => array('name' => true, 'multiple' => true, 'disabled' => true, 'size' => true),
+            'optgroup' => array('label' => true),
+            'option'   => array('value' => true, 'selected' => true, 'disabled' => true),
+            'button'   => array('type' => true, 'disabled' => true, 'name' => true, 'value' => true),
+            'textarea' => array('name' => true, 'rows' => true, 'cols' => true, 'maxlength' => true, 'placeholder' => true, 'disabled' => true, 'readonly' => true),
+            'label'    => array('for' => true),
+            'div' => array(), 'span' => array(), 'p' => array(), 'small' => array(), 'strong' => array(), 'em' => array(), 'a' => array('href' => true, 'target' => true, 'rel' => true), 'h4' => array(), 'h5' => array(), 'hr' => array(), 'br' => array(), 'ul' => array(), 'li' => array(), 'code' => array(),
+        );
+        foreach ($extra as $tag => $attrs) {
+            $allowed[$tag] = (isset($allowed[$tag]) && is_array($allowed[$tag]) ? $allowed[$tag] : array()) + $attrs + $common;
+        }
+        return wp_kses((string) $html, $allowed);
+    }
+
     public static function kses_render($html) {
         $html = (string) $html;
         if ($html === '') {
@@ -398,6 +423,10 @@ class ZapPopPop_Sanitizer {
         if (preg_match('/^\s*data\s*:\s*[a-z0-9.+\-]+\/[a-z0-9.+\-]+\s*[;,]/i', $s) && !preg_match('/^\s*data\s*:\s*image\/(?:png|jpe?g|gif|webp|avif|bmp)\s*[;,]/i', $s)) {
             return '';
         }
+        if ($key === 'fontFamily') { return self::css_font_family($s); } /* ZAPPOPPOP_P31_FONT */
+        if ($key !== '' && preg_match(self::COLOR_KEY, $key)) { /* ZAPPOPPOP_P30_COLOR */
+            return self::css_color($s);
+        }
         if ($key !== '' && preg_match(self::CSS_KEY, $key)) {
             $s = self::scrub_css($s);
         }
@@ -405,6 +434,30 @@ class ZapPopPop_Sanitizer {
             $s = wp_kses($s, self::allowed_html());
         }
         return $s;
+    }
+
+    /**
+     * One CSS colour or gradient, or '' when the text is anything else. Accepts #hex, a colour word, rgb()/hsl()/hwb()/lab()/lch()/oklab()/oklch()/color()/color-mix(),
+     * a gradient made of the same pieces, and var(--name). No ; { } < > quotes, backslashes, comments, url() or other functions can pass.
+     */
+    public static function css_color($v) {
+        if (!is_string($v)) { return ''; }
+        $v = trim($v);
+        if ($v === '' || strlen($v) > 300) { return ''; } /* ZAPPOPPOP_P30B */
+        if (preg_match('/[^\x20-\x7E]/', $v) || strpbrk($v, ";{}<>\"'`\\@") !== false || strpos($v, '/*') !== false || strpos($v, '*/') !== false) { return ''; }
+        if (preg_match('/url\s*\(|image(?:-set)?\s*\(|expression|javascript/i', $v)) { return ''; }
+        if (substr_count($v, '(') !== substr_count($v, ')')) { return ''; }
+        if (preg_match('/^#[0-9a-f]{3,8}$/i', $v) || preg_match('/^[a-z]{3,30}$/i', $v) || preg_match('/^var\(--[a-z0-9_-]+\)$/i', $v)) { return $v; }
+        if (preg_match('/^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|(?:repeating-)?(?:linear|radial|conic)-gradient)\([0-9a-z\s.,%+\-\/#()]*\)$/i', $v)) { return $v; }
+        return '';
+    }
+
+    /** ZAPPOPPOP_P31_FONT: a font-family list ("Name, 'Other Name', serif") or '' when it holds anything else. No ; { } ( ) < > : / \\ @ or comments. */
+    public static function css_font_family($v) {
+        if (!is_string($v)) { return ''; }
+        $v = trim($v);
+        if ($v === '' || strlen($v) > 200 || !preg_match('/^[\p{L}\p{N} ,._\-\'"]+$/u', $v)) { return ''; }
+        return $v;
     }
 
     protected static function scrub_css($s) {

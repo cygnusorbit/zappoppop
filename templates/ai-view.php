@@ -16,11 +16,13 @@ $ai_apppw    = admin_url('profile.php#application-passwords-section');
 $ai_prompt   = "Connect to the ZapPopPop MCP server. First call zappoppop/get-spec-guide, then zappoppop/list-templates so you do not repeat an existing concept. Design a popup, check it with zappoppop/validate-popup-spec, fix every warning, then create it with zappoppop/create-popup-draft. Brief: ";
 $ai_clients  = ZapPopPop_Admin_Ai::clients($ai_url, $ai_login, $ai_prompt); /* ZPP_AI_CLIENTS */
 $ai_local    = ZapPopPop_Admin_Ai::is_local_site();
+$ai_conn     = ZapPopPop_Admin_Ai::connections(); /* ZPP_AI_GUIDE */
 $ai_health   = array(
     array(__('Secure connection', 'zappoppop'), $ai_https, $ai_https ? __('Served over HTTPS.', 'zappoppop') : __('This site is served over HTTP. Most AI clients refuse to connect to anything but HTTPS.', 'zappoppop')),
     array(__('Abilities API', 'zappoppop'), $ai_api, $ai_api ? __('Provided by WordPress core.', 'zappoppop') : __('Needs WordPress 6.9 or newer.', 'zappoppop')),
     array(__('MCP adapter', 'zappoppop'), $ai_adapter, $ai_adapter ? __('The WordPress MCP adapter is active.', 'zappoppop') : __('Not detected. Install the WordPress MCP adapter plugin to connect an assistant. The paste option below works without it.', 'zappoppop')),
     array(__('Registered tools', 'zappoppop'), $ai_count > 0, $ai_count > 0 ? sprintf(/* translators: %d: number of tools */ _n('%d ZapPopPop tool is registered.', '%d ZapPopPop tools are registered.', $ai_count, 'zappoppop'), $ai_count) : __('No tools registered yet.', 'zappoppop')),
+    array(__('Application passwords', 'zappoppop'), $ai_conn['available'], $ai_conn['available'] ? __('Available. Clients connect with one of your application passwords.', 'zappoppop') : __('Not available. WordPress needs HTTPS (or a local environment) to offer application passwords.', 'zappoppop')),
     array(__('Your capabilities', 'zappoppop'), current_user_can('manage_options'), __('Tools run as the signed-in user and need the manage_options capability.', 'zappoppop')),
 );
 $bar_title = __('AI & MCP', 'zappoppop');
@@ -127,30 +129,92 @@ $bar_icon  = 'zpp-ico-robot';
     </div>
 
     <div class="zpp-ai-ppane" role="tabpanel" id="zpp-ai-ppane-mcp" aria-labelledby="zpp-ai-ptab-mcp" data-zpp-ppane="mcp" hidden>
-    <div class="zappoppop-card-box">
-        <h3><?php esc_html_e('Add ZapPopPop to your AI client', 'zappoppop'); ?></h3>
-        <p class="description"><?php esc_html_e('Connects through the WordPress MCP adapter using an application password for your user. The client opens a normal session as you.', 'zappoppop'); ?>
-            <a href="<?php echo esc_url($ai_apppw); ?>"><?php esc_html_e('Create an application password', 'zappoppop'); ?></a></p>
-        <p class="zpp-ai-clientrow"><label class="zpp-ai-label" for="zpp-ai-client"><?php esc_html_e('AI client', 'zappoppop'); ?></label>
-            <select id="zpp-ai-client">
-                <?php foreach ($ai_clients as $ai_slug => $ai_c) : ?>
-                    <option value="<?php echo esc_attr($ai_slug); ?>"><?php echo esc_html($ai_c['label']); ?></option>
-                <?php endforeach; ?>
-            </select></p>
+    <div class="zappoppop-card-box zpp-ai-guide" id="zpp-ai-guide"><?php /* ZPP_AI_GUIDE */ ?>
+        <div class="zpp-ai-guide-head">
+            <div>
+                <h3><?php esc_html_e('Add ZapPopPop to your client', 'zappoppop'); ?></h3>
+                <p class="description"><?php esc_html_e('Pick your assistant below. Each guide has the exact command or file to copy. Assistants connect through the WordPress MCP adapter with an application password and act as you.', 'zappoppop'); ?></p>
+            </div>
+            <a class="button" href="<?php echo esc_url($ai_apppw); ?>"><?php esc_html_e('Create an application password', 'zappoppop'); ?></a>
+        </div>
         <?php if ($ai_local) : ?>
             <p class="zpp-ai-localnote"><?php esc_html_e('This site is on a local address. Apps on this computer (Claude Code, Cursor, VS Code, Codex, Gemini CLI) can connect to it; cloud assistants and web chat apps cannot reach it.', 'zappoppop'); ?></p>
         <?php endif; ?>
-        <?php $ai_first = true; foreach ($ai_clients as $ai_slug => $ai_c) : ?>
-            <div class="zpp-ai-pane<?php echo $ai_first ? ' is-active' : ''; ?>" data-zpp-ai-pane="<?php echo esc_attr($ai_slug); ?>">
-                <?php if ($ai_c['hint'] !== '') : ?><p class="description"><?php echo esc_html($ai_c['hint']); ?></p><?php endif; ?>
-                <?php foreach ($ai_c['blocks'] as $ai_i => $ai_b) : $ai_id = 'zpp-ai-code-' . $ai_slug . '-' . $ai_i; ?>
-                    <?php if ($ai_b['label'] !== '') : ?><label class="zpp-ai-label"><?php echo esc_html($ai_b['label']); ?></label><?php endif; ?>
-                    <pre class="zpp-ai-code" id="<?php echo esc_attr($ai_id); ?>"><?php echo esc_html($ai_b['code']); ?></pre>
-                    <button type="button" class="button" data-zpp-copy="#<?php echo esc_attr($ai_id); ?>"><?php esc_html_e('Copy', 'zappoppop'); ?></button>
-                <?php endforeach; ?>
+        <div class="zpp-ai-guide-body">
+            <div class="zpp-ai-tl" role="tablist" aria-orientation="vertical" aria-label="<?php esc_attr_e('AI tools', 'zappoppop'); ?>">
+                <span class="zpp-ai-tl-h"><?php esc_html_e('Pick your tool', 'zappoppop'); ?></span>
+                <?php $ai_first = true; foreach ($ai_clients as $ai_slug => $ai_c) : ?>
+                    <button type="button" class="zpp-ai-tl-item<?php echo $ai_first ? ' is-active' : ''; ?>" role="tab" id="zpp-ai-tl-<?php echo esc_attr($ai_slug); ?>" aria-controls="zpp-ai-tp-<?php echo esc_attr($ai_slug); ?>" aria-selected="<?php echo $ai_first ? 'true' : 'false'; ?>" data-zpp-tool="<?php echo esc_attr($ai_slug); ?>">
+                        <span class="zpp-ai-tl-name"><?php echo esc_html($ai_c['label']); ?></span>
+                        <?php if ($ai_c['badge'] !== '') : ?><span class="zpp-ai-badge"><?php echo esc_html($ai_c['badge']); ?></span><?php endif; ?>
+                    </button>
+                <?php $ai_first = false; endforeach; ?>
             </div>
-        <?php $ai_first = false; endforeach; ?>
+            <div class="zpp-ai-tdetail">
+                <?php $ai_first = true; foreach ($ai_clients as $ai_slug => $ai_c) : ?>
+                    <div class="zpp-ai-tpane<?php echo $ai_first ? ' is-active' : ''; ?>" role="tabpanel" id="zpp-ai-tp-<?php echo esc_attr($ai_slug); ?>" aria-labelledby="zpp-ai-tl-<?php echo esc_attr($ai_slug); ?>" data-zpp-tpane="<?php echo esc_attr($ai_slug); ?>">
+                        <div class="zpp-ai-tpane-head">
+                            <h4><?php echo esc_html($ai_c['label']); ?></h4>
+                            <?php if ($ai_c['badge'] !== '') : ?><span class="zpp-ai-badge"><?php echo esc_html($ai_c['badge']); ?></span><?php endif; ?>
+                        </div>
+                        <?php if ($ai_c['hint'] !== '') : ?><p class="description"><?php echo esc_html($ai_c['hint']); ?></p><?php endif; ?>
+                        <?php if (count($ai_c['methods']) > 1) : ?>
+                            <div class="zpp-ai-mtabs" role="tablist" aria-label="<?php esc_attr_e('Connection method', 'zappoppop'); ?>">
+                                <?php foreach ($ai_c['methods'] as $ai_mi => $ai_m) : ?>
+                                    <button type="button" class="zpp-ai-mtab<?php echo 0 === $ai_mi ? ' is-active' : ''; ?>" role="tab" aria-selected="<?php echo 0 === $ai_mi ? 'true' : 'false'; ?>" data-zpp-method="<?php echo (int) $ai_mi; ?>"><?php echo esc_html($ai_m['label']); ?><?php if ($ai_m['tag'] !== '') : ?> <small><?php echo esc_html($ai_m['tag']); ?></small><?php endif; ?></button>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                        <?php foreach ($ai_c['methods'] as $ai_mi => $ai_m) : ?>
+                            <div class="zpp-ai-mpane<?php echo 0 === $ai_mi ? ' is-active' : ''; ?>" data-zpp-mpane="<?php echo (int) $ai_mi; ?>">
+                                <?php foreach ($ai_m['blocks'] as $ai_bi => $ai_b) : $ai_id = 'zpp-ai-code-' . $ai_slug . '-' . $ai_mi . '-' . $ai_bi; ?>
+                                    <?php if ($ai_b['label'] !== '') : ?><span class="zpp-ai-label"><?php echo esc_html($ai_b['label']); ?></span><?php endif; ?>
+                                    <div class="zpp-ai-codewrap">
+                                        <pre class="zpp-ai-code" id="<?php echo esc_attr($ai_id); ?>"><?php echo esc_html($ai_b['code']); ?></pre>
+                                        <button type="button" class="button" data-zpp-copy="#<?php echo esc_attr($ai_id); ?>"><?php esc_html_e('Copy', 'zappoppop'); ?></button>
+                                    </div>
+                                <?php endforeach; ?>
+                                <?php if ($ai_m['steps']) : ?>
+                                    <span class="zpp-ai-label"><?php esc_html_e('How to', 'zappoppop'); ?></span>
+                                    <ol class="zpp-ai-steps">
+                                        <?php foreach ($ai_m['steps'] as $ai_st) : ?><li><?php echo esc_html($ai_st); ?></li><?php endforeach; ?>
+                                    </ol>
+                                <?php endif; ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php $ai_first = false; endforeach; ?>
+            </div>
+        </div>
         <p class="zpp-ai-endpoint"><span class="zpp-ai-label"><?php esc_html_e('Server URL', 'zappoppop'); ?></span> <code id="zpp-ai-url"><?php echo esc_html($ai_url); ?></code> <button type="button" class="button" data-zpp-copy="#zpp-ai-url"><?php esc_html_e('Copy', 'zappoppop'); ?></button></p>
+    </div>
+
+    <div class="zappoppop-card-box zpp-ai-conns" id="zpp-ai-conns">
+        <div class="zpp-ai-guide-head">
+            <div>
+                <h3><?php esc_html_e('Connections', 'zappoppop'); ?> <span class="zpp-ai-pill <?php echo $ai_conn['items'] ? 'is-on' : 'is-off'; ?>"><?php echo (int) count($ai_conn['items']); ?></span></h3>
+                <p class="description"><?php esc_html_e('Clients that connect with an application password act as you. A recent "last used" time shows that a client is really connected. Revoke a password on your profile page to cut that client off at once.', 'zappoppop'); ?></p>
+            </div>
+            <a class="button" href="<?php echo esc_url($ai_apppw); ?>"><?php esc_html_e('Manage application passwords', 'zappoppop'); ?></a>
+        </div>
+        <?php if (!$ai_conn['available']) : ?>
+            <p class="zpp-ai-localnote"><?php esc_html_e('Application passwords are not available on this site. WordPress needs HTTPS (or a local environment) and a user who may use them.', 'zappoppop'); ?></p>
+        <?php elseif (!$ai_conn['items']) : ?>
+            <p class="zpp-ai-empty"><strong><?php esc_html_e('No application passwords yet', 'zappoppop'); ?></strong><span><?php esc_html_e('Create one, add it to a client above, and it appears here.', 'zappoppop'); ?></span></p>
+        <?php else : ?>
+            <table class="widefat striped zpp-ai-conn-table">
+                <thead><tr><th><?php esc_html_e('Name', 'zappoppop'); ?></th><th><?php esc_html_e('Created', 'zappoppop'); ?></th><th><?php esc_html_e('Last used', 'zappoppop'); ?></th></tr></thead>
+                <tbody>
+                    <?php foreach ($ai_conn['items'] as $ai_cn) : ?>
+                        <tr>
+                            <td><?php echo esc_html($ai_cn['name'] !== '' ? $ai_cn['name'] : __('(no name)', 'zappoppop')); ?></td>
+                            <td><?php echo $ai_cn['created'] ? esc_html(wp_date(get_option('date_format'), $ai_cn['created'])) : '&ndash;'; ?></td>
+                            <td><?php echo $ai_cn['last_used'] ? esc_html(human_time_diff($ai_cn['last_used'], time()) . ' ' . __('ago', 'zappoppop')) : esc_html__('Never', 'zappoppop'); ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
     </div>
 
     <div class="zappoppop-card-box">
@@ -161,6 +225,8 @@ $bar_icon  = 'zpp-ico-robot';
             <?php endforeach; ?>
         </ul>
     </div>
+
+    <?php do_action('zappoppop_ai_mcp_sections'); /* ZPP_AI_MCP_SECTIONS */ ?>
 
     </div>
 

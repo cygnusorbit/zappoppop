@@ -1,8 +1,8 @@
 {
     "template": {
-        "title": "The Classic Value - Demo",
-        "description": "",
-        "category": "custom",
+        "title": "E-Commerce - Classic Value Coupon",
+        "description": "Discount coupon popup with a price-tag icon, an email field and a call-to-action button.",
+        "category": "ecommerce",
         "download": true,
         "image": "images/Screenshot-2026-11-08-at-15.44.29.png",
         "assets": [
@@ -11,7 +11,7 @@
         ]
     },
     "data": {
-        "title": "The Classic Value - Demo",
+        "title": "E-Commerce - Classic Value Coupon",
         "canvases": {
             "1": [
                 {

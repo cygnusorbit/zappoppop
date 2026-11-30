@@ -8,3 +8,8 @@
 /* "New" badge next to a card title (theme Primary colour). */
 .zappoppop-library-wrap .zpp-new-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; line-height: 1.6; letter-spacing: .5px; text-transform: uppercase; vertical-align: middle; background: var(--zpp-c-primary, #ef5f33); color: var(--zpp-c-primary-text, #fff); -webkit-user-select: none; -moz-user-select: none; user-select: none; }
 html[dir="rtl"] .zappoppop-library-wrap .zpp-new-badge { margin-left: 0; margin-right: 8px; }
+
+/* ZPP_LIB_POLISH: category chip (top-left) and tier badge (top-right) must never overlap */
+.zappoppop-library-wrap .zpp-cat-chip { max-width: calc(100% - 84px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-sizing: border-box; z-index: 1; }
+.zappoppop-library-wrap .zpp-tier-badge { max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-sizing: border-box; }
+html[dir="rtl"] .zappoppop-library-wrap .zpp-cat-chip { left: auto !important; right: 10px; }

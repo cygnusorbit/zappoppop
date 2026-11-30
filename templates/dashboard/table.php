@@ -101,7 +101,7 @@ $list_table->prepare_items();
         <?php if (!empty($_GET['status'])) : ?>
             <input type="hidden" name="status" value="<?php echo esc_attr(sanitize_key($_GET['status'])); ?>" />
         <?php endif; ?>
-        <?php wp_nonce_field('bulk-popups'); ?>
+        <?php wp_nonce_field('zappoppop-bulk-popups'); ?>
         <?php
         /* ZAPPOPPOP_LIST_TOOLBAR: status filter + search on one row */
         /* ZAPPOPPOP_P19_TOOLBAR: WP_List_Table prints its own escaped markup; nothing is buffered or echoed from a variable */

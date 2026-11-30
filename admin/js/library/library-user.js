@@ -59,7 +59,9 @@
 
         $(document).on('click', '.zappoppop-usertpl-del', function (e) {
             e.preventDefault();
-            if (!window.confirm(wp.i18n.__('Delete this template? Popups already created from it are not affected.', 'zappoppop'))) { return; }
+            var zppIsPreset = $(this).closest('.zappoppop-tpl-card').attr('data-preset') === '1'; /* ZPP_LIB_POLISH */
+            var zppMsg = zppIsPreset ? wp.i18n.__('Remove this template from the Library? You can bring it back any time with Restore.', 'zappoppop') : wp.i18n.__('Delete this template permanently? Popups already created from it are not affected.', 'zappoppop');
+            if (!window.confirm(zppMsg)) { return; }
             var $b = $(this), v = vars();
             $.ajax({
                 url: v.ajax_url, type: 'POST', dataType: 'json',

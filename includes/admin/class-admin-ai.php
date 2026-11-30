@@ -58,52 +58,162 @@ class ZapPopPop_Admin_Ai {
     }
 
     /* ------------------------------------------------------------------ data for the view */
-    /* ZPP_AI_CLIENTS: setup snippets per AI client. Filter zappoppop_ai_clients lets add-ons add more (slug => label, hint, blocks[label, code]). */
+    /* ZPP_AI_CLIENTS / ZPP_AI_GUIDE: setup guides per AI client. Filter zappoppop_ai_clients lets add-ons add more.
+       Row = label, badge, hint, methods[ label, tag, blocks[ label, code ], steps[] ]. The older shape (label, hint, blocks) still works. */
     public static function clients($url, $login, $prompt = '') {
+        $url   = (string) $url;
+        $login = (string) $login;
         $pkg   = '@automattic/mcp-wordpress-remote@latest';
-        $env   = array('WP_API_URL' => (string) $url, 'WP_API_USERNAME' => (string) $login, 'WP_API_PASSWORD' => 'YOUR_APPLICATION_PASSWORD');
+        $env   = array('WP_API_URL' => $url, 'WP_API_USERNAME' => $login, 'WP_API_PASSWORD' => 'YOUR_APPLICATION_PASSWORD');
         $flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES;
         $std   = array('command' => 'npx', 'args' => array('-y', $pkg), 'env' => $env);
+        $q = function ($v) { return preg_match('/^[A-Za-z0-9_.:\/@=-]+$/', $v) ? $v : "'" . str_replace("'", "'\\''", $v) . "'"; };
         $cli_env = '';
         $toml_env = array();
         foreach ($env as $k => $v) {
-            $q = preg_match('/^[A-Za-z0-9_.:\/@-]+$/', $v) ? $v : "'" . str_replace("'", "'\\''", $v) . "'";
-            $cli_env .= ' --env ' . $k . '=' . $q;
+            $cli_env .= ' --env ' . $k . '=' . $q($v);
             $toml_env[] = $k . ' = ' . wp_json_encode($v, JSON_UNESCAPED_SLASHES);
         }
-        $mcp_json = wp_json_encode(array('mcpServers' => array('zappoppop' => $std)), $flags);
+        $mcp_json   = wp_json_encode(array('mcpServers' => array('zappoppop' => $std)), $flags);
+        $vsc_json   = wp_json_encode(array('servers' => array('zappoppop' => array_merge(array('type' => 'stdio'), $std))), $flags);
         $json_label = __('MCP server JSON', 'zappoppop');
+        $cmd_label  = __('Command', 'zappoppop');
+        /* HTTP Basic header built by the shell, so nobody has to base64 by hand (macOS / Linux). */
+        $b64   = '$(printf \'%s\' ' . $q($login . ':YOUR_APPLICATION_PASSWORD') . ' | base64 | tr -d \'\\n\')';
+        $auth  = '"Authorization: Basic ' . $b64 . '"';
+        $cc_http  = 'claude mcp add --transport http zappoppop ' . $url . ' --header ' . $auth;
+        $gem_http = 'gemini mcp add --transport http -H ' . $auth . ' zappoppop ' . $url;
+        $cc_proxy = 'claude mcp add zappoppop' . $cli_env . ' -- npx -y ' . $pkg;
+        $cc_wpcli = 'claude mcp add zappoppop -- wp mcp-adapter serve --user=' . $q($login) . ' --server=mcp-adapter-default-server --path=' . $q(untrailingslashit(ABSPATH));
+        $cx_cmd   = 'codex mcp add zappoppop' . $cli_env . ' -- npx -y ' . $pkg;
+        $cx_toml  = "[mcp_servers.zappoppop]\ncommand = \"npx\"\nargs = [\"-y\", \"" . $pkg . "\"]\nenv = { " . implode(', ', $toml_env) . ' }';
+
+        $b = function ($label, $code) { return array('label' => $label, 'code' => $code); };
+        $m = function ($label, $tag, $blocks, $steps) { return array('label' => $label, 'tag' => $tag, 'blocks' => $blocks, 'steps' => $steps); };
+        $s_pw   = __('Create an application password: Users > Profile > Application Passwords (the button above opens it). Copy it once, WordPress will not show it again.', 'zappoppop');
+        $s_put  = __('Put the password where the text says YOUR_APPLICATION_PASSWORD.', 'zappoppop');
+        $s_ok   = __('Ask the assistant to call zappoppop/get-spec-guide. If it answers with the popup guide, you are connected.', 'zappoppop');
+        $s_mcp  = __('Run /mcp in Claude Code and check that zappoppop shows as connected.', 'zappoppop');
+        $s_node = __('Needs Node.js on this computer.', 'zappoppop');
+
         $list = array(
-            'claude-code' => array('label' => __('Claude Code', 'zappoppop'), 'hint' => __('Run this in a terminal.', 'zappoppop'),
-                'blocks' => array(array('label' => __('Command', 'zappoppop'), 'code' => 'claude mcp add zappoppop' . $cli_env . ' -- npx -y ' . $pkg))),
-            'claude-desktop' => array('label' => __('Claude Desktop', 'zappoppop'), 'hint' => __('Add this to claude_desktop_config.json, then restart Claude Desktop.', 'zappoppop'),
-                'blocks' => array(array('label' => $json_label, 'code' => $mcp_json))),
-            'cursor' => array('label' => __('Cursor', 'zappoppop'), 'hint' => __('Add this to ~/.cursor/mcp.json (all projects) or .cursor/mcp.json (one project).', 'zappoppop'),
-                'blocks' => array(array('label' => $json_label, 'code' => $mcp_json))),
-            'vscode' => array('label' => __('VS Code (Copilot)', 'zappoppop'), 'hint' => __('Add this to .vscode/mcp.json. VS Code uses a "servers" key, not "mcpServers".', 'zappoppop'),
-                'blocks' => array(array('label' => $json_label, 'code' => wp_json_encode(array('servers' => array('zappoppop' => array_merge(array('type' => 'stdio'), $std))), $flags)))),
-            'codex' => array('label' => __('Codex (OpenAI)', 'zappoppop'), 'hint' => __('Run the command, or add the block to ~/.codex/config.toml. Codex uses TOML, not JSON.', 'zappoppop'),
-                'blocks' => array(
-                    array('label' => __('Command', 'zappoppop'), 'code' => 'codex mcp add zappoppop' . $cli_env . ' -- npx -y ' . $pkg),
-                    array('label' => __('config.toml', 'zappoppop'), 'code' => "[mcp_servers.zappoppop]\ncommand = \"npx\"\nargs = [\"-y\", \"" . $pkg . "\"]\nenv = { " . implode(', ', $toml_env) . ' }'),
+            'claude-code' => array('label' => __('Claude Code', 'zappoppop'), 'badge' => __('CLI', 'zappoppop'),
+                'hint' => __('Add the server from your terminal, then ask Claude to use it.', 'zappoppop'),
+                'methods' => array(
+                    $m(__('Direct HTTP', 'zappoppop'), __('Recommended', 'zappoppop'), array($b($cmd_label, $cc_http)), array(
+                        $s_pw,
+                        __('Copy the command, replace YOUR_APPLICATION_PASSWORD, and run it in your terminal (macOS or Linux; on Windows use the Node proxy tab).', 'zappoppop'),
+                        $s_mcp, $s_ok)),
+                    $m(__('Node proxy', 'zappoppop'), '', array($b($cmd_label, $cc_proxy)), array($s_pw, $s_put . ' ' . $s_node, __('Run the command in your terminal. It works on every operating system.', 'zappoppop'), $s_mcp, $s_ok)),
+                    $m(__('WP-CLI (same computer)', 'zappoppop'), '', array($b($cmd_label, $cc_wpcli)), array(
+                        __('Use this when Claude Code runs on the same computer as the site and WP-CLI is installed. No application password is needed.', 'zappoppop'),
+                        __('It does not work for sites that run in Docker (for example wp-env). Use Direct HTTP there.', 'zappoppop'),
+                        __('Run the command in your terminal.', 'zappoppop'), $s_mcp, $s_ok)),
                 )),
-            'gemini-cli' => array('label' => __('Gemini CLI', 'zappoppop'), 'hint' => __('Add this to ~/.gemini/settings.json.', 'zappoppop'),
-                'blocks' => array(array('label' => $json_label, 'code' => $mcp_json))),
-            'other' => array('label' => __('Other client', 'zappoppop'), 'hint' => __('Most clients that read an "mcpServers" object accept this. Check your client\'s documentation for where the file goes.', 'zappoppop'),
-                'blocks' => array(array('label' => $json_label, 'code' => $mcp_json))),
-            'prompt' => array('label' => __('Starter prompt', 'zappoppop'), 'hint' => __('Paste this into your assistant once it is connected, then finish the sentence with what you want.', 'zappoppop'),
-                'blocks' => array(array('label' => __('Prompt', 'zappoppop'), 'code' => (string) $prompt))),
+            'cursor' => array('label' => __('Cursor', 'zappoppop'), 'badge' => __('Editor', 'zappoppop'),
+                'hint' => __('Add the server to Cursor\'s MCP file, then ask the agent to use it.', 'zappoppop'),
+                'methods' => array($m(__('Node proxy', 'zappoppop'), '', array($b($json_label, $mcp_json)), array(
+                    $s_pw,
+                    __('Open ~/.cursor/mcp.json (all projects) or .cursor/mcp.json (one project). Create the file if it does not exist.', 'zappoppop'),
+                    __('Paste the JSON. If the file already has an "mcpServers" object, add only the "zappoppop" entry inside it.', 'zappoppop') . ' ' . $s_put . ' ' . $s_node,
+                    __('Open the MCP section of Cursor\'s settings and check that zappoppop is enabled.', 'zappoppop'), $s_ok))),
+            ),
+            'vscode' => array('label' => __('VS Code (Copilot)', 'zappoppop'), 'badge' => __('Editor', 'zappoppop'),
+                'hint' => __('VS Code uses a "servers" key, not "mcpServers".', 'zappoppop'),
+                'methods' => array($m(__('Node proxy', 'zappoppop'), '', array($b($json_label, $vsc_json)), array(
+                    $s_pw,
+                    __('Create .vscode/mcp.json in your project and paste the JSON. If the file exists, add only the "zappoppop" entry inside "servers".', 'zappoppop') . ' ' . $s_put . ' ' . $s_node,
+                    __('Open the Command Palette, run MCP: List Servers, choose zappoppop and start it.', 'zappoppop'),
+                    __('Open Copilot Chat in Agent mode, then:', 'zappoppop') . ' ' . $s_ok))),
+            ),
+            'claude-desktop' => array('label' => __('Claude Desktop & JSON clients', 'zappoppop'), 'badge' => __('JSON', 'zappoppop'),
+                'hint' => __('Works for Claude Desktop and for other clients that read an "mcpServers" object.', 'zappoppop'),
+                'methods' => array($m(__('Node proxy', 'zappoppop'), '', array($b($json_label, $mcp_json)), array(
+                    $s_pw,
+                    __('In Claude Desktop open Settings > Developer > Edit Config. That opens claude_desktop_config.json. Other clients: check their documentation for the file location.', 'zappoppop'),
+                    __('Paste the JSON. If the file already has an "mcpServers" object, add only the "zappoppop" entry inside it.', 'zappoppop') . ' ' . $s_put . ' ' . $s_node,
+                    __('Save the file and restart the app.', 'zappoppop'), $s_ok))),
+            ),
+            'codex' => array('label' => __('Codex (OpenAI)', 'zappoppop'), 'badge' => __('CLI', 'zappoppop'),
+                'hint' => __('Add the server with one command, or edit the config file. Codex uses TOML, not JSON.', 'zappoppop'),
+                'methods' => array(
+                    $m(__('Command', 'zappoppop'), __('Recommended', 'zappoppop'), array($b($cmd_label, $cx_cmd)), array($s_pw, $s_put . ' ' . $s_node, __('Run the command in your terminal.', 'zappoppop'), $s_ok)),
+                    $m(__('config.toml', 'zappoppop'), '', array($b(__('config.toml', 'zappoppop'), $cx_toml)), array($s_pw, __('Open ~/.codex/config.toml and add the block.', 'zappoppop') . ' ' . $s_put, __('Restart Codex.', 'zappoppop'), $s_ok)),
+                )),
+            'gemini-cli' => array('label' => __('Gemini CLI', 'zappoppop'), 'badge' => __('CLI', 'zappoppop'),
+                'hint' => __('Add the server from your terminal, or edit the settings file.', 'zappoppop'),
+                'methods' => array(
+                    $m(__('Direct HTTP', 'zappoppop'), __('Recommended', 'zappoppop'), array($b($cmd_label, $gem_http)), array($s_pw, __('Copy the command, replace YOUR_APPLICATION_PASSWORD, and run it in your terminal (macOS or Linux; on Windows use the settings.json tab).', 'zappoppop'), __('Run gemini mcp list and check that zappoppop is listed.', 'zappoppop'), $s_ok)),
+                    $m(__('settings.json', 'zappoppop'), '', array($b($json_label, $mcp_json)), array($s_pw, __('Open ~/.gemini/settings.json and paste the JSON. If the file already has an "mcpServers" object, add only the "zappoppop" entry inside it.', 'zappoppop') . ' ' . $s_put . ' ' . $s_node, __('Restart Gemini CLI.', 'zappoppop'), $s_ok)),
+                )),
+            'setup-prompt' => array('label' => __('Ask your AI to set it up', 'zappoppop'), 'badge' => __('Prompt', 'zappoppop'),
+                'hint' => __('For agents that can edit their own configuration (Claude Code, Cursor agent, Codex and similar).', 'zappoppop'),
+                'methods' => array($m('', '', array($b(__('Prompt', 'zappoppop'), "Add an MCP server named zappoppop for my WordPress site.\nServer URL: " . $url . "\nIt uses HTTP Basic authentication with my WordPress username " . $login . " and an application password that I will give you when you ask. Never write the password into a file that is committed to git.\nIf you cannot connect over HTTP directly, use the Node proxy " . $pkg . " with WP_API_URL, WP_API_USERNAME and WP_API_PASSWORD.\nWhen it is connected, call zappoppop/get-spec-guide to confirm, then tell me what you can do with it.")), array(
+                    $s_pw,
+                    __('Copy the prompt and paste it into your assistant.', 'zappoppop'),
+                    __('Give it the application password when it asks, and approve the configuration change.', 'zappoppop'),
+                    __('Wait for it to confirm the connection.', 'zappoppop')))),
+            ),
+            'prompt' => array('label' => __('Starter prompt', 'zappoppop'), 'badge' => __('Prompt', 'zappoppop'),
+                'hint' => __('Use this once your assistant is connected.', 'zappoppop'),
+                'methods' => array($m('', '', array($b(__('Prompt', 'zappoppop'), (string) $prompt)), array(
+                    __('Copy the prompt and paste it into your connected assistant.', 'zappoppop'),
+                    __('Finish the sentence with the popup you want, for example: a 300x600 sneaker drop popup with a countdown and an email field.', 'zappoppop'),
+                    __('The assistant validates the design and creates an inactive draft. Open it from the Popups list.', 'zappoppop')))),
+            ),
+            'cloud' => array('label' => __('Claude web & ChatGPT', 'zappoppop'), 'badge' => __('Not yet', 'zappoppop'),
+                'hint' => __('Cloud chat apps cannot connect to ZapPopPop yet.', 'zappoppop'),
+                'methods' => array($m('', '', array(), array(
+                    __('Claude on the web and ChatGPT connect to a public HTTPS server with OAuth sign-in. ZapPopPop connects with application passwords, so these apps cannot connect yet.', 'zappoppop'),
+                    __('Use Claude Code, Claude Desktop, Cursor, VS Code, Codex or Gemini CLI from this list.', 'zappoppop'),
+                    __('Any chat app works without a connection: open the Paste a spec tab, copy the AI brief, and paste the JSON the assistant writes.', 'zappoppop')))),
+            ),
         );
-        $list = apply_filters('zappoppop_ai_clients', $list, array('url' => (string) $url, 'login' => (string) $login));
+        $list = apply_filters('zappoppop_ai_clients', $list, array('url' => $url, 'login' => $login));
         $out = array();
         foreach ((array) $list as $slug => $row) {
             $slug = sanitize_key($slug);
-            if ($slug === '' || !is_array($row) || empty($row['label']) || empty($row['blocks']) || !is_array($row['blocks'])) { continue; }
-            $blocks = array();
-            foreach ($row['blocks'] as $b) {
-                if (is_array($b) && isset($b['code']) && is_string($b['code'])) { $blocks[] = array('label' => sanitize_text_field(isset($b['label']) ? (string) $b['label'] : ''), 'code' => $b['code']); }
+            if ($slug === '' || !is_array($row) || empty($row['label'])) { continue; }
+            $methods_in = (isset($row['methods']) && is_array($row['methods']))
+                ? $row['methods']
+                : array(array('label' => '', 'tag' => '', 'blocks' => isset($row['blocks']) ? $row['blocks'] : array(), 'steps' => isset($row['steps']) ? $row['steps'] : array()));
+            $methods = array();
+            foreach ($methods_in as $mm) {
+                if (!is_array($mm)) { continue; }
+                $blocks = array();
+                foreach ((array) (isset($mm['blocks']) ? $mm['blocks'] : array()) as $bb) {
+                    if (is_array($bb) && isset($bb['code']) && is_string($bb['code'])) { $blocks[] = array('label' => sanitize_text_field(isset($bb['label']) ? (string) $bb['label'] : ''), 'code' => $bb['code']); }
+                }
+                $steps = array();
+                foreach ((array) (isset($mm['steps']) ? $mm['steps'] : array()) as $st) {
+                    if (is_string($st) && trim($st) !== '') { $steps[] = sanitize_text_field($st); }
+                }
+                if ($blocks || $steps) {
+                    $methods[] = array('label' => sanitize_text_field(isset($mm['label']) ? (string) $mm['label'] : ''), 'tag' => sanitize_text_field(isset($mm['tag']) ? (string) $mm['tag'] : ''), 'blocks' => $blocks, 'steps' => $steps);
+                }
             }
-            if ($blocks) { $out[$slug] = array('label' => sanitize_text_field((string) $row['label']), 'hint' => isset($row['hint']) ? sanitize_text_field((string) $row['hint']) : '', 'blocks' => $blocks); }
+            if ($methods) {
+                $out[$slug] = array('label' => sanitize_text_field((string) $row['label']), 'badge' => isset($row['badge']) ? sanitize_text_field((string) $row['badge']) : '', 'hint' => isset($row['hint']) ? sanitize_text_field((string) $row['hint']) : '', 'methods' => $methods);
+            }
+        }
+        return $out;
+    }
+
+    /* ZPP_AI_GUIDE: the current user's application passwords (name, created, last used). Read only; WordPress owns the data. */
+    public static function connections() {
+        $out = array('available' => false, 'items' => array());
+        $uid = get_current_user_id();
+        if (!$uid || !class_exists('WP_Application_Passwords') || !function_exists('wp_is_application_passwords_available_for_user') || !wp_is_application_passwords_available_for_user($uid)) {
+            return $out;
+        }
+        $out['available'] = true;
+        foreach (array_slice((array) WP_Application_Passwords::get_user_application_passwords($uid), 0, 20) as $row) {
+            if (!is_array($row)) { continue; }
+            $out['items'][] = array(
+                'name'      => sanitize_text_field(isset($row['name']) ? (string) $row['name'] : ''),
+                'created'   => isset($row['created']) ? (int) $row['created'] : 0,
+                'last_used' => !empty($row['last_used']) ? (int) $row['last_used'] : 0,
+            );
         }
         return $out;
     }

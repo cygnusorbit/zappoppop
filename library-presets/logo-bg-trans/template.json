@@ -1,8 +1,8 @@
 {
     "template": {
-        "title": "Logo-BG-Trans",
-        "description": "Dessss",
-        "category": "custom",
+        "title": "Lead Generation - Logo Signup",
+        "description": "Clean email signup popup with your logo, a short headline and one email field.",
+        "category": "lead-gen",
         "tier": "core",
         "image": "images/Screenshot-2026-11-08-at-12.22.07.png",
         "download": true,
@@ -19,7 +19,7 @@
     
     },
     "data": {
-        "title": "Logo-BG-Trans",
+        "title": "Lead Generation - Logo Signup",
         "canvases": {
             "1": [
                 {

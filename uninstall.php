@@ -45,6 +45,7 @@ if (!function_exists('zappoppop_uninstall_site')) {
         delete_option('zappoppop_ai_platform'); /* ZPP_AI_PROV */
         delete_option('zappoppop_ai_keys');
         delete_metadata('user', 0, 'zappoppop_ai_pro_hint', '', true); /* ZPP_AI_PRO_LABEL */
+        delete_metadata('user', 0, 'zappoppop_lib_promo_hint', '', true); /* ZPP_LIB_PROMO */
         delete_option('zappoppop_saved_defaults');
         delete_option('zappoppop_db_version');
         delete_option('zappoppop_cookie_epoch');

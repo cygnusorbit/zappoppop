@@ -468,6 +468,7 @@ class ZapPopPop_Admin_Assets {
             wp_enqueue_style('zappoppop-submissions-css', ZAPPOPPOP_URL . 'admin/css/submissions.css', ['zappoppop-dashboard-css', 'zappoppop-overview-css'], $sub_ver);
             wp_enqueue_script('zappoppop-overview-js', ZAPPOPPOP_URL . 'admin/js/overview.js', ['jquery'], $sub_ver, true);
             wp_enqueue_script('zappoppop-submissions-search-js', ZAPPOPPOP_URL . 'admin/js/submissions/submissions-search.js', ['jquery'], $sub_ver, true);
+            wp_enqueue_script('zappoppop-submissions-popup-dd-js', ZAPPOPPOP_URL . 'admin/js/submissions/submissions-popup-dropdown.js', ['jquery'], $sub_ver, true); // ZPP_SUBS_POPUP_DD
             wp_enqueue_script('zappoppop-submissions-actions-js', ZAPPOPPOP_URL . 'admin/js/submissions/submissions-actions.js', ['jquery'], $sub_ver, true);
             wp_enqueue_script('zappoppop-submissions-modal-js', ZAPPOPPOP_URL . 'admin/js/submissions/submissions-modal.js', ['jquery'], $sub_ver, true);
             wp_enqueue_script('zappoppop-submissions-table-options-js', ZAPPOPPOP_URL . 'admin/js/submissions/submissions-table-options.js', ['jquery', 'jquery-ui-sortable'], $sub_ver, true);

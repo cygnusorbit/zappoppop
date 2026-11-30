@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
                 <?php else : ?>
                     <span class="dashicons <?php echo esc_attr($tpl['icon']); ?>" style="font-size:48px;width:48px;height:48px;color:#ffffff;opacity:0.9;"></span>
                 <?php endif; ?>
-                <span style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.4);backdrop-filter:blur(2px);color:#ffffff;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">
+                <span class="zpp-cat-chip" style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.4);backdrop-filter:blur(2px);color:#ffffff;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">
                     <?php echo esc_html($tpl['cat_label']); ?>
                 </span>
                 <?php if (!empty($tpl['badge']) && is_array($tpl['badge']) && empty($tpl['badge']['hide'])) :
@@ -46,6 +46,9 @@ if (!defined('ABSPATH')) {
                         <?php /* translators: 1: number of elements, 2: canvas width in pixels, 3: canvas height in pixels */ printf( esc_html__( '%1$d Elements • %2$sx%3$spx', 'zappoppop' ), (int) count( $tpl['config']['elements'] ), esc_html( $tpl['config']['meta']['width'] ), esc_html( $tpl['config']['meta']['height'] ) ); ?>
                     </span>
                     <div style="display:flex;gap:6px;">
+                        <?php if (!empty($tpl['remote'])) : /* ZPP_LIB_REMOTE_HOOKS: the companion plugin draws its own buttons (Preview, Download, locked) */
+                            do_action('zappoppop_library_card_actions', $tpl);
+                        else : ?>
                         <button type="button" class="button button-small zappoppop-tpl-preview-btn" 
                                 data-id="<?php echo esc_attr($tpl['id']); ?>"
                                 data-title="<?php echo esc_attr($tpl['title']); ?>"
@@ -62,6 +65,7 @@ if (!defined('ABSPATH')) {
                                 data-config='<?php echo esc_attr($json_str); ?>'>
                             <?php esc_html_e('Select', 'zappoppop'); ?>
                         </button>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

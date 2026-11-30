@@ -58,6 +58,46 @@ foreach (ZapPopPop_Library_Presets::all() as $zappoppop_pt) {
         ],
     ];
 }
+/* ZPP_LIB_REMOTE_HOOKS: a companion plugin (ZapPopPop Pro) may add cards, e.g. store templates not downloaded yet.
+   Core only normalises the shape: no markup, CSS or URLs from the filter reach the page unescaped. */
+$zappoppop_extra_cards = apply_filters('zappoppop_library_cards', array());
+if (is_array($zappoppop_extra_cards)) {
+    foreach (array_slice($zappoppop_extra_cards, 0, 500) as $zappoppop_xc) {
+        if (!is_array($zappoppop_xc) || empty($zappoppop_xc['id']) || !is_string($zappoppop_xc['id']) || empty($zappoppop_xc['title']) || !is_string($zappoppop_xc['title'])) { continue; }
+        $zappoppop_xid = sanitize_key($zappoppop_xc['id']);
+        if ($zappoppop_xid === '') { continue; }
+        $zappoppop_xtotal = isset($zappoppop_xc['elements_total']) ? max(0, min(60, (int) $zappoppop_xc['elements_total'])) : 0;
+        $zappoppop_xel = array();
+        for ($zappoppop_xi = 0; $zappoppop_xi < $zappoppop_xtotal; $zappoppop_xi++) { $zappoppop_xel[] = array('type' => 'element', 'left' => 0, 'top' => 0, 'width' => 100, 'height' => 40); }
+        $zappoppop_preset_cards[] = array(
+            'id'          => $zappoppop_xid,
+            'category'    => isset($zappoppop_xc['category']) && is_string($zappoppop_xc['category']) && $zappoppop_xc['category'] !== '' ? sanitize_key($zappoppop_xc['category']) : 'custom',
+            'cat_label'   => __('Premade', 'zappoppop'),
+            'title'       => sanitize_text_field($zappoppop_xc['title']),
+            'description' => isset($zappoppop_xc['description']) && is_string($zappoppop_xc['description']) ? sanitize_textarea_field($zappoppop_xc['description']) : '',
+            'icon'        => 'dashicons-layout',
+            'bg_preview'  => 'linear-gradient(135deg, #2563eb, #0f172a)',
+            'image'       => isset($zappoppop_xc['image']) && is_string($zappoppop_xc['image']) ? esc_url_raw($zappoppop_xc['image']) : '',
+            'preset'      => false,
+            'remote'      => true,
+            'remote_data' => isset($zappoppop_xc['remote_data']) && is_array($zappoppop_xc['remote_data']) ? $zappoppop_xc['remote_data'] : array(),
+            'added'       => isset($zappoppop_xc['added']) ? max(0, (int) $zappoppop_xc['added']) : 0,
+            'tier'        => (isset($zappoppop_xc['tier']) && $zappoppop_xc['tier'] === 'pro') ? 'pro' : 'free',
+            'badge'       => isset($zappoppop_xc['badge']) && is_array($zappoppop_xc['badge']) ? $zappoppop_xc['badge'] : null,
+            'no_download' => true,
+            'config'      => array(
+                'meta'     => array(
+                    'width'    => isset($zappoppop_xc['width']) ? max(100, (int) $zappoppop_xc['width']) : 640,
+                    'height'   => isset($zappoppop_xc['height']) ? max(100, (int) $zappoppop_xc['height']) : 400,
+                    'bg_mode'  => 'solid',
+                    'bg_color' => '#ffffff',
+                ),
+                'triggers' => new stdClass(),
+                'elements' => $zappoppop_xel,
+            ),
+        );
+    }
+}
 $templates = array_merge($zappoppop_user_cards, $zappoppop_preset_cards, $templates);
 
 // Keep card badges in sync with renamed categories
@@ -78,12 +118,13 @@ foreach ($templates as $zappoppop_i => $zappoppop_t) {
     <?php $zappoppop_hidden_n = count(ZapPopPop_Library_Presets::hidden()); /* ZAPPOPPOP_PRESET_HIDE */
     if ($zappoppop_hidden_n > 0) : ?>
         <p class="zappoppop-restore-wrap" style="margin:8px 0 12px;font-size:12px;color:#64748b;">
-            <?php /* translators: %d: number of deleted templates */ printf(esc_html(_n('%d deleted template.', '%d deleted templates.', $zappoppop_hidden_n, 'zappoppop')), (int) $zappoppop_hidden_n); ?>
+            <?php /* translators: %d: number of hidden templates */ printf(esc_html(_n('%d hidden template.', '%d hidden templates.', $zappoppop_hidden_n, 'zappoppop')), (int) $zappoppop_hidden_n); ?>
             <a href="#" class="zappoppop-restore-presets" style="font-weight:600;"><?php esc_html_e('Restore', 'zappoppop'); ?></a>
         </p>
     <?php endif; ?>
 
     <?php do_action('zappoppop_library_ai_slot'); /* ZPP_AI_LIB_SLOT: Generate with AI (Pro card, or the dismissible Pro hint in core) */ ?>
+    <?php do_action('zappoppop_library_promo_slot'); /* ZPP_LIB_PROMO: dismissible hint about the Pro template library */ ?>
 
     <!-- Responsive Template Cards Grid -->
     <?php $zappoppop_pg_pos = 'top'; include ZAPPOPPOP_PATH . 'templates/library/pager.php'; ?>

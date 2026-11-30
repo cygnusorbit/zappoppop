@@ -5,7 +5,7 @@ Tags: popup, modal, popup builder, optin, lead generation
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.16
+Stable tag: 1.0.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,5 +76,11 @@ ZapPopPop makes no outgoing request on its own and loads no scripts from a CDN. 
 
 == Changelog ==
 
-= 1.0.16 =
+= 1.0.17 =
 * Initial release of ZapPopPop.
+* New: Drag and drop an image into the Save As Template window to set its preview.
+* New: Drag the bottom edge of the Layers Panel to make it taller or shorter.
+* New: A Generate with AI button next to the canvas + button. It shows a PRO label until ZapPopPop Pro is active.
+* Tweak: Check marks on the Theme, Settings, Tools and Network screens and in the Layer Settings drawer are now slide toggles.
+* Tweak: AI & MCP now sits directly above Settings in the menu and has a robot icon.
+* Tweak: Builder header buttons share one size, hover colour and tooltip.
