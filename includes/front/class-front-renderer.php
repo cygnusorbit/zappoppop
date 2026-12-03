@@ -75,6 +75,11 @@ class ZapPopPop_Front_Renderer {
         $encoded_config = esc_attr(wp_json_encode($config));
 
         $trg = (isset($config['settings']['triggers']) && is_array($config['settings']['triggers'])) ? $config['settings']['triggers'] : [];
+        /* ZAPPOPPOP_TRIGGER_LEGACY: popups saved before the triggers key existed keep opening on page load; a stored all-OFF triggers object stays manual-only */
+        /* ZAPPOPPOP_LEGACY_TRIGGER_GLOBAL: fallback comes from Settings > Performance (factory: page load ON, 0 s) */
+        if (empty($trg) && function_exists('zappoppop_get_setting') && zappoppop_get_setting('legacy_trigger_load', 1)) {
+            $trg = ['load' => true, 'load_delay' => max(0, min(3600, (int) zappoppop_get_setting('legacy_trigger_load_delay', 0)))];
+        }
         $trg_on = function ($k) use ($trg) { return !empty($trg[$k]) && $trg[$k] !== 'false' && $trg[$k] !== '0'; };
         $trg_attrs = '';
         if ($trg_on('load'))   { $trg_attrs .= ' data-trigger-load="1" data-trigger-load-delay="' . max(0, intval($trg['load_delay'] ?? 0)) . '"'; }

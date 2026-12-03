@@ -41,10 +41,20 @@ class ZapPopPop_Admin_Settings {
         return array_keys(self::get_modules());
     }
 
-    /** Whitelist + de-duplicate an order; modules missing from it are appended in default order. */
+    /** ZAPPOPPOP_PIN_ORDER: modules fixed at positions 1-3 of the Module list. */
+    public static function get_pinned_modules() {
+        return ['acc-01-canvas-styling', 'acc-display-triggers', 'acc-notifications'];
+    }
+
+    /** Whitelist + de-duplicate an order; modules missing from it are appended in default order. Pinned modules always lead. */
     public static function normalize_module_order($order) {
         $known = self::get_default_module_order();
         $out   = [];
+        foreach (self::get_pinned_modules() as $p) {
+            if (in_array($p, $known, true)) {
+                $out[] = $p;
+            }
+        }
         if (is_array($order)) {
             foreach ($order as $k) {
                 if (is_string($k) && in_array($k, $known, true) && !in_array($k, $out, true)) {
@@ -98,6 +108,10 @@ class ZapPopPop_Admin_Settings {
         if (class_exists('ZapPopPop_Modules') && ZapPopPop_Modules::get($key) && !ZapPopPop_Modules::is_installed($key)) {
             return false;
         }
+        $__ma = class_exists('ZapPopPop_Modules') ? ZapPopPop_Modules::get($key) : null;
+        if ($__ma && empty($__ma['hidden'])) {
+            return true; /* ZAPPOPPOP_MODULE_ADDON_ACTIVE: installed (add-on active) = available and active, no switch */
+        }
         $s = get_option('zappoppop_settings', []);
         /* ZAPPOPPOP_MODULE_LEGACY_KEYS: keep toggles saved under the pre-renumber keys */
         $legacy = ['acc-17-double-optin' => ['acc-16-double-optin'], 'acc-popup-overlay' => ['acc-16-popup-overlay', 'acc-17-popup-overlay'], 'acc-notifications' => ['acc-18-notifications'], 'acc-double-optin' => ['acc-17-double-optin', 'acc-16-double-optin'], 'acc-targeting-triggers' => ['acc-22-targeting-triggers'], 'acc-success-celebration' => ['acc-19-success-celebration'], 'acc-autoresponder' => ['acc-08-autoresponder'], 'acc-side-tabs' => ['acc-04-side-tabs'], 'acc-webhooks' => ['acc-09-webhooks'], 'acc-woocommerce' => ['acc-13-woocommerce'], 'acc-downloads' => ['acc-06-downloads'], 'logic-math' => ['acc-03-logic-math'], 'logic-payments' => ['acc-05-payments'], 'acc-video' => ['acc-07-video'], 'acc-sms' => ['acc-10-sms'], 'acc-targeting' => ['acc-11-targeting'], 'acc-quiz' => ['acc-15-quiz'], 'acc-frequency' => ['acc-12-frequency'], 'acc-custom-code' => ['acc-14-custom-code']];
@@ -129,6 +143,8 @@ class ZapPopPop_Admin_Settings {
             'preload_popups' => 0, 'preload_events' => 0, 'minify_css' => 0, 'cache_busting' => 0,
             'render_delay' => 0,
             'default_embed_type' => 'inline',
+            'legacy_trigger_load' => 1, 'legacy_trigger_load_delay' => 0, /* ZAPPOPPOP_LEGACY_TRIGGER_GLOBAL */
+            'trigger_scope_default' => 'site', 'trigger_scope_ids' => [], /* ZAPPOPPOP_DISPLAY_SCOPE: Entire Site by default */
             'default_font' => 'inherit', 'default_font_weight' => 'inherit', 'default_font_size' => 0, 'default_text_align' => 'inherit', 'default_font_italic' => 0, 'default_font_underline' => 0, 'default_font_color' => '', /* ZAPPOPPOP_DEFAULT_TYPO */ 'google_fonts' => 0, 'disable_google_fonts' => 0,
             'font_awesome' => 0, 'custom_fonts' => '',
             'air_datepicker' => 0, 'jquery_mask' => 0,
@@ -143,6 +159,7 @@ class ZapPopPop_Admin_Settings {
             'builder_click_canvas_settings' => 0,
             'builder_click_element_settings' => 0,
             'builder_hide_field_labels' => 0,
+            'builder_auto_thumbnail' => 1, /* ZPP_AUTO_THUMB: ON by default, only fills an empty thumbnail */
             'builder_guide' => 1,
             'builder_guide_steps_on' => 1,
             'builder_guide_steps' => [],
@@ -216,6 +233,27 @@ class ZapPopPop_Admin_Settings {
         $o['cache_busting']    = $b('cache_busting');
         $o['render_delay']     = isset($in['render_delay']) ? min(10000, max(0, (int) $in['render_delay'])) : 0;
         $o['default_embed_type'] = $enum('default_embed_type', ['inline', 'onload'], 'inline');
+        /* ZAPPOPPOP_LEGACY_TRIGGER_GLOBAL: an absent key keeps the stored value so partial saves never flip it */
+        $__lt_prev = get_option('zappoppop_settings', []);
+        $__lt_prev = is_array($__lt_prev) ? $__lt_prev : [];
+        /* ZAPPOPPOP_LEGACY_TRIGGER_FORMKEY: the Performance form always posts render_delay, so an absent toggle there means OFF; a partial save without it keeps the stored value */
+        $o['legacy_trigger_load'] = (array_key_exists('legacy_trigger_load', $in) || array_key_exists('render_delay', $in))
+            ? $b('legacy_trigger_load')
+            : (array_key_exists('legacy_trigger_load', $__lt_prev) ? (empty($__lt_prev['legacy_trigger_load']) ? 0 : 1) : 1);
+        $o['legacy_trigger_load_delay'] = isset($in['legacy_trigger_load_delay'])
+            ? min(3600, max(0, (int) $in['legacy_trigger_load_delay']))
+            : (isset($__lt_prev['legacy_trigger_load_delay']) ? min(3600, max(0, (int) $__lt_prev['legacy_trigger_load_delay'])) : 0);
+
+        /* ZAPPOPPOP_DISPLAY_SCOPE: default display location. The Performance form always posts render_delay, so an absent id list there means none chosen */
+        $__sc_clean = function ($v) {
+            return array_slice(array_values(array_unique(array_filter(array_map('absint', is_array($v) ? $v : [])))), 0, 200);
+        };
+        $o['trigger_scope_default'] = isset($in['trigger_scope_default'])
+            ? (sanitize_key($in['trigger_scope_default']) === 'select' ? 'select' : 'site')
+            : ((isset($__lt_prev['trigger_scope_default']) && $__lt_prev['trigger_scope_default'] === 'select') ? 'select' : 'site');
+        $o['trigger_scope_ids'] = array_key_exists('render_delay', $in)
+            ? $__sc_clean(isset($in['trigger_scope_ids']) ? $in['trigger_scope_ids'] : [])
+            : $__sc_clean(isset($__lt_prev['trigger_scope_ids']) ? $__lt_prev['trigger_scope_ids'] : []);
 
         // 3. Typography & Libraries
         $o['default_font']          = (!empty($in['default_font']) && ZapPopPop_Font_Catalog::is_valid(sanitize_text_field($in['default_font']))) ? sanitize_text_field($in['default_font']) : 'inherit';
@@ -249,7 +287,7 @@ class ZapPopPop_Admin_Settings {
                 $o['modules'][$__mk] = 1;
                 continue;
             }
-            $__mk_def = $module_defaults[$__mk];
+            $__mk_def = 1; /* ZAPPOPPOP_MODULE_ADDON_ACTIVE */
             /* ZAPPOPPOP_MODULE_HIDDEN: no switch is rendered for a hidden module, so keep what is stored */
             $__mk_m = ZapPopPop_Modules::get($__mk);
             if ($__mk_m && !empty($__mk_m['hidden'])) {
@@ -296,6 +334,15 @@ class ZapPopPop_Admin_Settings {
             $o['builder_hide_field_labels'] = !empty($__hl_prev['builder_hide_field_labels']) ? 1 : 0;
         } else {
             $o['builder_hide_field_labels'] = 0;
+        }
+
+        // 5c1. ZPP_AUTO_THUMB: auto thumbnail on Save As Template. ON by default; a missing key keeps the stored value.
+        if (array_key_exists('builder_auto_thumbnail', $in)) {
+            $o['builder_auto_thumbnail'] = !empty($in['builder_auto_thumbnail']) ? 1 : 0;
+        } elseif (is_array($__hl_prev) && array_key_exists('builder_auto_thumbnail', $__hl_prev)) {
+            $o['builder_auto_thumbnail'] = !empty($__hl_prev['builder_auto_thumbnail']) ? 1 : 0;
+        } else {
+            $o['builder_auto_thumbnail'] = 1;
         }
 
         // 5c1. Builder guide: on by default; a missing key keeps the stored value.

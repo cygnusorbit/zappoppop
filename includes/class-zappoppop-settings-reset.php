@@ -20,12 +20,12 @@ class ZapPopPop_Settings_Reset {
         }
         return (array) apply_filters('zappoppop_settings_tab_keys', [
             'general'     => ['sender_name', 'from_name', 'sender_email', 'from_email', 'admin_email', 'csv_separator', 'user_uploads', 'powered_by_badge', 'powered_by_badge_nolink', 'test_mode'],
-            'performance' => ['preload_popups', 'preload_events', 'minify_css', 'cache_busting', 'render_delay', 'disable_google_fonts', 'default_embed_type'],
+            'performance' => ['preload_popups', 'preload_events', 'minify_css', 'cache_busting', 'render_delay', 'disable_google_fonts', 'default_embed_type', 'legacy_trigger_load', 'legacy_trigger_load_delay' /* ZAPPOPPOP_LEGACY_TRIGGER_GLOBAL */, 'trigger_scope_default', 'trigger_scope_ids' /* ZAPPOPPOP_DISPLAY_SCOPE */],
             'libraries'   => ['default_font', 'default_font_weight', 'default_font_size', 'default_text_align', 'default_font_italic', 'default_font_underline', 'default_font_color', /* ZAPPOPPOP_DEFAULT_TYPO */ 'google_fonts', 'font_awesome', 'custom_fonts',
                               'air_datepicker', 'load_air_datepicker', 'jquery_mask', 'load_jquery_mask',
                               'range_slider', 'load_range_slider'],
             'module'      => ['modules', 'module_order'],
-            'builder'     => ['builder_alignment_tool', 'builder_viewport_toggle', 'builder_zoom_select', 'builder_save_template', 'builder_extra_elements', 'builder_click_canvas_settings', 'builder_click_element_settings', 'builder_hide_field_labels', 'builder_guide', 'builder_guide_steps_on', 'builder_guide_steps'],
+            'builder'     => ['builder_alignment_tool', 'builder_viewport_toggle', 'builder_zoom_select', 'builder_save_template', 'builder_extra_elements', 'builder_click_canvas_settings', 'builder_click_element_settings', 'builder_hide_field_labels', 'builder_auto_thumbnail', 'builder_guide', 'builder_guide_steps_on', 'builder_guide_steps'],
             'pages'       => ['menu_pages'],
             'tracking'    => array_keys(ZapPopPop_Tracking::defaults()),
         ]);

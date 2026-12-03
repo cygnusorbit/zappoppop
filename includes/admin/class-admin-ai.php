@@ -294,7 +294,9 @@ class ZapPopPop_Admin_Ai {
                 'saved'    => __('Saved.', 'zappoppop'),
                 'error'    => __('Something went wrong. Please try again.', 'zappoppop'),
                 'warnings' => __('Warnings', 'zappoppop'),
+                /* translators: %s: last characters of the saved API key. */
                 'keyEnding' => __('A key ending in %s is saved.', 'zappoppop'), /* ZPP_AI_PROV_I18N */
+                /* translators: %s: estimated cost in US dollars. */
                 'estCost' => __('About %s per popup (rough estimate: ~4,000 tokens in, ~2,000 out).', 'zappoppop'), /* ZPP_AI_PRICES */
                 'recommended' => __('Recommended', 'zappoppop'),
                 'noKey'    => __('No key saved yet.', 'zappoppop'),
@@ -340,7 +342,7 @@ class ZapPopPop_Admin_Ai {
         $raw = array(
             'provider'     => isset($_POST['provider']) ? sanitize_key(wp_unslash($_POST['provider'])) : '',
             'model'        => isset($_POST['model']) ? sanitize_text_field(wp_unslash($_POST['model'])) : '',
-            'base_url'     => isset($_POST['base_url']) ? esc_url_raw(trim(wp_unslash($_POST['base_url'])), array('https', 'http')) : '',
+            'base_url'     => isset($_POST['base_url']) ? trim(esc_url_raw(wp_unslash($_POST['base_url']), array('https', 'http'))) : '',
             'local'        => isset($_POST['local']) ? sanitize_text_field(wp_unslash($_POST['local'])) : '0',
             'max_tokens'   => isset($_POST['max_tokens']) ? absint(wp_unslash($_POST['max_tokens'])) : 0,
             'hourly_limit' => isset($_POST['hourly_limit']) ? absint(wp_unslash($_POST['hourly_limit'])) : 0,

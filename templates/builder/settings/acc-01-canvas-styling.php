@@ -114,8 +114,17 @@ if (!defined('ABSPATH')) {
                                 <input type="color" data-zpp-alpha="1" id="set-canvas-bg-color" value="#ffffff" class="widefat" style="height:34px;padding:2px;">
                             </div>
 
-                            <div id="set-canvas-gradient-wrap" style="display:none;">
-                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
+                            </div>
+                            <div>
+                                <div style="display:flex;align-items:center;height:18px;margin-bottom:4px;">
+                                    <label for="set-canvas-radius" style="font-size:11px;font-weight:700;color:#475569;margin:0;white-space:nowrap;"><?php esc_html_e('Radius (px)', 'zappoppop'); ?></label>
+                                </div>
+                                <input type="number" id="set-canvas-radius" value="0" min="0" max="500" step="1" aria-label="<?php esc_attr_e('Canvas corner radius in pixels', 'zappoppop'); ?>" style="width:100%;height:34px;min-height:34px;padding:2px 8px;font-size:12px;box-sizing:border-box;">
+                            </div>
+                        </div>
+                            <!-- ZPP_GRADIENT_FULLWIDTH: gradient colours/angle span the full drawer width (outside the Canvas Color | Radius grid) -->
+                        <div id="set-canvas-gradient-wrap" style="display:none;margin:-4px 0 12px;">
+                                <div class="zpp-cp-pair" style="margin-bottom:6px;">
                                     <div>
                                         <label style="font-size:10px;color:#64748b;"><?php esc_html_e('Color 1', 'zappoppop'); ?></label>
                                         <input type="color" data-zpp-alpha="1" id="set-canvas-grad-color1" value="#3b82f6" class="widefat" style="height:32px;padding:2px;">
@@ -128,14 +137,6 @@ if (!defined('ABSPATH')) {
                                 <label style="font-size:10px;color:#64748b;"><?php esc_html_e('Gradient Angle (0-360°)', 'zappoppop'); ?></label>
                                 <input type="number" id="set-canvas-grad-angle" value="135" min="0" max="360" class="widefat" style="font-size:12px;">
                             </div>
-                            </div>
-                            <div>
-                                <div style="display:flex;align-items:center;height:18px;margin-bottom:4px;">
-                                    <label for="set-canvas-radius" style="font-size:11px;font-weight:700;color:#475569;margin:0;white-space:nowrap;"><?php esc_html_e('Radius (px)', 'zappoppop'); ?></label>
-                                </div>
-                                <input type="number" id="set-canvas-radius" value="0" min="0" max="500" step="1" aria-label="<?php esc_attr_e('Canvas corner radius in pixels', 'zappoppop'); ?>" style="width:100%;height:34px;min-height:34px;padding:2px 8px;font-size:12px;box-sizing:border-box;">
-                            </div>
-                        </div>
 
                         <!-- ZAPPOPPOP_SNAP_SETTING: editor snapping toggle (moved here from the ribbon); same id/class so the canvas snap code is untouched -->
                         <div class="zappoppop-field-group" style="margin-bottom:12px;padding-top:10px;border-top:1px solid #334155;">
@@ -154,25 +155,29 @@ if (!defined('ABSPATH')) {
                     <!-- SUBTAB 2: DEDICATED CANVAS LOGIC (CONDITIONAL LOGIC) -->
                     <div class="zappoppop-csubcontent" id="csub-tab-logic" style="display:none;">
                         <!-- Elements Count Badge -->
-                        <div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;padding:8px 12px;border-radius:6px;margin-bottom:12px;">
-                            <span style="font-size:11px;font-weight:700;color:#475569;"><?php esc_html_e('Canvas Elements:', 'zappoppop'); ?></span>
-                            <span id="set-canvas-element-count-badge" style="background:#2563eb;color:#ffffff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;"><?php esc_html_e('0 Elements', 'zappoppop'); ?></span>
+                        <div class="zappoppop-logic-count">
+                            <span class="zappoppop-logic-count-lbl"><?php esc_html_e('Canvas Elements:', 'zappoppop'); ?></span>
+                            <span id="set-canvas-element-count-badge" class="zappoppop-logic-count-badge"><?php esc_html_e('0 Elements', 'zappoppop'); ?></span>
                         </div>
 
                         <!-- Empty Canvas Warning Banner -->
                         <div id="set-canvas-logic-disabled-notice" class="zappoppop-logic-notice" style="display:none;">
-                            <span class="dashicons dashicons-info" style="color:#f59e0b;font-size:16px;width:16px;height:16px;margin-top:1px;"></span>
-                            <span style="font-size:11px;line-height:1.4;color:#92400e;">
+                            <span class="dashicons dashicons-info zappoppop-logic-notice-ico"></span>
+                            <span class="zappoppop-logic-notice-txt">
                                 <strong><?php esc_html_e('Conditional Logic Locked:', 'zappoppop'); ?></strong> <?php esc_html_e('Add at least one element to this canvas to enable conditional triggers or sequential rules.', 'zappoppop'); ?>
                             </span>
                         </div>
 
                         <!-- Conditional Logic Checkbox -->
                         <div style="margin-bottom:12px;">
-                            <label style="font-size:12px;font-weight:700;color:#1e293b;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-                                <input type="checkbox" id="set-canvas-logic-enable" value="1"> <?php esc_html_e('Enable Conditional Logic', 'zappoppop'); ?>
-                            </label>
-                            <p style="margin:4px 0 0 20px;font-size:11px;color:#64748b;line-height:1.4;">
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                                <label for="set-canvas-logic-enable" style="font-size:11px;font-weight:700;color:#475569;margin:0;text-transform:uppercase;cursor:pointer;"><?php esc_html_e('Enable Conditional Logic', 'zappoppop'); ?></label>
+                                <span class="zappoppop-ovf-switch">
+                                    <input type="checkbox" id="set-canvas-logic-enable" value="1" role="switch" aria-label="<?php esc_attr_e('Enable conditional logic for this canvas', 'zappoppop'); ?>">
+                                    <span class="zappoppop-ovf-track"></span>
+                                </span>
+                            </div>
+                            <p style="margin:4px 0 0;font-size:11px;color:#64748b;line-height:1.4;">
                                 <?php esc_html_e('Control whether this canvas is displayed or skipped based on user input from prior steps.', 'zappoppop'); ?>
                             </p>
                         </div>

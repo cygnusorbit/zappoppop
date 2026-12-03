@@ -47,6 +47,23 @@ class ZapPopPop_Admin_Assets {
         wp_enqueue_style('zappoppop-rtl', ZAPPOPPOP_URL . 'admin/css/zappoppop-rtl.css', [], self::ver());
     }
 
+    /** ZAPPOPPOP_DISPLAY_SCOPE: page / post picker script, styles and its localized data (builder + Settings). */
+    protected function enqueue_page_picker($ver) {
+        wp_enqueue_style('zappoppop-page-picker-css', ZAPPOPPOP_URL . 'admin/css/zappoppop-page-picker.css', [], $ver);
+        wp_enqueue_script('zappoppop-page-picker-js', ZAPPOPPOP_URL . 'admin/js/zappoppop-page-picker.js', ['jquery'], $ver, true);
+        wp_localize_script('zappoppop-page-picker-js', 'zappoppop_picker_vars', [
+            'ajax_url'      => admin_url('admin-ajax.php'),
+            'nonce'         => wp_create_nonce('zappoppop_admin_nonce'),
+            'default_scope' => (zappoppop_get_setting('trigger_scope_default', 'site') === 'select') ? 'select' : 'site',
+            'default_ids'   => array_values(array_filter(array_map('absint', (array) zappoppop_get_setting('trigger_scope_ids', [])))),
+            'i18n'          => [
+                'search' => __('Search pages and posts…', 'zappoppop'),
+                'none'   => __('No pages or posts found.', 'zappoppop'),
+                'remove' => __('Remove', 'zappoppop'),
+            ],
+        ]);
+    }
+
     public function enqueue_assets($hook) {
         $zappoppop_page = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
         if (strpos($hook, 'zappoppop') === false && strpos($zappoppop_page, 'zappoppop') === false) {
@@ -105,6 +122,7 @@ class ZapPopPop_Admin_Assets {
 
         // 2. Visual Builder Assets (Equipped with Typography and Custom Fonts)
         if ($page === 'zappoppop-builder') {
+            $this->enqueue_page_picker(self::ver()); /* ZAPPOPPOP_DISPLAY_SCOPE */
             wp_enqueue_style('zappoppop-builder-css', ZAPPOPPOP_URL . 'admin/css/builder.css', [], self::ver());
             /* Builder boot: hides the page until styles are ready (head, render-blocking) and styles the loader */
             wp_enqueue_style('zappoppop-fouc-guard', ZAPPOPPOP_URL . 'admin/css/inline/builder-fouc-guard.css', [], self::ver());
@@ -226,6 +244,9 @@ class ZapPopPop_Admin_Assets {
 
             wp_enqueue_script('zappoppop-builder-preview-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-preview.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-canvas-js', 'zappoppop-builder-io-js'], self::ver(), true);
             wp_enqueue_media();
+            if (file_exists(ZAPPOPPOP_PATH . 'assets/vendor/html2canvas/html2canvas.min.js')) { /* ZPP_AUTO_THUMB: bundled locally (MIT), never from a CDN */
+                wp_enqueue_script('zappoppop-html2canvas', ZAPPOPPOP_URL . 'assets/vendor/html2canvas/html2canvas.min.js', [], '1.4.1', true);
+            }
             wp_enqueue_script('zappoppop-builder-template-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-template.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-io-js', 'zappoppop-builder-settings-js'], self::ver(), true);
             wp_enqueue_script('zappoppop-builder-template-drop-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-template-drop.js', ['jquery', 'zappoppop-builder-template-js'], self::ver(), true);
             wp_enqueue_script('zappoppop-builder-save-menu-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-save-menu.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-io-js'], self::ver(), true);
@@ -251,6 +272,10 @@ class ZapPopPop_Admin_Assets {
                 'save_template' => (function () {
                     $s = get_option('zappoppop_settings', []);
                     return (is_array($s) && !empty($s['builder_save_template'])) ? 1 : 0;
+                })(),
+                'auto_thumbnail' => (function () { /* ZPP_AUTO_THUMB */
+                    $s = get_option('zappoppop_settings', []);
+                    return (!is_array($s) || !array_key_exists('builder_auto_thumbnail', $s) || !empty($s['builder_auto_thumbnail'])) ? 1 : 0;
                 })(),
                 'alignment_tool' => (function () {
                     $s = get_option('zappoppop_settings', []);
@@ -322,6 +347,8 @@ class ZapPopPop_Admin_Assets {
             wp_enqueue_script('zappoppop-settings-tools-js', ZAPPOPPOP_URL . 'admin/js/settings/settings-tools.js', ['jquery'], self::ver(), true);
             wp_enqueue_script('zappoppop-settings-pages-js', ZAPPOPPOP_URL . 'admin/js/settings/settings-pages.js', ['jquery', 'jquery-ui-sortable', 'zappoppop-settings-tabs-js'], self::ver(), true);
             $this->enqueue_modules_ui($set_ver, ['zappoppop-settings-css']);
+            $this->enqueue_page_picker($set_ver); /* ZAPPOPPOP_DISPLAY_SCOPE */
+            wp_enqueue_script('zappoppop-settings-display-scope-js', ZAPPOPPOP_URL . 'admin/js/settings/settings-display-scope.js', ['jquery', 'zappoppop-page-picker-js', 'zappoppop-settings-tabs-js'], $set_ver, true);
             wp_enqueue_script('zappoppop-settings-modules-js', ZAPPOPPOP_URL . 'admin/js/settings/settings-modules.js', ['jquery', 'jquery-ui-sortable', 'zappoppop-settings-tabs-js', 'zappoppop-modules-api-js'], self::ver(), true);
             wp_enqueue_script('zappoppop-settings-search-js', ZAPPOPPOP_URL . 'admin/js/settings/settings-search.js', ['jquery', 'zappoppop-settings-tabs-js'], self::ver(), true);
             wp_enqueue_script('zappoppop-settings-reset-js', ZAPPOPPOP_URL . 'admin/js/settings/settings-reset.js', ['jquery', 'zappoppop-settings-tabs-js'], self::ver(), true);
@@ -536,6 +563,8 @@ class ZapPopPop_Admin_Assets {
                         'active'     => __('Active', 'zappoppop'),
                         'inactive'   => __('Inactive', 'zappoppop'),
                         'installed'  => __('Add-on installed. Click Activate to turn it on.', 'zappoppop'),
+                        'installedActivated' => __('Add-on installed and activated. Reloading…', 'zappoppop'), /* ZAPPOPPOP_ADDON_FLOW_V2 */
+                        'moduleInstalled' => __('Module installed. Reloading…', 'zappoppop'),
                         'activated'  => __('Add-on activated. Reloading to load its modules…', 'zappoppop'),
                         'failed'     => __('Something went wrong. Please try again.', 'zappoppop'),
                         'native'     => __('Use the WordPress Plugins screen', 'zappoppop'),

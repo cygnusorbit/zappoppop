@@ -4,7 +4,7 @@
         "description": "699x267 wooden-panel signup with name and email fields, plus a 350x400 mobile layout. For early-access and special-offer lists.",
         "category": "lead-gen",
         "image": "images/WoodPanel.png",
-        "download": true,
+        "download": false,
         "assets": [
             "images/Wood-Panel.png",
             "images/WoodPanel.png"

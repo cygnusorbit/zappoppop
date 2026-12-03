@@ -61,12 +61,11 @@ $test_mode        = !empty($settings['test_mode']);
         <tr>
             <th scope="row"><?php esc_html_e('Watermark Branding', 'zappoppop'); ?></th>
             <td>
-                <label>
+                <label class="zpp-tgl-row">
                     <input type="checkbox" class="zpp-tgl" name="settings[powered_by_badge]" value="1" <?php checked($powered_by_badge); ?>>
                     <?php esc_html_e('Display small "Powered by ZapPopPop" badge on public popups', 'zappoppop'); ?>
                 </label>
-                <br>
-                <label>
+                <label class="zpp-tgl-row">
                     <input type="checkbox" class="zpp-tgl" name="settings[powered_by_badge_nolink]" value="1" <?php checked($powered_by_nolink); ?>>
                     <?php esc_html_e('Disable hyperlink on the badge (show as plain text, no link to zappoppop.com)', 'zappoppop'); ?>
                 </label>
@@ -75,7 +74,7 @@ $test_mode        = !empty($settings['test_mode']);
         <tr>
             <th scope="row"><?php esc_html_e('Administrator Test Mode', 'zappoppop'); ?></th>
             <td>
-                <label>
+                <label class="zpp-tgl-row">
                     <input type="checkbox" class="zpp-tgl" name="settings[test_mode]" value="1" <?php checked($test_mode); ?>>
                     <?php esc_html_e('Enable test mode (Popups only trigger for logged-in site administrators)', 'zappoppop'); ?>
                 </label>

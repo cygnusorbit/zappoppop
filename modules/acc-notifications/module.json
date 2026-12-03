@@ -2,7 +2,7 @@
     "schema": 1,
     "slug": "acc-notifications",
     "name": "Notifications",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "author": "ZapPopPop",
     "description": "Notification messages for popup events.",
     "image": "icon.svg",

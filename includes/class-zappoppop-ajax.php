@@ -18,6 +18,7 @@ class ZapPopPop_Ajax {
             'ZapPopPop_Ajax_Template_Bundle' => 'class-ajax-template-bundle.php',
             'ZapPopPop_Ajax_Saved_Defaults' => 'class-ajax-saved-defaults.php',
             'ZapPopPop_Ajax_Guide' => 'class-ajax-guide.php',
+            'ZapPopPop_Ajax_Display_Targets' => 'class-ajax-display-targets.php', /* ZAPPOPPOP_DISPLAY_SCOPE */
         ];
 
         foreach ($modules as $class => $file) {

@@ -588,7 +588,7 @@ class ZapPopPop_Modules {
     public static function defaults() {
         $out = [];
         foreach (self::installed() as $slug => $m) {
-            $out[$slug] = ($m['locked'] || $m['default_active']) ? 1 : 0;
+            $out[$slug] = 1; /* ZAPPOPPOP_MODULE_ADDON_ACTIVE: installed = active */
         }
         return $out;
     }

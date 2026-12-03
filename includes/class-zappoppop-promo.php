@@ -463,12 +463,11 @@ class ZapPopPop_Promo {
     }
 
     /** Opening attributes for a locked card or row: opens the dialog when it exists. */
-    private static function lock_attrs($entry, $popup_ok) {
-        $a = ' data-zpp-pro-name="' . esc_attr($entry['name']) . '"';
+    private static function print_lock_attrs($entry, $popup_ok) {
+        echo ' data-zpp-pro-name="' . esc_attr($entry['name']) . '"';
         if ($popup_ok) {
-            $a .= ' data-zpp-pro-lock="1" role="button" tabindex="0" aria-haspopup="dialog"';
+            echo ' data-zpp-pro-lock="1" role="button" tabindex="0" aria-haspopup="dialog"';
         }
-        return $a;
     }
 
     private static function render_extensions($item) {
@@ -485,7 +484,9 @@ class ZapPopPop_Promo {
         }
         echo '<div class="zpp-ext-grid zpp-pro-lock-grid">';
         foreach ($item['entries'] as $e) {
-            echo '<div class="zpp-ext-item zpp-pro-lock-item"' . self::lock_attrs($e, $popup_ok) . '>';
+            echo '<div class="zpp-ext-item zpp-pro-lock-item"';
+            self::print_lock_attrs($e, $popup_ok);
+            echo '>';
             echo '<div class="zpp-ext-item-top"><span class="zpp-ext-item-img is-empty"><span class="dashicons ' . esc_attr($e['icon']) . '" aria-hidden="true"></span></span>';
             echo '<div class="zpp-ext-item-head"><h3 class="zpp-ext-item-name">' . esc_html($e['name']) . '</h3>';
             echo '<span class="zpp-mod-pill is-lock">' . esc_html($e['badge'] !== '' ? $e['badge'] : $badge) . '</span></div></div>';
@@ -495,8 +496,7 @@ class ZapPopPop_Promo {
             echo '<div class="zpp-pro-lock-cta">';
             $zpp_cta_label = $item['cta'] !== '' ? $item['cta'] : __('Available in Pro', 'zappoppop');
             if ($item['url'] !== '') {
-                $zpp_cta_attr = !empty($item['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
-                echo '<a class="zpp-pro-lock-btn" href="' . esc_url($item['url']) . '"' . $zpp_cta_attr . '><span class="dashicons dashicons-lock" aria-hidden="true"></span>' . esc_html($zpp_cta_label) . '</a>';
+                echo '<a class="zpp-pro-lock-btn" href="' . esc_url($item['url']) . '"' . (!empty($item['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '') . '><span class="dashicons dashicons-lock" aria-hidden="true"></span>' . esc_html($zpp_cta_label) . '</a>';
             } else {
                 echo '<span class="zpp-pro-lock-btn"><span class="dashicons dashicons-lock" aria-hidden="true"></span>' . esc_html($zpp_cta_label) . '</span>';
             }
@@ -547,38 +547,47 @@ class ZapPopPop_Promo {
     }
 
     private static function render_lock_control($c) {
+        $zpp_h = '';
         $lab = esc_attr($c['label']);
-        echo '<div class="zpp-pro-ctl zpp-pro-ctl--' . esc_attr($c['type']) . '">';
-        echo '<span class="zpp-pro-ctl-label">' . esc_html($c['label']) . '</span>';
+        $zpp_h .= '<div class="zpp-pro-ctl zpp-pro-ctl--' . esc_attr($c['type']) . '">';
+        $zpp_h .= '<span class="zpp-pro-ctl-label">' . esc_html($c['label']) . '</span>';
         $common = ' disabled tabindex="-1" aria-disabled="true" data-zpp-static="1" aria-label="' . $lab . '"';
         switch ($c['type']) {
             case 'toggle':
-                echo '<span class="zappoppop-ovf-switch"><input type="checkbox" role="switch"' . $common . ($c['on'] ? ' checked' : '') . '><span class="zappoppop-ovf-track"></span></span>';
+                $zpp_h .= '<span class="zappoppop-ovf-switch"><input type="checkbox" role="switch"' . $common . ($c['on'] ? ' checked' : '') . '><span class="zappoppop-ovf-track"></span></span>';
                 break;
             case 'select':
-                echo '<select class="widefat"' . $common . '>';
+                $zpp_h .= '<select class="widefat"' . $common . '>';
                 foreach ($c['options'] as $o) {
-                    echo '<option' . ($o === $c['value'] ? ' selected' : '') . '>' . esc_html($o) . '</option>';
+                    $zpp_h .= '<option' . ($o === $c['value'] ? ' selected' : '') . '>' . esc_html($o) . '</option>';
                 }
-                echo '</select>';
+                $zpp_h .= '</select>';
                 break;
             case 'textarea':
-                echo '<textarea class="widefat" rows="3"' . $common . '>' . esc_textarea($c['value']) . '</textarea>';
+                $zpp_h .= '<textarea class="widefat" rows="3"' . $common . '>' . esc_textarea($c['value']) . '</textarea>';
                 break;
             case 'color':
-                echo '<input type="color" value="' . esc_attr($c['value']) . '"' . $common . '>';
+                $zpp_h .= '<input type="color" value="' . esc_attr($c['value']) . '"' . $common . '>';
                 break;
             case 'range':
-                echo '<input type="range" min="0" max="100" value="' . (int) $c['value'] . '"' . $common . '>';
+                $zpp_h .= '<input type="range" min="0" max="100" value="' . (int) $c['value'] . '"' . $common . '>';
                 break;
             case 'number':
-                echo '<input type="number" class="widefat" value="' . esc_attr($c['value']) . '"' . $common . '>';
+                $zpp_h .= '<input type="number" class="widefat" value="' . esc_attr($c['value']) . '"' . $common . '>';
                 break;
             default:
-                echo '<input type="text" class="widefat" value="' . esc_attr($c['value']) . '"' . $common . '>';
+                $zpp_h .= '<input type="text" class="widefat" value="' . esc_attr($c['value']) . '"' . $common . '>';
         }
-        echo '</div>';
+        $zpp_h .= '</div>';
+        echo wp_kses($zpp_h, self::lock_control_allowed_html());
     }
+
+    private static function lock_control_allowed_html() {
+        $c = array('class' => true, 'role' => true, 'tabindex' => true, 'disabled' => true, 'checked' => true, 'selected' => true, 'value' => true, 'type' => true,
+                   'rows' => true, 'min' => true, 'max' => true, 'step' => true, 'data-*' => true, 'aria-*' => true);
+        return array('div' => $c, 'span' => $c, 'input' => $c, 'select' => $c, 'option' => $c, 'textarea' => $c);
+    }
+
 
     /* ZAPPOPPOP_PRO_PREVIEW: static copy of a Pro accordion (defaults/pro-preview/<slug>.html), shown greyed out */
     private static function preview_html($e) {
@@ -651,8 +660,7 @@ class ZapPopPop_Promo {
             if ($as_popup) {
                 echo '<div class="zpp-pro-acc-overlay"><button type="button" class="button zpp-pro-acc-cta" data-zpp-pro-lock="1" data-zpp-pro-name="' . esc_attr($e['name']) . '">' . esc_html($o_text) . '</button></div>';
             } elseif ($as_link) {
-                $attr = $item['overlay_new_tab'] ? ' target="_blank" rel="noopener noreferrer"' : '';
-                echo '<div class="zpp-pro-acc-overlay"><a class="button zpp-pro-acc-cta" href="' . esc_url($o_url) . '"' . $attr . '>' . esc_html($o_text) . '</a></div>';
+                echo '<div class="zpp-pro-acc-overlay"><a class="button zpp-pro-acc-cta" href="' . esc_url($o_url) . '"' . ($item['overlay_new_tab'] ? ' target="_blank" rel="noopener noreferrer"' : '') . '>' . esc_html($o_text) . '</a></div>';
             }
             echo '</div></div></div>';
         }

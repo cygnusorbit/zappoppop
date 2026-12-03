@@ -89,8 +89,16 @@
             $('.zappoppop-csubtab').on('click', function(e) {
                 e.preventDefault();
                 var tab = $(this).data('tab');
-                $('.zappoppop-csubtab').removeClass('active');
+                $('.zappoppop-csubtab').removeClass('active').each(function() {
+                    /* ZAPPOPPOP_CSUBTAB_INSTANT: drop stale inline theme paint so the CSS state applies on the same frame */
+                    this.style.removeProperty('color');
+                    this.style.removeProperty('border-bottom-color');
+                });
                 $(this).addClass('active');
+                /* ZAPPOPPOP_CSUBTAB_ROLE: keep the theme role attribute in step with the class (no delayed repaint) */
+                $('.zappoppop-csubtab').each(function() {
+                    this.setAttribute('data-zpp-role', $(this).hasClass('active') ? 'subtab-active' : 'subtab-inactive');
+                });
 
                 $('.zappoppop-csubcontent').hide();
                 $('#csub-tab-' + tab).show();

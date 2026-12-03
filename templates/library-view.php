@@ -10,6 +10,9 @@ $templates = []; /* ZAPPOPPOP_NO_HARDCODED */
 // User-saved templates (Builder > Save As Template)
 $zappoppop_user_tpls = get_option('zappoppop_user_templates', []);
 $zappoppop_user_cards = [];
+/* ZPP_LIB_LOCKED: ids (My Templates) that a companion plugin marks as store downloads: no Download, no Edit */
+$zappoppop_locked_ids = apply_filters('zappoppop_library_locked_ids', []);
+$zappoppop_locked_ids = is_array($zappoppop_locked_ids) ? array_map('strval', $zappoppop_locked_ids) : [];
 if (is_array($zappoppop_user_tpls)) {
     foreach (array_reverse($zappoppop_user_tpls) as $ut) {
         if (!is_array($ut) || empty($ut['id'])) { continue; }
@@ -23,6 +26,9 @@ if (is_array($zappoppop_user_tpls)) {
             'bg_preview'  => 'linear-gradient(135deg, #00a32a, #0f172a)',
             'image'       => isset($ut['image']) ? $ut['image'] : '',
             'user'        => true,
+            'no_download' => in_array((string) $ut['id'], $zappoppop_locked_ids, true),
+            'no_edit'     => in_array((string) $ut['id'], $zappoppop_locked_ids, true),
+            'pro_missing' => (isset($ut['requires']) && $ut['requires'] === 'pro') && !(class_exists('ZapPopPop_Pro_API') && ZapPopPop_Pro_API::is_active()), /* ZPP_REQUIRES */
             'added'       => isset($ut['created']) ? (int) $ut['created'] : 0, /* ZPP_NEW_USER */
             'config'      => [
                 'meta'     => ['width' => isset($ut['width']) ? (int) $ut['width'] : 640, 'height' => isset($ut['height']) ? (int) $ut['height'] : 400, 'bg_mode' => 'solid', 'bg_color' => '#ffffff'],
@@ -123,7 +129,7 @@ foreach ($templates as $zappoppop_i => $zappoppop_t) {
         </p>
     <?php endif; ?>
 
-    <?php do_action('zappoppop_library_ai_slot'); /* ZPP_AI_LIB_SLOT: Generate with AI (Pro card, or the dismissible Pro hint in core) */ ?>
+    <?php /* ZPP_LIB_AI_BTN: inline Generate with AI card removed; the button lives in the top bar (bar-actions.php) */ ?>
     <?php do_action('zappoppop_library_promo_slot'); /* ZPP_LIB_PROMO: dismissible hint about the Pro template library */ ?>
 
     <!-- Responsive Template Cards Grid -->

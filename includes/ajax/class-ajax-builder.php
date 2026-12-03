@@ -99,6 +99,16 @@ class ZapPopPop_Ajax_Builder {
         if (is_object($zappoppop_obj) && isset($zappoppop_obj->settings) && is_object($zappoppop_obj->settings)) {
             unset($zappoppop_obj->settings->module_order);
         }
+        /* ZAPPOPPOP_DISPLAY_SCOPE: Display Triggers > Show On is 'site' or 'select'; the page / post list is positive integers only */
+        if (is_object($zappoppop_obj) && isset($zappoppop_obj->settings) && is_object($zappoppop_obj->settings) && isset($zappoppop_obj->settings->triggers) && is_object($zappoppop_obj->settings->triggers)) {
+            $zappoppop_tg = $zappoppop_obj->settings->triggers;
+            if (isset($zappoppop_tg->display_on)) {
+                $zappoppop_tg->display_on = ($zappoppop_tg->display_on === 'select') ? 'select' : 'site';
+            }
+            if (isset($zappoppop_tg->display_ids)) {
+                $zappoppop_tg->display_ids = array_slice(array_values(array_unique(array_filter(array_map('absint', (array) $zappoppop_tg->display_ids)))), 0, 200);
+            }
+        }
         /* ZAPPOPPOP_NOTIFICATIONS_WHITELIST: allow-list the Notifications module */
         if (is_object($zappoppop_obj) && isset($zappoppop_obj->settings) && is_object($zappoppop_obj->settings)) {
             $zappoppop_nin = isset($zappoppop_obj->settings->notifications) ? $zappoppop_obj->settings->notifications : array();

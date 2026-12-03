@@ -72,3 +72,8 @@ body .zpp-cat-hd h3 { margin: 0; padding: 0; color: var(--zpp-c-modal-head-text,
 .zpp-cat-msg[hidden] { display: none; }
 .zpp-cat-msg.is-error { border-left-color: var(--zpp-c-danger, #b32d2e); color: var(--zpp-c-danger, #b32d2e); }
 .zpp-cat-ft { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: var(--zpp-bw, 1px) solid var(--zpp-c-border, #cbd5e1); background: var(--zpp-c-modal-bg, #fff); }
+
+/* ZAPPOPPOP_CAT_DEFAULTS */
+.zpp-cat-ft-defaults { display: -webkit-box; display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; gap: 8px; margin-right: auto; }
+.zpp-cat-ft { -ms-flex-wrap: wrap; flex-wrap: wrap; }
+.zpp-cat-ft .button:disabled { opacity: .5; cursor: not-allowed; }

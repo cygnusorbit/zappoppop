@@ -277,7 +277,7 @@ class ZapPopPop_Sanitizer {
      * Late escaping for settings-drawer accordions (admin only): the post allow-list plus the form controls and
      * data-/aria- attributes the accordions need. Scripts, iframes and event attributes are never allowed. ZAPPOPPOP_P36_ADMIN_KSES
      */
-    public static function kses_admin($html) {
+    public static function admin_allowed_html() {
         $allowed = wp_kses_allowed_html('post');
         $common  = array('class' => true, 'id' => true, 'style' => true, 'title' => true, 'data-*' => true, 'aria-*' => true, 'hidden' => true, 'role' => true);
         $extra = array(
@@ -293,7 +293,11 @@ class ZapPopPop_Sanitizer {
         foreach ($extra as $tag => $attrs) {
             $allowed[$tag] = (isset($allowed[$tag]) && is_array($allowed[$tag]) ? $allowed[$tag] : array()) + $attrs + $common;
         }
-        return wp_kses((string) $html, $allowed);
+        return $allowed;
+    }
+
+    public static function kses_admin($html) {
+        return wp_kses((string) $html, self::admin_allowed_html());
     }
 
     public static function kses_render($html) {

@@ -50,7 +50,7 @@ if (!defined('ABSPATH')) {
                     }
                     ob_start();
                     if ($zappoppop_acc_trusted) {
-                        echo ZapPopPop_Sanitizer::kses_admin(ZapPopPop_Modules_Engine::render_accordion($zappoppop_acc_decl[$zappoppop_acc_key]));
+                        echo wp_kses(ZapPopPop_Modules_Engine::render_accordion($zappoppop_acc_decl[$zappoppop_acc_key]), ZapPopPop_Sanitizer::admin_allowed_html());
                     } else {
                         include $zappoppop_acc_file;
                     }
@@ -66,7 +66,7 @@ if (!defined('ABSPATH')) {
                             $zappoppop_acc_html = '<div class="zappoppop-module-off" style="display:none !important;">' . $zappoppop_acc_html . '</div>';
                         }
                     }
-                    echo ZapPopPop_Sanitizer::kses_admin($zappoppop_acc_html);
+                    echo wp_kses($zappoppop_acc_html, ZapPopPop_Sanitizer::admin_allowed_html());
                 }
             }
             ?>

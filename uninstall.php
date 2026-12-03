@@ -54,12 +54,14 @@ if (!function_exists('zappoppop_uninstall_site')) {
         delete_option('zappoppop_modules_state');
         delete_option('zappoppop_modules_orphans');
         delete_option('zappoppop_modules_seeded');
+        delete_option('zappoppop_modules_seen'); /* ZAPPOPPOP_MODULE_ADDON_ACTIVE */
         delete_option('zappoppop_hidden_presets');
         delete_option('zappoppop_library_categories');
         delete_option('zappoppop_library_cat_aliases');
         delete_option('zappoppop_library_cats_v');
         delete_option('zappoppop_module_categories');
         delete_option('zappoppop_module_category_map');
+        delete_option('zappoppop_module_category_default'); /* ZAPPOPPOP_CAT_DEFAULTS */
         delete_option('zappoppop_module_image_map');
 
         // 2b. Remove the per-user builder guide progress.
@@ -76,7 +78,7 @@ if (!function_exists('zappoppop_uninstall_site')) {
 
         // 4. Remove the uploaded data and module folders of this site (symlinks are unlinked, never followed).
         $zappoppop_upload_dir = wp_upload_dir();
-        foreach (['zappoppop', 'zappoppop-modules', 'zappoppop-submissions'] as $zappoppop_sub) {
+        foreach (['zappoppop', 'zappoppop-modules', 'zappoppop-submissions', 'zappoppop-templates'] as $zappoppop_sub) {
             $zappoppop_root = $zappoppop_upload_dir['basedir'] . '/' . $zappoppop_sub;
             if (!is_dir($zappoppop_root) || is_link($zappoppop_root)) {
                 continue;

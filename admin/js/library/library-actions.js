@@ -16,11 +16,12 @@
             var $use = $(this), id = $use.attr('data-id');
             label($use, wp.i18n.__('Import & Edit', 'zappoppop'));
             var isPreset = $use.closest('.zappoppop-tpl-card').attr('data-preset') === '1'; /* ZAPPOPPOP_PRESET_HIDE: bundled templates get Delete (no Edit) */
-            if (!isPreset && !$use.siblings('.zappoppop-usertpl-edit').length) {
+            var noEdit = $use.closest('.zappoppop-tpl-card').attr('data-noedit') === '1'; /* ZPP_LIB_LOCKED */
+            if (!isPreset && !noEdit && !$use.siblings('.zappoppop-usertpl-edit').length) {
                 $('<button type="button" class="button button-small zappoppop-usertpl-edit"></button>').attr('data-id', id).insertAfter($use);
             }
             if (!$use.siblings('.zappoppop-usertpl-del').length) {
-                var $after = isPreset ? ($use.siblings('.zappoppop-usertpl-dl').length ? $use.siblings('.zappoppop-usertpl-dl').first() : $use) : $use.siblings('.zappoppop-usertpl-edit').first();
+                var $after = (isPreset || noEdit) ? ($use.siblings('.zappoppop-usertpl-dl').length ? $use.siblings('.zappoppop-usertpl-dl').first() : $use) : $use.siblings('.zappoppop-usertpl-edit').first();
                 $('<button type="button" class="button button-small zappoppop-usertpl-del"></button>').attr('data-id', id).insertAfter($after);
             }
             label($use.siblings('.zappoppop-usertpl-edit'), 'Edit');
@@ -32,10 +33,21 @@
     function $m() { return $('#zappoppop-te-modal'); }
     function msg(t, ok) { $('#zappoppop-te-msg').css('color', ok ? '#008a20' : '#b32d2e').text(t).show(); }
 
+    /* ZPP_STORE_READY: soft hint, never blocks Update */
+    function hint() {
+        var miss = [], cat = $('#zappoppop-te-category').val() || 'custom';
+        if (!$.trim($('#zappoppop-te-desc').val())) { miss.push(wp.i18n.__('description', 'zappoppop')); }
+        if ((cat === 'custom' || cat === '') && !/\s-\s/.test($('#zappoppop-te-name').val() || '')) { miss.push(wp.i18n.__('category', 'zappoppop')); }
+        if (!$('#zappoppop-te-image').val()) { miss.push(wp.i18n.__('thumbnail image', 'zappoppop')); }
+        if (miss.length) { $('#zappoppop-te-msg').css('color', '#996800').text(wp.i18n.__('For a store-ready export, add:', 'zappoppop') + ' ' + miss.join(', ')).show(); }
+        else { $('#zappoppop-te-msg').hide().text(''); }
+    }
+
     function setImage(url) {
         $('#zappoppop-te-image').val(url || '');
         $('#zappoppop-te-prev').toggleClass('has-img', !!url)
             .css('background-image', url ? 'url("' + String(url).replace(/"/g, '%22') + '")' : 'none');
+        hint();
     }
 
     function pickImage() {
@@ -79,6 +91,7 @@
                 }
                 $('#zappoppop-te-elements').html(html || '<em>No elements</em>');
                 $('#zappoppop-te-update').prop('disabled', false);
+                hint();
                 $m().css('display', 'flex');
                 $('#zappoppop-te-name').focus();
             },
@@ -116,6 +129,7 @@
             .on('click.zppAct', '#zappoppop-te-upload, #zappoppop-te-prev', function (e) { e.preventDefault(); pickImage(); })
             .on('click.zppAct', '#zappoppop-te-remove', function (e) { e.preventDefault(); setImage(''); })
             .on('click.zppAct', '#zappoppop-te-update', function (e) { e.preventDefault(); update(); })
+            .on('input.zppAct change.zppAct', '#zappoppop-te-name, #zappoppop-te-desc, #zappoppop-te-category', function () { hint(); })
             .on('keydown.zppAct', function (e) { if (e.keyCode === 27 && $m().is(':visible')) { closeEdit(); } });
     });
 })(window, jQuery);

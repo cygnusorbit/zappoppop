@@ -1,5 +1,19 @@
+<!-- ZAPPOPPOP_DISPLAY_SCOPE -->
+<div class="zappoppop-trig-field">
+    <label for="trig-display-on">Show On</label>
+    <select id="trig-display-on" class="widefat">
+        <option value="site">Entire Site</option>
+        <option value="select">Select Page or Post</option>
+    </select>
+</div>
+<div class="zappoppop-trig-sub" id="trig-display-wrap" hidden>
+    <div id="trig-display-picker"></div>
+</div>
+<div class="zappoppop-trig-sub zappoppop-trig-note"><label>Choose where this popup opens on its own. Embed codes, buttons and links work on any page.</label></div>
+<hr class="zappoppop-trig-hr">
+
 <div class="zappoppop-trig-row"><span>On Page Load</span>
-    <label class="zappoppop-sw"><input type="checkbox" id="trig-load" value="1"><span class="zappoppop-sw-track"></span></label></div>
+    <label class="zappoppop-sw"><input type="checkbox" id="trig-load" value="1" checked><span class="zappoppop-sw-track"></span></label></div>
 <div class="zappoppop-trig-sub" data-for="trig-load">
     <label for="trig-load-delay">Delay (seconds)</label>
     <input type="number" id="trig-load-delay" min="0" max="3600" step="1" value="0" placeholder="0" class="widefat">
@@ -14,7 +28,7 @@
 <div class="zappoppop-trig-sub zappoppop-trig-note"><label>Opens on every page load, only on pages that contain this popup's shortcode or widget code. Not shown anywhere else.</label></div>
 
 <div class="zappoppop-trig-row"><span>Appear Continuously Every X Hours</span>
-    <label class="zappoppop-sw"><input type="checkbox" id="trig-repeat" value="1"><span class="zappoppop-sw-track"></span></label></div>
+    <label class="zappoppop-sw"><input type="checkbox" id="trig-repeat" value="1" checked><span class="zappoppop-sw-track"></span></label></div>
 <div class="zappoppop-trig-sub" data-for="trig-repeat">
     <label for="trig-repeat-hours">Repeat every (hours)</label>
     <input type="number" id="trig-repeat-hours" min="1" max="720" step="1" value="24" placeholder="24" class="widefat">
@@ -36,4 +50,6 @@
     <input type="number" id="set-trigger-scroll-depth" class="widefat" min="1" max="100" step="1" value="50" placeholder="50">
     <input type="hidden" id="trig-scroll-val" value="50">
 </div>
+
+<div class="zappoppop-trig-sub zappoppop-trig-note" id="trig-none-note" style="display:none"><label>No display trigger is on. The popup stays hidden until a button, link or the JS API opens it, unless another trigger module opens it.</label></div>
 

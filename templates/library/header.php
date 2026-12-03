@@ -10,7 +10,6 @@ if (!class_exists('ZapPopPop_Ajax_Templates')) { require_once ZAPPOPPOP_PATH . '
 ?>
 <h1 class="screen-reader-text"><?php esc_html_e('Popups & Templates Library', 'zappoppop'); ?></h1>
 <?php include ZAPPOPPOP_PATH . 'templates/partials/dash-bar.php'; ?>
-<?php include ZAPPOPPOP_PATH . 'templates/library/import-zone.php'; ?>
 
 <div class="zappoppop-library-header">
     <div class="zappoppop-library-toolbar">

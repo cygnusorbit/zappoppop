@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ZapPopPop 1.0.14\n"
+"Project-Id-Version: ZapPopPop 1.0.17\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/zappoppop\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T03:42:24+00:00\n"
+"POT-Creation-Date: 2026-11-30T13:34:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: scripts/make-pot.py\n"
 "X-Domain: zappoppop\n"
@@ -55,6 +55,1026 @@ msgstr ""
 msgid "This layer uses a different click action. Change it in Logic > Action & Click Routing."
 msgstr ""
 
+#: .patch-backups/bak-lib03/templates/library-view.php:19 .patch-backups/bak-lib04/templates/library-view.php:19 .patch-backups/bak-lib06/templates__library-view.php:19 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library-view.php:19 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:401 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:433 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:467 .patch-backups/bak-lib24/templates__library-view.php:22 admin/js/zappoppop-i18n-catalog.js:330 includes/ajax/class-ajax-templates.php:401 includes/ajax/class-ajax-templates.php:433 includes/ajax/class-ajax-templates.php:467 templates/library-view.php:22
+msgid "My Templates"
+msgstr ""
+
+#: .patch-backups/bak-lib03/templates/library-view.php:43 .patch-backups/bak-lib04/templates/library-view.php:43 .patch-backups/bak-lib04/templates/library-view.php:75 .patch-backups/bak-lib06/templates__library-view.php:43 .patch-backups/bak-lib06/templates__library-view.php:75 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library-view.php:43 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library-view.php:75 .patch-backups/bak-lib24/templates__library-view.php:48 .patch-backups/bak-lib24/templates__library-view.php:80 templates/library-view.php:49 templates/library-view.php:81
+msgid "Premade"
+msgstr ""
+
+#. translators: %d: number of deleted templates
+#: .patch-backups/bak-lib03/templates/library-view.php:81 .patch-backups/bak-lib04/templates/library-view.php:121 .patch-backups/bak-lib06/templates__library-view.php:121
+msgid "%d deleted template."
+msgid_plural "%d deleted templates."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of deleted templates
+#. translators: %d: number of hidden templates
+#: .patch-backups/bak-lib03/templates/library-view.php:82 .patch-backups/bak-lib04/templates/library-view.php:122 .patch-backups/bak-lib06/templates__library-view.php:122 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library-view.php:122 .patch-backups/bak-lib24/templates__library-view.php:127 includes/admin/class-zappoppop-list-table.php:52 includes/admin/class-zappoppop-list-table.php:244 templates/library-view.php:128
+msgid "Restore"
+msgstr ""
+
+#: .patch-backups/bak-lib03/templates/library/bar-actions.php:7 templates/library/bar-actions.php:7 templates/library/modal-categories.php:9
+msgid "Manage Categories"
+msgstr ""
+
+#: .patch-backups/bak-lib03/templates/library/grid.php:41 .patch-backups/bak-lib06/templates__library__grid.php:41 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library__grid.php:41 .patch-backups/bak-lib24/templates__library__grid.php:41 templates/library/grid.php:41
+msgid "New"
+msgstr ""
+
+#. translators: 1: number of elements, 2: canvas width in pixels, 3: canvas height in pixels
+#: .patch-backups/bak-lib03/templates/library/grid.php:46 .patch-backups/bak-lib06/templates__library__grid.php:46 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library__grid.php:46 .patch-backups/bak-lib24/templates__library__grid.php:46 templates/library/grid.php:47
+msgid "%1$d Elements • %2$sx%3$spx"
+msgstr ""
+
+#: .patch-backups/bak-lib03/templates/library/grid.php:57 .patch-backups/bak-lib06/templates__library__grid.php:60 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library__grid.php:60 .patch-backups/bak-lib24/templates__library__grid.php:60 admin/js/zappoppop-i18n-catalog.js:398 includes/admin/class-admin-guide.php:140 templates/builder/header.php:72 templates/builder/top-bar.php:39 templates/library/grid.php:61
+msgid "Preview"
+msgstr ""
+
+#: .patch-backups/bak-lib03/templates/library/grid.php:63 .patch-backups/bak-lib06/templates__library__grid.php:66 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library__grid.php:66 .patch-backups/bak-lib24/templates__library__grid.php:66 admin/js/zappoppop-i18n-catalog.js:466 templates/builder/ribbon.php:22 templates/library/grid.php:67 templates/theme/preview.php:25
+msgid "Select"
+msgstr ""
+
+#: .patch-backups/bak-lib06/admin__js__library__library-user.js:37 admin/js/library/library-user.js:37
+msgid "Could not use template."
+msgstr ""
+
+#: .patch-backups/bak-lib06/admin__js__library__library-user.js:41 .patch-backups/bak-lib06/admin__js__library__library-user.js:56 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__admin__js__library__library-actions.js:85 .patch-backups/bak-lib20/admin__js__library__library-actions.js:86 admin/js/library/library-actions.js:98 admin/js/library/library-user.js:41 admin/js/library/library-user.js:56
+msgid "Server error."
+msgstr ""
+
+#: .patch-backups/bak-lib06/admin__js__library__library-user.js:54 admin/js/library/library-user.js:54
+msgid "Restore failed."
+msgstr ""
+
+#: .patch-backups/bak-lib06/admin__js__library__library-user.js:62
+msgid "Delete this template? Popups already created from it are not affected."
+msgstr ""
+
+#: .patch-backups/bak-lib06/admin__js__library__library-user.js:69 admin/js/library/library-user.js:71
+msgid "Delete failed."
+msgstr ""
+
+#: .patch-backups/bak-lib13/templates__library__header.php:6 includes/admin/class-admin-menu.php:68 templates/library/header.php:6 templates/partials/dash-bar.php:30
+msgid "Popups Library"
+msgstr ""
+
+#: .patch-backups/bak-lib13/templates__library__header.php:11 .patch-backups/bak-lib13/templates__library__header.php:18 templates/library/header.php:11 templates/library/header.php:17
+msgid "Popups & Templates Library"
+msgstr ""
+
+#: .patch-backups/bak-lib13/templates__library__header.php:19 templates/library/header.php:18
+msgid "Browse pre-configured, high-converting templates and import them directly into the visual builder."
+msgstr ""
+
+#: .patch-backups/bak-lib13/templates__library__header.php:23 templates/library/header.php:22
+msgid "Search templates by keyword..."
+msgstr ""
+
+#: .patch-backups/bak-lib13/templates__library__header.php:28 templates/library/header.php:27
+msgid "All Templates"
+msgstr ""
+
+#: .patch-backups/bak-lib13/templates__library__pager.php:10 templates/library/pager.php:13
+msgid "Cards per page"
+msgstr ""
+
+#: .patch-backups/bak-lib13/templates__library__pager.php:11 admin/js/zappoppop-i18n-catalog.js:570 admin/js/builder/builder-shortcuts.js:36 templates/library/pager.php:14 templates/submissions/table.php:159
+msgid "View"
+msgstr ""
+
+#: .patch-backups/bak-lib13/templates__library__pager.php:17 templates/library/pager.php:20
+msgid "Library pagination"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__admin__js__library__library-actions.js:14 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__admin__js__library__library-actions.js:17 .patch-backups/bak-lib20/admin__js__library__library-actions.js:14 .patch-backups/bak-lib20/admin__js__library__library-actions.js:17 admin/js/library/library-actions.js:14 admin/js/library/library-actions.js:17
+msgid "Import & Edit"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__admin__js__library__library-actions.js:42 .patch-backups/bak-lib20/admin__js__builder__builder-template.js:110 .patch-backups/bak-lib20/admin__js__library__library-actions.js:43 .patch-backups/bak-lib21/admin__js__builder__builder-template.js:112 .patch-backups/bak-lib22/builder-template.js:114 admin/js/builder/builder-template.js:114 admin/js/library/library-actions.js:54 includes/class-zappoppop-modules-installer.php:414
+msgid "Image URL"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__admin__js__library__library-actions.js:69 .patch-backups/bak-lib20/admin__js__library__library-actions.js:70 admin/js/library/library-actions.js:81
+msgid "Could not load template."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:31 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:20 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:31 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:31 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:20 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:32 includes/class-zappoppop-ai-providers.php:207 includes/admin/class-admin-ai.php:311 includes/admin/class-admin-library-promo.php:49 includes/ajax/class-ajax-addons.php:20 includes/ajax/class-ajax-builder.php:27 includes/ajax/class-ajax-dash-layout.php:83 includes/ajax/class-ajax-modules.php:24 includes/ajax/class-ajax-saved-defaults.php:21 includes/ajax/class-ajax-submissions.php:304 includes/ajax/class-ajax-submissions.php:320 includes/ajax/class-ajax-submissions.php:349 includes/ajax/class-ajax-submissions.php:371 includes/ajax/class-ajax-submissions.php:386 includes/ajax/class-ajax-template-bundle.php:20 includes/ajax/class-ajax-templates.php:32 includes/ajax/class-ajax-tools.php:30 includes/ajax/class-ajax-tools.php:283 includes/front/class-front-preview.php:32
+msgid "Unauthorized action."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:35 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:24 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:35 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:35 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:24 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:36 includes/admin/class-admin-ai.php:314 includes/admin/class-admin-library-promo.php:52 includes/ajax/class-ajax-addons.php:24 includes/ajax/class-ajax-builder.php:31 includes/ajax/class-ajax-dash-layout.php:87 includes/ajax/class-ajax-dashboard.php:20 includes/ajax/class-ajax-modules.php:32 includes/ajax/class-ajax-saved-defaults.php:25 includes/ajax/class-ajax-template-bundle.php:24 includes/ajax/class-ajax-templates.php:36 includes/ajax/class-ajax-tools.php:34 includes/front/class-front-preview.php:36
+msgid "Security check failed. Please refresh the page."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:63 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:168 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:229 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:291 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:475 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:536 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:63 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:168 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:229 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:291 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:475 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:536 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:63 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:168 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:229 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:291 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:475 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:536 .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:55 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:64 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:169 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:230 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:292 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:476 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:537 includes/class-zappoppop-builder-theme.php:708 includes/class-zappoppop-builder-theme.php:710 includes/class-zappoppop-settings-reset.php:55 includes/ajax/class-ajax-builder.php:51 includes/ajax/class-ajax-builder.php:300 includes/ajax/class-ajax-builder.php:335 includes/ajax/class-ajax-builder.php:381 includes/ajax/class-ajax-builder.php:408 includes/ajax/class-ajax-builder.php:448 includes/ajax/class-ajax-builder.php:486 includes/ajax/class-ajax-builder.php:814 includes/ajax/class-ajax-builder.php:816 includes/ajax/class-ajax-dashboard.php:47 includes/ajax/class-ajax-dashboard.php:128 includes/ajax/class-ajax-dashboard.php:169 includes/ajax/class-ajax-settings.php:24 includes/ajax/class-ajax-settings.php:78 includes/ajax/class-ajax-templates.php:64 includes/ajax/class-ajax-templates.php:169 includes/ajax/class-ajax-templates.php:230 includes/ajax/class-ajax-templates.php:292 includes/ajax/class-ajax-templates.php:476 includes/ajax/class-ajax-templates.php:537 includes/ajax/class-ajax-tools.php:298 includes/ajax/class-ajax-tools.php:342 includes/ajax/class-ajax-tools.php:367 includes/ajax/class-ajax-tools.php:391 includes/ajax/class-ajax-tools.php:420 includes/ajax/class-ajax-tools.php:455
+msgid "Unauthorized user capability."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:74 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:179 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:240 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:302 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:486 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:547 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:74 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:179 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:240 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:302 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:486 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:547 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:74 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:179 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:240 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:302 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:486 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:547 .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:66 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:75 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:180 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:241 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:303 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:487 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:548 includes/class-zappoppop-builder-theme.php:723 includes/class-zappoppop-builder-theme.php:725 includes/class-zappoppop-settings-reset.php:66 includes/ajax/class-ajax-builder.php:62 includes/ajax/class-ajax-builder.php:311 includes/ajax/class-ajax-builder.php:346 includes/ajax/class-ajax-builder.php:392 includes/ajax/class-ajax-builder.php:419 includes/ajax/class-ajax-builder.php:459 includes/ajax/class-ajax-builder.php:497 includes/ajax/class-ajax-builder.php:829 includes/ajax/class-ajax-builder.php:831 includes/ajax/class-ajax-dashboard.php:58 includes/ajax/class-ajax-dashboard.php:139 includes/ajax/class-ajax-dashboard.php:180 includes/ajax/class-ajax-settings.php:35 includes/ajax/class-ajax-settings.php:89 includes/ajax/class-ajax-submissions.php:32 includes/ajax/class-ajax-submissions.php:102 includes/ajax/class-ajax-submissions.php:208 includes/ajax/class-ajax-submissions.php:210 includes/ajax/class-ajax-submissions.php:343 includes/ajax/class-ajax-submissions.php:365 includes/ajax/class-ajax-templates.php:75 includes/ajax/class-ajax-templates.php:180 includes/ajax/class-ajax-templates.php:241 includes/ajax/class-ajax-templates.php:303 includes/ajax/class-ajax-templates.php:487 includes/ajax/class-ajax-templates.php:548 includes/ajax/class-ajax-tools.php:309 includes/ajax/class-ajax-tools.php:353 includes/ajax/class-ajax-tools.php:378 includes/ajax/class-ajax-tools.php:402 includes/ajax/class-ajax-tools.php:431 includes/ajax/class-ajax-tools.php:466
+msgid "Invalid security token."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:82 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:82 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:82 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:83 includes/ajax/class-ajax-templates.php:83
+msgid "Save As Template is turned off in Settings > Builder."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:87 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:519 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:87 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:519 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:87 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:519 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:88 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:520 admin/js/zappoppop-i18n-catalog.js:391 includes/ajax/class-ajax-templates.php:88 includes/ajax/class-ajax-templates.php:520
+msgid "Please enter a popup name."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:95 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:95 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:95 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:96 includes/ajax/class-ajax-templates.php:96
+msgid "Malformed popup definition."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:100 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:576 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:100 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:577 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:100 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:579 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:101 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:580 .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:213 .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:573 includes/class-zappoppop-template-bundle.php:219 includes/class-zappoppop-template-bundle.php:579 includes/ajax/class-ajax-templates.php:101 includes/ajax/class-ajax-templates.php:582
+msgid "Could not encode template."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:136 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:136 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:136 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:137 .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:529 includes/class-zappoppop-template-bundle.php:535 includes/ajax/class-ajax-templates.php:137
+msgid "Template limit reached (200). Delete some templates first."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:161 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:161 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:161 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:162 includes/ajax/class-ajax-templates.php:162
+msgid "Template saved to Popups Library!"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:188 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:249 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:255 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:310 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:494 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:515 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:555 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:53 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:188 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:249 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:255 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:310 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:494 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:515 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:555 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:188 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:249 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:255 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:310 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:494 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:515 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:555 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:53 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:189 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:250 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:256 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:311 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:495 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:516 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:556 includes/ajax/class-ajax-template-bundle.php:53 includes/ajax/class-ajax-templates.php:189 includes/ajax/class-ajax-templates.php:250 includes/ajax/class-ajax-templates.php:256 includes/ajax/class-ajax-templates.php:311 includes/ajax/class-ajax-templates.php:495 includes/ajax/class-ajax-templates.php:516 includes/ajax/class-ajax-templates.php:556
+msgid "Template not found."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:209 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:209 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:209 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:210 includes/ajax/class-ajax-templates.php:210
+msgid "Could not generate a unique UID."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:218 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:218 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:218 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:219 includes/ajax/class-ajax-templates.php:219
+msgid "Database error while creating popup."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:251 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:259 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:251 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:259 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:251 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:259 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:252 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:260 includes/ajax/class-ajax-templates.php:252 includes/ajax/class-ajax-templates.php:260
+msgid "Template deleted."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:267 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:267 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:267 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:268 includes/ajax/class-ajax-templates.php:268
+msgid "Templates restored."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:314 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:563 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:60 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:314 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:564 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:314 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:564 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:60 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:315 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:565 includes/ajax/class-ajax-template-bundle.php:60 includes/ajax/class-ajax-templates.php:315 includes/ajax/class-ajax-templates.php:565
+msgid "Template data is damaged."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:378 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:391 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:378 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:391 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:378 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:391 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:379 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:392 includes/ajax/class-ajax-templates.php:379 includes/ajax/class-ajax-templates.php:392
+msgid "Business & Services"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:379 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:392 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:379 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:392 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:379 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:392 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:380 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:393 includes/ajax/class-ajax-templates.php:380 includes/ajax/class-ajax-templates.php:393
+msgid "Fashion & Retail"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:380 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:393 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:380 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:393 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:380 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:393 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:381 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:394 includes/ajax/class-ajax-templates.php:381 includes/ajax/class-ajax-templates.php:394
+msgid "Festive & Seasonal"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:381 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:394 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:381 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:394 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:381 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:394 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:382 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:395 includes/ajax/class-ajax-templates.php:382 includes/ajax/class-ajax-templates.php:395
+msgid "Gaming & Esports"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:382 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:395 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:382 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:395 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:382 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:395 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:383 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:396 includes/ajax/class-ajax-templates.php:383 includes/ajax/class-ajax-templates.php:396
+msgid "Sports & Fitness"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:383 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:396 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:383 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:396 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:383 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:396 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:384 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:397 includes/ajax/class-ajax-templates.php:384 includes/ajax/class-ajax-templates.php:397
+msgid "Scenes & Fantasy"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:389 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:389 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:389 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:390 admin/js/zappoppop-i18n-catalog.js:307 includes/ajax/class-ajax-templates.php:390
+msgid "Lead Generation"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:390 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:390 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:390 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:391 includes/ajax/class-ajax-templates.php:391
+msgid "E-Commerce & Coupons"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:397 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:397 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:397 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:398 admin/js/zappoppop-i18n-catalog.js:221 includes/ajax/class-ajax-templates.php:398
+msgid "Gamified & Interactive"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:398 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:398 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:398 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:399 admin/js/zappoppop-i18n-catalog.js:516 includes/ajax/class-ajax-templates.php:399
+msgid "Surveys & Feedback"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:399 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:399 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:399 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:400 admin/js/zappoppop-i18n-catalog.js:41 includes/ajax/class-ajax-templates.php:400
+msgid "Announcements"
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:441 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:441 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:441 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:442 includes/ajax/class-ajax-modules.php:84 includes/ajax/class-ajax-templates.php:442
+msgid "Malformed category list."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:470 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:470 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:470 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:471 includes/class-zappoppop-modules-installer.php:409 includes/ajax/class-ajax-modules.php:88 includes/ajax/class-ajax-templates.php:471
+msgid "Categories saved."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:530 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:530 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:530 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:531 includes/ajax/class-ajax-templates.php:531
+msgid "Template updated."
+msgstr ""
+
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:559 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:56 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:560 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:560 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:56 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:561 includes/ajax/class-ajax-template-bundle.php:56 includes/ajax/class-ajax-templates.php:561
+msgid "Download is disabled for this template."
+msgstr ""
+
+#. translators: %d: number of hidden templates
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library-view.php:121 .patch-backups/bak-lib24/templates__library-view.php:126 templates/library-view.php:127
+msgid "%d hidden template."
+msgid_plural "%d hidden templates."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:48 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:48 .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:209 includes/class-zappoppop-template-bundle.php:215 includes/ajax/class-ajax-template-bundle.php:48
+msgid "The PHP Zip extension is not available on this server."
+msgstr ""
+
+#: .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:96 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:115 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:98 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:117 includes/ajax/class-ajax-template-bundle.php:99 includes/ajax/class-ajax-template-bundle.php:118
+msgid "No file received."
+msgstr ""
+
+#: .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:100 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:119 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:102 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:121 includes/ajax/class-ajax-template-bundle.php:103 includes/ajax/class-ajax-template-bundle.php:122
+msgid "The upload failed or the file is larger than the server allows."
+msgstr ""
+
+#: .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:103 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:122 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:105 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:124 includes/ajax/class-ajax-template-bundle.php:106 includes/ajax/class-ajax-template-bundle.php:125
+msgid "The file is invalid or too large (max 60 MB)."
+msgstr ""
+
+#. translators: 1: template title, 2: number of images
+#: .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:130 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:132 includes/ajax/class-ajax-template-bundle.php:133
+msgid "Imported \"%1$s\" with %2$d image."
+msgid_plural "Imported \"%1$s\" with %2$d images."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of skipped images.
+#: .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:135 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:137 includes/ajax/class-ajax-template-bundle.php:138
+msgid "%d image was skipped (invalid or too large)."
+msgid_plural "%d images were skipped (invalid or too large)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .patch-backups/bak-lib21/admin__js__builder__builder-template.js:126 .patch-backups/bak-lib22/builder-template.js:159 admin/js/builder/builder-template.js:178 admin/js/library/library-actions.js:39
+msgid "description"
+msgstr ""
+
+#: .patch-backups/bak-lib21/admin__js__builder__builder-template.js:127 .patch-backups/bak-lib22/builder-template.js:160 admin/js/builder/builder-template.js:179 admin/js/library/library-actions.js:40
+msgid "category"
+msgstr ""
+
+#: .patch-backups/bak-lib21/admin__js__builder__builder-template.js:128 .patch-backups/bak-lib22/builder-template.js:161 admin/js/builder/builder-template.js:180 admin/js/library/library-actions.js:41
+msgid "thumbnail image"
+msgstr ""
+
+#: .patch-backups/bak-lib21/admin__js__builder__builder-template.js:129 .patch-backups/bak-lib22/builder-template.js:162 admin/js/builder/builder-template.js:181 admin/js/library/library-actions.js:42
+msgid "For a store-ready export, add:"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:126 admin/js/zappoppop-i18n-catalog.js:386 includes/admin/class-admin-assets.php:126 includes/admin/class-admin-theme.php:469
+msgid "Pick colour"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:127 admin/js/zappoppop-i18n-catalog.js:127 includes/admin/class-admin-assets.php:127 includes/admin/class-admin-theme.php:470
+msgid "Colour value"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:128 admin/js/zappoppop-i18n-catalog.js:452 includes/admin/class-admin-assets.php:128 includes/admin/class-admin-theme.php:471
+msgid "Saturation and brightness"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:129 includes/admin/class-admin-assets.php:129 includes/admin/class-admin-theme.php:472 templates/builder/elements/tab-style-full.php:64
+msgid "Hue"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:130 admin/js/zappoppop-i18n-catalog.js:364 includes/class-zappoppop-builder-theme.php:1027 includes/class-zappoppop-builder-theme.php:1193 includes/admin/class-admin-assets.php:130 includes/admin/class-admin-theme.php:473 templates/builder/elements/tab-style-full.php:79 templates/builder/elements/tab-style-full.php:89
+msgid "Opacity"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:131 admin/js/zappoppop-i18n-catalog.js:537 includes/admin/class-admin-assets.php:131 includes/admin/class-admin-theme.php:474 templates/builder/elements/elem-01-shape.php:43 templates/builder/elements/tab-style-full.php:153
+msgid "Transparent"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:132 admin/js/zappoppop-i18n-catalog.js:435 includes/admin/class-admin-assets.php:132 templates/theme/bar-actions.php:7
+msgid "Revert"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:133 admin/js/zappoppop-i18n-catalog.js:387 includes/admin/class-admin-assets.php:133
+msgid "Pick colour from screen"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:333 includes/admin/class-admin-assets.php:340
+msgid "Tour reset. It will start the next time you open the builder."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:334 includes/admin/class-admin-assets.php:341
+msgid "Could not reset the tour. Please reload the page and try again."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:341 includes/admin/class-admin-assets.php:348
+msgid "{n} of {max} steps"
+msgstr ""
+
+#. translators: %s: module author.
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:342 includes/class-zappoppop-modules-installer.php:373 includes/admin/class-admin-assets.php:349 templates/settings/guide-editor.php:43 templates/settings/tab-module.php:77
+msgid "Built-in"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:343 includes/admin/class-admin-assets.php:350
+msgid "Delete this step?"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:344 includes/admin/class-admin-assets.php:351
+msgid "Reset all guide steps to the built-in defaults? Save settings to apply."
+msgstr ""
+
+#. translators: 1: first item number, 2: last item number, 3: total number of items.
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:400 includes/admin/class-admin-assets.php:407
+msgid "Showing %1$s-%2$s of %3$s"
+msgstr ""
+
+#. translators: 1: first item number, 2: last item number, 3: total number of items.
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:401 admin/js/zappoppop-i18n-catalog.js:401 includes/admin/class-admin-assets.php:408 templates/extend-view.php:37
+msgid "Previous page"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:402 admin/js/zappoppop-i18n-catalog.js:337 includes/admin/class-admin-assets.php:409 templates/extend-view.php:38
+msgid "Next page"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:413 admin/js/zappoppop-i18n-catalog.js:400 includes/admin/class-admin-assets.php:420
+msgid "Preview template"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:414 admin/js/zappoppop-i18n-catalog.js:104 includes/admin/class-admin-assets.php:421
+msgid "Check the template below, then click Import to add it to My Templates."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:415 includes/admin/class-admin-assets.php:422
+msgid "Reading template..."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:416 admin/js/zappoppop-i18n-catalog.js:531 includes/admin/class-admin-assets.php:423
+msgid "This file could not be read."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:417 includes/admin/class-admin-assets.php:424
+msgid "elements"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:418 includes/admin/class-admin-assets.php:425
+msgid "images"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:419 admin/js/zappoppop-i18n-catalog.js:416 includes/class-zappoppop-builder-theme.php:1024 includes/admin/class-admin-assets.php:426 templates/builder/modals.php:144 templates/builder/elements/tab-style-full.php:76 templates/library/modal-template-edit.php:21 templates/theme/sections.php:42
+msgid "Remove"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:420 admin/js/zappoppop-i18n-catalog.js:84 includes/class-zappoppop-modules-installer.php:351 includes/admin/class-admin-assets.php:427 templates/builder/modals.php:174 templates/dashboard/modal-import.php:20 templates/dashboard/table.php:153 templates/library/modal-categories.php:24 templates/library/modal-template-edit.php:47 templates/settings/modal-module-categories.php:25 templates/submissions/modal-export.php:18
+msgid "Cancel"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:421 admin/js/zappoppop-i18n-catalog.js:275 includes/admin/class-admin-assets.php:428
+msgid "Import"
+msgstr ""
+
+#. translators: %d: number of templates
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:423 includes/admin/class-admin-assets.php:430
+msgid "Import %d templates"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:433 includes/admin/class-admin-assets.php:440
+msgid "Some images could not be found and were left as links."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:434 admin/js/library/library-download.js:47 includes/admin/class-admin-assets.php:441
+msgid "Download failed."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:435 includes/admin/class-admin-assets.php:442
+msgid "Only .zip or .json files can be imported."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:436 includes/admin/class-admin-assets.php:443
+msgid "File is too large."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:437 includes/admin/class-admin-assets.php:444
+msgid "Importing..."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:438 admin/js/zappoppop-i18n-catalog.js:277 includes/admin/class-admin-assets.php:445
+msgid "Imported"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:439 admin/js/dashboard/dashboard-import.js:123 includes/admin/class-admin-assets.php:446
+msgid "Import failed."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:533 admin/js/zappoppop-i18n-catalog.js:286 includes/admin/class-admin-assets.php:540
+msgid "Installing…"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:534 admin/js/zappoppop-i18n-catalog.js:22 includes/admin/class-admin-assets.php:541
+msgid "Activating…"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:535 admin/js/zappoppop-i18n-catalog.js:21 includes/addons/class-addon-catalog.php:142 includes/admin/class-admin-assets.php:542 templates/extend/addons.php:73
+msgid "Activate"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:536 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:37 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:47 includes/admin/class-admin-assets.php:543 includes/admin/class-zappoppop-list-table.php:31 includes/admin/class-zappoppop-list-table.php:113 includes/admin/class-zappoppop-list-table.php:396 templates/ai-view.php:37 templates/ai-view.php:47 templates/extend/addons.php:35 templates/settings/tab-module.php:46 templates/theme/preview.php:23 templates/theme/preview.php:28
+msgid "Active"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:537 includes/admin/class-admin-assets.php:544 includes/admin/class-zappoppop-list-table.php:114 includes/admin/class-zappoppop-list-table.php:396 templates/extend/addons.php:37 templates/settings/tab-module.php:47
+msgid "Inactive"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:538 admin/js/zappoppop-i18n-catalog.js:29 includes/admin/class-admin-assets.php:545
+msgid "Add-on installed. Click Activate to turn it on."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:539 includes/admin/class-admin-assets.php:546
+msgid "Add-on activated. Reloading to load its modules…"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:540 admin/js/zappoppop-i18n-catalog.js:496 includes/class-zappoppop-modules-installer.php:358 includes/admin/class-admin-ai.php:295 includes/admin/class-admin-assets.php:547
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:541 admin/js/zappoppop-i18n-catalog.js:553 includes/admin/class-admin-assets.php:548
+msgid "Use the WordPress Plugins screen"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:542 includes/admin/class-admin-assets.php:549 templates/extend/addons.php:71
+msgid "Activated"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:543 includes/admin/class-admin-assets.php:550 templates/extend/addons.php:71
+msgid "Deactivated"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:544 includes/admin/class-admin-assets.php:551
+msgid "Add-on deactivated. Reloading…"
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-settings.php:22 includes/admin/class-admin-settings.php:22
+msgid "Global configuration options for ZapPopPop."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-settings.php:200 includes/admin/class-admin-settings.php:201
+msgid "Invalid sender email address provided. Reverted to site administrator email."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__admin__class-admin-settings.php:236 includes/admin/class-admin-settings.php:237
+msgid "Some custom font lines were not saved. Use one font per line, like: Font Name: url(https://example.com/font.woff2) (https links to .woff2, .woff, .ttf or .otf files only)."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:45 includes/class-zappoppop-settings-reset.php:45 includes/admin/class-admin-export.php:210 includes/ajax/class-ajax-frontend.php:246 includes/ajax/class-ajax-frontend.php:283 includes/ajax/class-ajax-guide.php:13 includes/ajax/class-ajax-settings.php:14
+msgid "Unauthorized capability."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:49 includes/class-zappoppop-settings-reset.php:49 includes/ajax/class-ajax-settings.php:18
+msgid "Security verification failed. Please reload the page."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:75 includes/class-zappoppop-settings-reset.php:75
+msgid "This tab has no stored settings to reset."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:121 includes/class-zappoppop-settings-reset.php:121
+msgid "All settings were reset to defaults."
+msgstr ""
+
+#: .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:122 includes/class-zappoppop-settings-reset.php:122
+msgid "This tab was reset to defaults."
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:16 templates/settings/tab-builder.php:17
+msgid "Builder sections"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:17 templates/settings/tab-builder.php:18
+msgid "Builder Tools"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:18 templates/settings/tab-builder.php:19
+msgid "Element / Layer Settings"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:19 templates/settings/tab-builder.php:20
+msgid "Guide Steps"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:23 templates/settings/tab-builder.php:24
+msgid "Turn visual builder tools on or off. Save settings, then reload the builder."
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:26 .patch-backups/bak-lib21/templates__settings__tab-builder.php:29 templates/settings/tab-builder.php:27 templates/settings/tab-builder.php:30
+msgid "Alignment Tool"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:27 templates/settings/tab-builder.php:28
+msgid "Floating toolbar on the stage: align left / center / right, top / middle / bottom, and distribute."
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:36 .patch-backups/bak-lib21/templates__settings__tab-builder.php:39 templates/settings/tab-builder.php:37 templates/settings/tab-builder.php:40
+msgid "Viewport"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:37 templates/settings/tab-builder.php:38
+msgid "Show the Desktop / Mobile viewport switch in the builder header."
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:46 .patch-backups/bak-lib21/templates__settings__tab-builder.php:49 templates/settings/tab-builder.php:47 templates/settings/tab-builder.php:50
+msgid "Zoom Select"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:47 templates/settings/tab-builder.php:48
+msgid "Show the stage zoom dropdown (50% - Fit) in the builder header."
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:56 .patch-backups/bak-lib21/templates__settings__tab-builder.php:59 includes/class-zappoppop-builder-theme.php:1247 templates/builder/modals.php:132 templates/settings/tab-builder.php:57 templates/settings/tab-builder.php:60
+msgid "Save As Template"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:57 templates/settings/tab-builder.php:58
+msgid "Show the green Save As Template button in the builder header so popups can be saved to the Popups Library."
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:66 .patch-backups/bak-lib21/templates__settings__tab-builder.php:69 templates/settings/tab-builder.php:77 templates/settings/tab-builder.php:80
+msgid "Click Canvas - Open Popup Settings"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:67 templates/settings/tab-builder.php:78
+msgid "Clicking an empty area of the canvas slides in Popup Settings. Off by default."
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:76 .patch-backups/bak-lib21/templates__settings__tab-builder.php:79 templates/settings/tab-builder.php:87 templates/settings/tab-builder.php:90
+msgid "Click Element - Open Layer Settings"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:77 templates/settings/tab-builder.php:88
+msgid "Clicking an element on the canvas slides in Layer Settings. Off by default."
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:86 .patch-backups/bak-lib21/templates__settings__tab-builder.php:89 templates/settings/tab-builder.php:97 templates/settings/tab-builder.php:100
+msgid "Show guide"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:87 templates/settings/tab-builder.php:98
+msgid "Show the guided tour the first time each admin opens the builder. A Help (?) button in the builder toolbar can always relaunch it."
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:96 .patch-backups/bak-lib21/templates__settings__tab-builder.php:100 templates/settings/tab-builder.php:107 templates/settings/tab-builder.php:111
+msgid "Restart tour"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:97 templates/settings/tab-builder.php:108
+msgid "Reset your own tour progress so it starts again the next time you open the builder."
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:103 .patch-backups/bak-lib21/templates__settings__tab-builder.php:106 templates/settings/tab-builder.php:114 templates/settings/tab-builder.php:117
+msgid "Hide Field Labels by Default"
+msgstr ""
+
+#: .patch-backups/bak-lib21/templates__settings__tab-builder.php:104 templates/settings/tab-builder.php:115
+msgid "New form elements (Text, Email, Date, Radio, etc.) start with their field label visible. Turn this on to start them hidden. Existing elements are not changed; each element can still show its label with the Hide Label switch. Saving a layer with Save Layer Settings as Default overrides this."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:594 includes/ajax/class-ajax-templates.php:596
+msgid "Auto Thumbnail is turned off in Settings > Builder."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:598 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:609 includes/ajax/class-ajax-templates.php:600 includes/ajax/class-ajax-templates.php:611
+msgid "The thumbnail is not a valid PNG image."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:602 includes/ajax/class-ajax-templates.php:604
+msgid "The thumbnail is empty or too large."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:615 includes/ajax/class-ajax-templates.php:617
+msgid "The thumbnail could not be saved to the uploads folder."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:217 includes/class-zappoppop-template-bundle.php:223
+msgid "Could not create a temporary file."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:222 includes/class-zappoppop-template-bundle.php:228
+msgid "Could not create the zip file."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:230 includes/class-zappoppop-template-bundle.php:236
+msgid "Could not write the zip file."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:313 includes/class-zappoppop-template-bundle.php:319 includes/class-zappoppop-template-preview.php:23
+msgid "The template file is empty or too large."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:320 includes/class-zappoppop-template-bundle.php:326 includes/class-zappoppop-template-preview.php:111
+msgid "The PHP Zip extension is not available on this server. Upload the template .json instead."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:324 includes/class-zappoppop-template-bundle.php:330 includes/class-zappoppop-template-preview.php:115
+msgid "This zip file could not be opened."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:328 includes/class-zappoppop-template-bundle.php:334 includes/class-zappoppop-template-preview.php:119
+msgid "This zip contains too many files."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:345 includes/class-zappoppop-template-bundle.php:351 includes/class-zappoppop-template-preview.php:136
+msgid "This zip contains unsafe file paths and was rejected."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:360 includes/class-zappoppop-template-bundle.php:366 includes/class-zappoppop-template-preview.php:151
+msgid "template.json was not found in this zip."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:365 includes/class-zappoppop-template-bundle.php:371 includes/class-zappoppop-template-preview.php:156
+msgid "template.json is empty or too large."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:390 includes/class-zappoppop-template-bundle.php:396 includes/class-zappoppop-template-preview.php:37
+msgid "This is not a valid template file."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:401 includes/class-zappoppop-template-bundle.php:407 includes/class-zappoppop-template-preview.php:48
+msgid "This file does not look like a ZapPopPop template."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:430 includes/class-zappoppop-template-bundle.php:436
+msgid "The uploads folder is not available."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:435 includes/class-zappoppop-template-bundle.php:441
+msgid "Could not create the template image folder in uploads."
+msgstr ""
+
+#: .patch-backups/bak-lib24/includes__class-zappoppop-template-bundle.php:584 includes/class-zappoppop-template-bundle.php:590
+msgid "Imported template"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:21 templates/ai-view.php:21
+msgid "Secure connection"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:21 templates/ai-view.php:21
+msgid "Served over HTTPS."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:21 templates/ai-view.php:21
+msgid "This site is served over HTTP. Most AI clients refuse to connect to anything but HTTPS."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:22 templates/ai-view.php:22
+msgid "Abilities API"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:22 templates/ai-view.php:22
+msgid "Provided by WordPress core."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:22 templates/ai-view.php:22
+msgid "Needs WordPress 6.9 or newer."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:23 templates/ai-view.php:23
+msgid "MCP adapter"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:23 templates/ai-view.php:23
+msgid "The WordPress MCP adapter is active."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:23 templates/ai-view.php:23
+msgid "Not detected. Install the WordPress MCP adapter plugin to connect an assistant. The paste option below works without it."
+msgstr ""
+
+#. translators: %d: number of tools
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:24 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:48 templates/ai-view.php:24 templates/ai-view.php:48
+msgid "Registered tools"
+msgstr ""
+
+#. translators: %d: number of tools
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:24 templates/ai-view.php:24
+msgid "%d ZapPopPop tool is registered."
+msgid_plural "%d ZapPopPop tools are registered."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of tools
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:24 templates/ai-view.php:24
+msgid "No tools registered yet."
+msgstr ""
+
+#. translators: %d: number of tools
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:25 templates/ai-view.php:25
+msgid "Application passwords"
+msgstr ""
+
+#. translators: %d: number of tools
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:25 templates/ai-view.php:25
+msgid "Available. Clients connect with one of your application passwords."
+msgstr ""
+
+#. translators: %d: number of tools
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:25 templates/ai-view.php:25
+msgid "Not available. WordPress needs HTTPS (or a local environment) to offer application passwords."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:26 templates/ai-view.php:26
+msgid "Your capabilities"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:26 templates/ai-view.php:26
+msgid "Tools run as the signed-in user and need the manage_options capability."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:28 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:32 includes/admin/class-admin-ai.php:39 includes/admin/class-admin-ai.php:47 templates/ai-view.php:28 templates/ai-view.php:32
+msgid "AI & MCP"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:37 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:40 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:41 templates/ai-view.php:37 templates/ai-view.php:40 templates/ai-view.php:41
+msgid "Enable AI access"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:37 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:47 templates/ai-view.php:37 templates/ai-view.php:47 templates/builder/elements/elem-10-text.php:18
+msgid "Off"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:38 templates/ai-view.php:38
+msgid "Let AI assistants such as Claude, Codex, Gemini CLI and Cursor design popups for you over the Model Context Protocol, or paste an AI-written spec below. Every action runs as the signed-in user, only creates inactive drafts, and never publishes, deletes or changes settings. Switch this off and every AI request is refused."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:47 templates/ai-view.php:47
+msgid "Server status"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:49 templates/ai-view.php:49
+msgid "Drafts created by AI"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:50 templates/ai-view.php:50
+msgid "Last activity"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:50 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:212 templates/ai-view.php:50 templates/ai-view.php:212
+msgid "ago"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:50 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:212 templates/ai-view.php:50 templates/ai-view.php:212
+msgid "Never"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:53 templates/ai-view.php:53
+msgid "AI & MCP sections"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:54 templates/ai-view.php:54
+msgid "AI Platform"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:55 templates/ai-view.php:55
+msgid "MCP"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:56 templates/ai-view.php:56
+msgid "Paste a spec"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:67 templates/ai-view.php:67
+msgid "AI platform & API key"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:68 templates/ai-view.php:68
+msgid "Choose the AI service that writes popups for you. The key is stored encrypted on your site, is never shown again and is billed to your own account. ZapPopPop makes no AI request by itself: this choice is used by Generate with AI (ZapPopPop Pro) and by add-ons that use the zappoppop_ai_providers filter."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:70 templates/ai-view.php:70
+msgid "This server cannot encrypt keys (the PHP sodium extension is missing), so keys cannot be saved."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:74 templates/ai-view.php:74
+msgid "AI platform"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:74 templates/ai-view.php:74
+msgid "The model list and key field adapt to your choice."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:84 templates/ai-view.php:84
+msgid "API key"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:84 templates/ai-view.php:84
+msgid "Get a key from your provider"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:86 includes/admin/class-admin-ai.php:303 templates/ai-view.php:86
+msgid "Paste your API key"
+msgstr ""
+
+#. translators: %s: last 4 characters of the saved key
+#. translators: %s: last characters of the saved API key.
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:87 includes/admin/class-admin-ai.php:298 templates/ai-view.php:87
+msgid "A key ending in %s is saved."
+msgstr ""
+
+#. translators: %s: last 4 characters of the saved key
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:87 includes/admin/class-admin-ai.php:302 templates/ai-view.php:87
+msgid "No key saved yet."
+msgstr ""
+
+#. translators: %s: last 4 characters of the saved key
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:88 templates/ai-view.php:88
+msgid "Remove key"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:92 templates/ai-view.php:92
+msgid "Model"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:92 templates/ai-view.php:92
+msgid "Prices are USD per 1M tokens (input / output). They are estimates, so check your provider for current rates. Usage is billed to your own key."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:99 templates/ai-view.php:99
+msgid "Model name, e.g. llama-3.1-70b"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:100 templates/ai-view.php:100
+msgid "Pricing page"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:104 templates/ai-view.php:104
+msgid "Base URL"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:104 templates/ai-view.php:104
+msgid "Any OpenAI-compatible service (DeepSeek, Groq, Mistral, OpenRouter, Ollama...). Must be https."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:108 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:110 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:111 templates/ai-view.php:108 templates/ai-view.php:110 templates/ai-view.php:111
+msgid "Local model"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:108 templates/ai-view.php:108
+msgid "Allow http://localhost (Ollama, LM Studio). The key becomes optional."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:117 templates/ai-view.php:117
+msgid "Maximum tokens per popup"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:117 templates/ai-view.php:117
+msgid "Caps the length of each AI reply (256 to 8000)."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:121 templates/ai-view.php:121
+msgid "Requests per hour"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:121 templates/ai-view.php:121
+msgid "Limit per user, so a loop can never run up your bill (1 to 120)."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:125 admin/js/zappoppop-i18n-catalog.js:453 admin/js/builder/builder-shortcuts.js:20 includes/class-zappoppop-builder-theme.php:1248 includes/class-zappoppop-modules-installer.php:416 templates/ai-view.php:125 templates/builder/header.php:76 templates/submissions/modal-table-options.php:55
+msgid "Save"
+msgstr ""
+
+#. translators: %s: URL of the Popups Library page
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:128 templates/ai-view.php:128
+msgid "Want a popup written for you from a short brief? <a href=\"%s\">Generate with AI</a> is on the Popups Library page (ZapPopPop Pro)."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:135 templates/ai-view.php:135
+msgid "Add ZapPopPop to your client"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:136 templates/ai-view.php:136
+msgid "Pick your assistant below. Each guide has the exact command or file to copy. Assistants connect through the WordPress MCP adapter with an application password and act as you."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:138 templates/ai-view.php:138
+msgid "Create an application password"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:141 templates/ai-view.php:141
+msgid "This site is on a local address. Apps on this computer (Claude Code, Cursor, VS Code, Codex, Gemini CLI) can connect to it; cloud assistants and web chat apps cannot reach it."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:144 templates/ai-view.php:144
+msgid "AI tools"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:145 templates/ai-view.php:145
+msgid "Pick your tool"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:162 templates/ai-view.php:162
+msgid "Connection method"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:174 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:189 templates/ai-view.php:174 templates/ai-view.php:189 templates/builder/modals.php:45 templates/builder/modals.php:71 templates/builder/modals.php:99 templates/dashboard/modal-embed.php:20 templates/dashboard/modal-embed.php:26 templates/dashboard/modal-embed.php:32 templates/dashboard/modal-embed.php:38
+msgid "Copy"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:178 templates/ai-view.php:178
+msgid "How to"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:189 templates/ai-view.php:189
+msgid "Server URL"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:195 templates/ai-view.php:195
+msgid "Connections"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:196 templates/ai-view.php:196
+msgid "Clients that connect with an application password act as you. A recent \"last used\" time shows that a client is really connected. Revoke a password on your profile page to cut that client off at once."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:198 templates/ai-view.php:198
+msgid "Manage application passwords"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:201 templates/ai-view.php:201
+msgid "Application passwords are not available on this site. WordPress needs HTTPS (or a local environment) and a user who may use them."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:203 templates/ai-view.php:203
+msgid "No application passwords yet"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:203 templates/ai-view.php:203
+msgid "Create one, add it to a client above, and it appears here."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:206 admin/js/zappoppop-i18n-catalog.js:331 includes/admin/class-zappoppop-list-table.php:28 templates/ai-view.php:206 templates/builder/panel-properties.php:21 templates/theme/preview.php:27
+msgid "Name"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:206 templates/ai-view.php:206
+msgid "Created"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:206 templates/ai-view.php:206
+msgid "Last used"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:210 templates/ai-view.php:210
+msgid "(no name)"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:221 templates/ai-view.php:221
+msgid "Connection health"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:233 templates/ai-view.php:235
+msgid "No MCP? Use any AI chat"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:234 templates/ai-view.php:236
+msgid "Copy the AI brief into ChatGPT, Claude or any assistant, ask it for a popup, and paste the JSON it returns here. The spec is checked for out-of-bounds layers, text that does not fit and overlapping layers, then saved as an inactive draft."
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:236 templates/ai-view.php:238
+msgid "Copy AI brief"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:237 templates/ai-view.php:239
+msgid "Load example"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:239 templates/ai-view.php:241
+msgid "Paste the JSON spec from your AI here"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:241 templates/ai-view.php:243
+msgid "Validate"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:242 templates/ai-view.php:244
+msgid "Create draft popup"
+msgstr ""
+
+#: .patch-backups/bak-oauth-3c-20261129-215603/zappoppop-pro-oauth/includes/class-oauth-admin.php:88 .patch-backups/bak-oauth-3c-20261129-215603/zappoppop-pro-oauth/includes/class-oauth-admin.php:101 .patch-backups/bak-oauth-health-20261129-231215/zappoppop-pro-oauth/includes/class-oauth-admin.php:93 .patch-backups/bak-oauth-health-20261129-231215/zappoppop-pro-oauth/includes/class-oauth-admin.php:106 includes/admin/class-admin-ai.php:164
+msgid "Claude web & ChatGPT"
+msgstr ""
+
 #: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:441 admin/js/zappoppop-i18n-catalog.js:120 admin/js/builder/builder-shortcuts.js:154 includes/class-zappoppop-promo.php:441 includes/front/class-front-renderer.php:274 templates/builder/modals.php:23 templates/builder/modals.php:133 templates/builder/ribbon.php:12 templates/dashboard/modal-embed.php:10 templates/library/modal-categories.php:10 templates/library/modal-preview.php:10 templates/library/modal-preview.php:22 templates/library/modal-template-edit.php:10 templates/log/modal-payload.php:24 templates/payments/modal-receipt.php:63 templates/settings/modal-module-categories.php:11 templates/submissions/modal-editor.php:58 templates/submissions/modal-table-options.php:13
 msgid "Close"
 msgstr ""
@@ -64,43 +1084,43 @@ msgid "Not now"
 msgstr ""
 
 #. translators: %s: module author.
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:476 .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:613 includes/class-zappoppop-promo.php:476 includes/class-zappoppop-promo.php:615 templates/settings/tab-module.php:77
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:476 .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:613 includes/class-zappoppop-promo.php:475 includes/class-zappoppop-promo.php:624 templates/settings/tab-module.php:77
 msgid "Pro"
 msgstr ""
 
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:477 includes/class-zappoppop-promo.php:477
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:477 includes/class-zappoppop-promo.php:476
 msgid "Pro extensions"
 msgstr ""
 
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:497 includes/class-zappoppop-promo.php:496
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:497 includes/class-zappoppop-promo.php:497
 msgid "Available in Pro"
 msgstr ""
 
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:614 includes/class-zappoppop-promo.php:616
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:614 includes/class-zappoppop-promo.php:625
 msgid "Available in ZapPopPop Pro"
 msgstr ""
 
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:617 includes/class-zappoppop-promo.php:619
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:617 includes/class-zappoppop-promo.php:628
 msgid "Upgrade to PRO"
 msgstr ""
 
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:700 includes/class-zappoppop-promo.php:702
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:700 includes/class-zappoppop-promo.php:710
 msgid "Learn more"
 msgstr ""
 
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:708 includes/class-zappoppop-promo.php:710
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:708 includes/class-zappoppop-promo.php:718 includes/admin/class-admin-ai.php:250 includes/admin/class-admin-library-promo.php:30
 msgid "Dismiss"
 msgstr ""
 
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:774 .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:776 includes/class-zappoppop-promo.php:776 includes/class-zappoppop-promo.php:778
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:774 .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:776 includes/class-zappoppop-promo.php:784 includes/class-zappoppop-promo.php:786
 msgid "Promotions"
 msgstr ""
 
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:801 includes/class-zappoppop-promo.php:803
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:801 includes/class-zappoppop-promo.php:811
 msgid "Previous"
 msgstr ""
 
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:802 admin/js/zappoppop-i18n-catalog.js:334 includes/class-zappoppop-promo.php:804 includes/admin/class-admin-guide.php:447
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:802 admin/js/zappoppop-i18n-catalog.js:334 includes/class-zappoppop-promo.php:812 includes/admin/class-admin-guide.php:447
 msgid "Next"
 msgstr ""
 
@@ -172,14 +1192,6 @@ msgstr ""
 msgid "Above field"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:21 includes/addons/class-addon-catalog.php:142 includes/admin/class-admin-assets.php:528 templates/extend/addons.php:73
-msgid "Activate"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:22 includes/admin/class-admin-assets.php:527
-msgid "Activating…"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:23 templates/builder/header.php:36
 msgid "Add Canvas"
 msgstr ""
@@ -202,10 +1214,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:28
 msgid "Add preset color"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:29 includes/admin/class-admin-assets.php:531
-msgid "Add-on installed. Click Activate to turn it on."
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:30
@@ -250,10 +1258,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:40 includes/class-zappoppop-builder-theme.php:1414 includes/class-zappoppop-builder-theme.php:1416 templates/builder/drawer-inspector.php:36 templates/builder/elements/tab-basic-footer.php:8
 msgid "Animation"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:41 includes/ajax/class-ajax-templates.php:365
-msgid "Announcements"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:42
@@ -424,10 +1428,6 @@ msgstr ""
 msgid "CUSTOM FIELD ID"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:84 includes/class-zappoppop-modules-installer.php:351 includes/admin/class-admin-assets.php:414 templates/builder/modals.php:174 templates/dashboard/modal-import.php:20 templates/dashboard/table.php:153 templates/library/modal-categories.php:24 templates/library/modal-template-edit.php:47 templates/settings/modal-module-categories.php:25 templates/submissions/modal-export.php:18
-msgid "Cancel"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:85 includes/admin/class-admin-theme.php:68 templates/builder/elements/tab-style-full.php:261
 msgid "Capitalize"
 msgstr ""
@@ -504,10 +1504,6 @@ msgstr ""
 msgid "Change Text Transform"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:104 includes/admin/class-admin-assets.php:408
-msgid "Check the template below, then click Import to add it to My Templates."
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:105 includes/class-zappoppop-layer-settings.php:44 templates/builder/ribbon.php:23
 msgid "Checkbox"
 msgstr ""
@@ -576,7 +1572,7 @@ msgstr ""
 msgid "Close Label Text"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:123 templates/builder/drawer-inspector.php:344 templates/builder/panel-properties.php:43 templates/builder/elements/elem-09-button.php:16 templates/builder/elements/tab-logic-conditional.php:47
+#: admin/js/zappoppop-i18n-catalog.js:123 templates/builder/panel-properties.php:43 templates/builder/elements/elem-09-button.php:16 templates/builder/elements/tab-logic-conditional.php:47
 msgid "Close Popup"
 msgstr ""
 
@@ -590,10 +1586,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:126 includes/class-zappoppop-element-opacity.php:424
 msgid "Color Opacity"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:127 includes/admin/class-admin-assets.php:125 includes/admin/class-admin-theme.php:470
-msgid "Colour value"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:128 templates/builder/elements/tab-style-full.php:202
@@ -968,10 +1960,6 @@ msgstr ""
 msgid "GRID COLUMNS"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:221 includes/ajax/class-ajax-templates.php:363
-msgid "Gamified & Interactive"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:222 includes/admin/class-admin-theme.php:75
 msgid "General"
 msgstr ""
@@ -1184,16 +2172,8 @@ msgstr ""
 msgid "Imageselect"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:275 includes/admin/class-admin-assets.php:415
-msgid "Import"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:276
 msgid "Import failed"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:277 includes/admin/class-admin-assets.php:432
-msgid "Imported"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:278
@@ -1228,10 +2208,6 @@ msgstr ""
 msgid "Inside field"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:286 includes/admin/class-admin-assets.php:526
-msgid "Installing…"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:287
 msgid "Invalidating cookie epoch cache..."
 msgstr ""
@@ -1252,7 +2228,7 @@ msgstr ""
 msgid "Justify"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:292 admin/js/builder/builder-shortcuts.js:150 templates/builder/header.php:65
+#: admin/js/zappoppop-i18n-catalog.js:292 admin/js/builder/builder-shortcuts.js:150 templates/builder/header.php:71
 msgid "Keyboard Shortcut"
 msgstr ""
 
@@ -1310,10 +2286,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:306
 msgid "Layer color presets"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:307 includes/ajax/class-ajax-templates.php:361
-msgid "Lead Generation"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:308 admin/js/builder/builder-shortcuts.js:29
@@ -1404,14 +2376,6 @@ msgstr ""
 msgid "Muted"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:330 includes/ajax/class-ajax-templates.php:366 includes/ajax/class-ajax-templates.php:384 includes/ajax/class-ajax-templates.php:418 templates/library-view.php:19
-msgid "My Templates"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:331 includes/admin/class-zappoppop-list-table.php:28 templates/builder/panel-properties.php:21 templates/theme/preview.php:27
-msgid "Name"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:332
 msgid "Network error while loading columns."
 msgstr ""
@@ -1426,10 +2390,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:336 includes/front/elements/class-front-element-actions.php:36
 msgid "Next Step →"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:337 includes/admin/class-admin-assets.php:396 templates/extend-view.php:38
-msgid "Next page"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:338 includes/class-zappoppop-builder-theme.php:180 templates/builder/header.php:19
@@ -1536,10 +2496,6 @@ msgstr ""
 msgid "Onload Popup"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:364 includes/class-zappoppop-builder-theme.php:1027 includes/class-zappoppop-builder-theme.php:1193 includes/admin/class-admin-assets.php:128 includes/admin/class-admin-theme.php:473 templates/builder/elements/tab-style-full.php:79 templates/builder/elements/tab-style-full.php:89
-msgid "Opacity"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:365 includes/front/class-front-shortcode.php:73 includes/widget/class-widget-form.php:11 includes/widget/class-widget-form.php:102 includes/widget/class-widget-render.php:10
 msgid "Open Popup"
 msgstr ""
@@ -1624,14 +2580,6 @@ msgstr ""
 msgid "Pick a color"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:386 includes/admin/class-admin-assets.php:124 includes/admin/class-admin-theme.php:469
-msgid "Pick colour"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:387 includes/admin/class-admin-assets.php:131
-msgid "Pick colour from screen"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:388 templates/builder/elements/elem-12-number.php:9 templates/builder/elements/elem-21-date.php:9 templates/builder/elements/elem-24-password.php:9
 msgid "Placeholder"
 msgstr ""
@@ -1642,10 +2590,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:390 includes/front/elements/class-front-element-media.php:102
 msgid "Play video"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:391 includes/ajax/class-ajax-templates.php:86 includes/ajax/class-ajax-templates.php:471
-msgid "Please enter a popup name."
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:392 admin/js/widget/widget-block.js:47
@@ -1672,21 +2616,8 @@ msgstr ""
 msgid "Preset removed"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:398 includes/admin/class-admin-guide.php:140 templates/builder/header.php:66 templates/builder/top-bar.php:39 templates/library/grid.php:54
-msgid "Preview"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:399 templates/builder/header.php:67
+#: admin/js/zappoppop-i18n-catalog.js:399 templates/builder/header.php:73
 msgid "Preview on Homepage"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:400 includes/admin/class-admin-assets.php:407
-msgid "Preview template"
-msgstr ""
-
-#. translators: 1: first item number, 2: last item number, 3: total number of items.
-#: admin/js/zappoppop-i18n-catalog.js:401 includes/admin/class-admin-assets.php:395 templates/extend-view.php:37
-msgid "Previous page"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:402
@@ -1743,10 +2674,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:415 admin/js/builder/builder-shortcuts.js:19 templates/builder/top-bar.php:33
 msgid "Redo"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:416 includes/class-zappoppop-builder-theme.php:1024 includes/admin/class-admin-assets.php:413 templates/builder/modals.php:144 templates/builder/elements/tab-style-full.php:76 templates/library/modal-template-edit.php:21 templates/theme/sections.php:42
-msgid "Remove"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:417
@@ -1821,10 +2748,6 @@ msgstr ""
 msgid "Restored!"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:435 includes/admin/class-admin-assets.php:130 templates/theme/bar-actions.php:7
-msgid "Revert"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:436 templates/builder/canvas.php:47 templates/builder/drawer-inspector.php:309 templates/builder/elements/tab-style-full.php:250 templates/builder/elements/tab-style-full.php:395 templates/builder/elements/tab-style-full.php:446 templates/settings/tab-libraries.php:72
 msgid "Right"
 msgstr ""
@@ -1889,14 +2812,6 @@ msgstr ""
 msgid "Same as the Save button"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:452 includes/admin/class-admin-assets.php:126 includes/admin/class-admin-theme.php:471
-msgid "Saturation and brightness"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:453 admin/js/builder/builder-shortcuts.js:20 includes/class-zappoppop-builder-theme.php:1248 includes/class-zappoppop-modules-installer.php:416 templates/builder/header.php:70 templates/submissions/modal-table-options.php:55
-msgid "Save"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:454
 msgid "Save Layer Settings as Default"
 msgstr ""
@@ -1909,7 +2824,7 @@ msgstr ""
 msgid "Save as Default"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:457 templates/builder/header.php:75
+#: admin/js/zappoppop-i18n-catalog.js:457 templates/builder/header.php:81
 msgid "Save as Template"
 msgstr ""
 
@@ -1943,10 +2858,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:465 admin/js/builder/builder-shortcuts.js:63
 msgid "Scroll the mouse wheel"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:466 templates/builder/ribbon.php:22 templates/library/grid.php:60 templates/theme/preview.php:25
-msgid "Select"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:467
@@ -2065,10 +2976,6 @@ msgstr ""
 msgid "Solid"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:496 includes/class-zappoppop-modules-installer.php:358 includes/admin/class-admin-assets.php:533
-msgid "Something went wrong. Please try again."
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:497 admin/js/builder/builder-shortcuts.js:55
 msgid "Space bar"
 msgstr ""
@@ -2133,7 +3040,7 @@ msgstr ""
 msgid "Submit Button Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:513 includes/front/class-front-renderer.php:1080 templates/builder/panel-properties.php:44
+#: admin/js/zappoppop-i18n-catalog.js:513 includes/front/class-front-renderer.php:1073 templates/builder/panel-properties.php:44
 msgid "Submit Form"
 msgstr ""
 
@@ -2143,10 +3050,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:515
 msgid "Success Message"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:516 includes/ajax/class-ajax-templates.php:364
-msgid "Surveys & Feedback"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:517
@@ -2205,10 +3108,6 @@ msgstr ""
 msgid "The slug \"all\" is reserved."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:531 includes/admin/class-admin-assets.php:410
-msgid "This file could not be read."
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:532
 msgid "This slug is fixed"
 msgstr ""
@@ -2227,10 +3126,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:536 includes/ajax/class-ajax-dashboard.php:73
 msgid "Title cannot be empty."
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:537 includes/admin/class-admin-assets.php:129 includes/admin/class-admin-theme.php:474 templates/builder/elements/elem-01-shape.php:43 templates/builder/elements/tab-style-full.php:153
-msgid "Transparent"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:538 templates/builder/elements/elem-01-shape.php:17
@@ -2291,10 +3186,6 @@ msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:552
 msgid "Use image"
-msgstr ""
-
-#: admin/js/zappoppop-i18n-catalog.js:553 includes/admin/class-admin-assets.php:534
-msgid "Use the WordPress Plugins screen"
 msgstr ""
 
 #: admin/js/zappoppop-i18n-catalog.js:554
@@ -2361,10 +3252,6 @@ msgstr ""
 msgid "Video Thumbnail"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:570 admin/js/builder/builder-shortcuts.js:36 templates/library/pager.php:11 templates/submissions/table.php:159
-msgid "View"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:571 templates/builder/elements/elem-03-video.php:24
 msgid "Vimeo"
 msgstr ""
@@ -2423,12 +3310,12 @@ msgstr ""
 msgid "(missing)"
 msgstr ""
 
-#: admin/js/builder/builder-core.js:561
+#: admin/js/builder/builder-core.js:563
 msgid "Your popup must have at least one canvas."
 msgstr ""
 
 #. translators: %s: canvas name.
-#: admin/js/builder/builder-core.js:570
+#: admin/js/builder/builder-core.js:572
 msgid "Are you sure you want to delete \"%s\"? All elements on this canvas will be permanently removed."
 msgstr ""
 
@@ -2560,10 +3447,6 @@ msgstr ""
 msgid "or"
 msgstr ""
 
-#: admin/js/builder/builder-template.js:110 admin/js/library/library-actions.js:41 includes/class-zappoppop-modules-installer.php:414
-msgid "Image URL"
-msgstr ""
-
 #: admin/js/builder/elements/element-image.js:124
 msgid "Enter Image URL:"
 msgstr ""
@@ -2636,10 +3519,6 @@ msgstr ""
 msgid "Invalid popup definition. Expected a JSON object."
 msgstr ""
 
-#: admin/js/dashboard/dashboard-import.js:123 includes/admin/class-admin-assets.php:433
-msgid "Import failed."
-msgstr ""
-
 #: admin/js/dashboard/dashboard-import.js:128
 msgid "Server error while importing popup."
 msgstr ""
@@ -2663,24 +3542,8 @@ msgid_plural "Delete %d selected popup campaigns?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/js/library/library-actions.js:14 admin/js/library/library-actions.js:17
-msgid "Import & Edit"
-msgstr ""
-
-#: admin/js/library/library-actions.js:68
-msgid "Could not load template."
-msgstr ""
-
-#: admin/js/library/library-actions.js:84 admin/js/library/library-user.js:41
-msgid "Server error."
-msgstr ""
-
-#: admin/js/library/library-categories.js:138
+#: admin/js/library/library-categories.js:156
 msgid "Reset categories to the defaults? Your changes in this dialog will be replaced."
-msgstr ""
-
-#: admin/js/library/library-download.js:47 includes/admin/class-admin-assets.php:428
-msgid "Download failed."
 msgstr ""
 
 #: admin/js/library/library-download.js:49
@@ -2699,16 +3562,12 @@ msgstr ""
 msgid "Server communication error while cloning template."
 msgstr ""
 
-#: admin/js/library/library-user.js:37
-msgid "Could not use template."
+#: admin/js/library/library-user.js:63
+msgid "Remove this template from the Library? You can bring it back any time with Restore."
 msgstr ""
 
-#: admin/js/library/library-user.js:47
-msgid "Delete this template? Popups already created from it are not affected."
-msgstr ""
-
-#: admin/js/library/library-user.js:54
-msgid "Delete failed."
+#: admin/js/library/library-user.js:63
+msgid "Delete this template permanently? Popups already created from it are not affected."
 msgstr ""
 
 #: admin/js/settings/settings-reset.js:54
@@ -2932,60 +3791,76 @@ msgstr ""
 msgid "Choose a popup below."
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:22
-msgid "Database Backup & Restore"
+#: includes/class-zappoppop-ai-abilities.php:33
+msgid "ZapPopPop popups"
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:23
-msgid "DB Backup / Restore"
+#: includes/class-zappoppop-ai-abilities.php:34
+msgid "Create and inspect ZapPopPop popups."
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:39 includes/class-zappoppop-backup.php:74
-msgid "Unauthorized action"
+#: includes/class-zappoppop-ai-abilities.php:71
+msgid "Get the ZapPopPop popup spec guide"
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:139
-msgid "ZapPopPop Database Backup & Restore"
+#: includes/class-zappoppop-ai-abilities.php:72
+msgid "Returns the JSON spec format, allowed layer types and design rules to follow before creating a popup. Call this first."
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:140
-msgid "Create a standalone snapshot of all ZapPopPop database tables and options, or restore a prior backup."
+#: includes/class-zappoppop-ai-abilities.php:81
+msgid "List ZapPopPop library templates"
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:144
-msgid "Database restored successfully! All items, popups, and settings have been restored."
+#: includes/class-zappoppop-ai-abilities.php:82
+msgid "Lists bundled library templates (id, title, category, size) so a new design can avoid repeating an existing concept."
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:148
-msgid "Restore failed: Please verify the backup file format."
+#: includes/class-zappoppop-ai-abilities.php:92
+msgid "Validate a ZapPopPop popup spec"
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:154
-msgid "1. Export Database"
+#: includes/class-zappoppop-ai-abilities.php:93
+msgid "Checks a popup spec without saving anything and returns errors and layout warnings (out of bounds, text that does not fit, overlapping layers)."
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:155
-msgid "Generates a clean JSON file containing all data from the following tables:"
+#: includes/class-zappoppop-ai-abilities.php:103
+msgid "Create a ZapPopPop popup draft"
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:166
-msgid "Download DB Backup (.json)"
+#: includes/class-zappoppop-ai-abilities.php:104
+msgid "Creates an inactive draft popup from a validated spec. The site owner reviews and publishes it in the builder. Returns the builder URL."
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:172
-msgid "2. Restore Database"
+#: includes/class-zappoppop-ai-providers.php:28
+msgid "Cheapest. Fine for simple popups; complex layouts may need a repair round."
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:173
-msgid "Warning:"
+#: includes/class-zappoppop-ai-providers.php:37 includes/class-zappoppop-ai-providers.php:38
+msgid "Introductory price until 31 Dec 2026, then $1.50 / $7.50."
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:173
-msgid "Restoring will replace the current ZapPopPop database contents with the uploaded snapshot. WordPress posts and users remain untouched."
+#: includes/class-zappoppop-ai-providers.php:49
+msgid "Custom (OpenAI-compatible)"
 msgstr ""
 
-#: includes/class-zappoppop-backup.php:181
-msgid "Restore from JSON"
+#: includes/class-zappoppop-ai-providers.php:210 includes/admin/class-admin-ai.php:352
+msgid "Choose an AI platform first."
+msgstr ""
+
+#: includes/class-zappoppop-ai-providers.php:214
+msgid "Add an API key for the selected AI platform first."
+msgstr ""
+
+#: includes/class-zappoppop-ai-providers.php:215
+msgid "Choose a model first."
+msgstr ""
+
+#: includes/class-zappoppop-ai-providers.php:217
+msgid "Enter the base URL of your OpenAI-compatible service."
+msgstr ""
+
+#: includes/class-zappoppop-ai-providers.php:228 includes/admin/class-admin-ai.php:103 includes/admin/class-admin-ai.php:140 includes/admin/class-admin-ai.php:146 includes/admin/class-admin-ai.php:301 templates/builder/modals.php:55 templates/builder/modals.php:83 templates/builder/modals.php:114
+msgid "Recommended"
 msgstr ""
 
 #: includes/class-zappoppop-builder-theme.php:272
@@ -2994,14 +3869,6 @@ msgstr ""
 
 #: includes/class-zappoppop-builder-theme.php:321
 msgid "Space"
-msgstr ""
-
-#: includes/class-zappoppop-builder-theme.php:708 includes/class-zappoppop-builder-theme.php:710 includes/class-zappoppop-settings-reset.php:55 includes/ajax/class-ajax-builder.php:51 includes/ajax/class-ajax-builder.php:300 includes/ajax/class-ajax-builder.php:335 includes/ajax/class-ajax-builder.php:381 includes/ajax/class-ajax-builder.php:408 includes/ajax/class-ajax-builder.php:448 includes/ajax/class-ajax-builder.php:486 includes/ajax/class-ajax-builder.php:814 includes/ajax/class-ajax-builder.php:816 includes/ajax/class-ajax-dashboard.php:47 includes/ajax/class-ajax-dashboard.php:128 includes/ajax/class-ajax-dashboard.php:169 includes/ajax/class-ajax-settings.php:24 includes/ajax/class-ajax-settings.php:78 includes/ajax/class-ajax-templates.php:62 includes/ajax/class-ajax-templates.php:167 includes/ajax/class-ajax-templates.php:228 includes/ajax/class-ajax-templates.php:275 includes/ajax/class-ajax-templates.php:427 includes/ajax/class-ajax-templates.php:488 includes/ajax/class-ajax-tools.php:298 includes/ajax/class-ajax-tools.php:342 includes/ajax/class-ajax-tools.php:367 includes/ajax/class-ajax-tools.php:391 includes/ajax/class-ajax-tools.php:420 includes/ajax/class-ajax-tools.php:455
-msgid "Unauthorized user capability."
-msgstr ""
-
-#: includes/class-zappoppop-builder-theme.php:723 includes/class-zappoppop-builder-theme.php:725 includes/class-zappoppop-settings-reset.php:66 includes/ajax/class-ajax-builder.php:62 includes/ajax/class-ajax-builder.php:311 includes/ajax/class-ajax-builder.php:346 includes/ajax/class-ajax-builder.php:392 includes/ajax/class-ajax-builder.php:419 includes/ajax/class-ajax-builder.php:459 includes/ajax/class-ajax-builder.php:497 includes/ajax/class-ajax-builder.php:829 includes/ajax/class-ajax-builder.php:831 includes/ajax/class-ajax-dashboard.php:58 includes/ajax/class-ajax-dashboard.php:139 includes/ajax/class-ajax-dashboard.php:180 includes/ajax/class-ajax-settings.php:35 includes/ajax/class-ajax-settings.php:89 includes/ajax/class-ajax-submissions.php:32 includes/ajax/class-ajax-submissions.php:102 includes/ajax/class-ajax-submissions.php:208 includes/ajax/class-ajax-submissions.php:210 includes/ajax/class-ajax-submissions.php:343 includes/ajax/class-ajax-submissions.php:365 includes/ajax/class-ajax-templates.php:73 includes/ajax/class-ajax-templates.php:178 includes/ajax/class-ajax-templates.php:239 includes/ajax/class-ajax-templates.php:286 includes/ajax/class-ajax-templates.php:438 includes/ajax/class-ajax-templates.php:499 includes/ajax/class-ajax-tools.php:309 includes/ajax/class-ajax-tools.php:353 includes/ajax/class-ajax-tools.php:378 includes/ajax/class-ajax-tools.php:402 includes/ajax/class-ajax-tools.php:431 includes/ajax/class-ajax-tools.php:466
-msgid "Invalid security token."
 msgstr ""
 
 #: includes/class-zappoppop-builder-theme.php:752
@@ -3298,10 +4165,6 @@ msgstr ""
 msgid "Confirmation"
 msgstr ""
 
-#: includes/class-zappoppop-builder-theme.php:1247 templates/builder/modals.php:132 templates/settings/tab-builder.php:56 templates/settings/tab-builder.php:59
-msgid "Save As Template"
-msgstr ""
-
 #: includes/class-zappoppop-builder-theme.php:1249
 msgid "Update (unsaved changes)"
 msgstr ""
@@ -3374,11 +4237,11 @@ msgstr ""
 msgid "SVG Shape Preset"
 msgstr ""
 
-#: includes/class-zappoppop-builder-theme.php:1404 templates/builder/drawer-inspector.php:415 templates/builder/panel-properties.php:30 templates/builder/elements/elem-01-shape.php:28 templates/builder/elements/elem-03-video.php:11 templates/builder/elements/tab-style-full.php:488 templates/builder/settings/acc-01-canvas-styling.php:38
+#: includes/class-zappoppop-builder-theme.php:1404 templates/builder/drawer-inspector.php:386 templates/builder/panel-properties.php:30 templates/builder/elements/elem-01-shape.php:28 templates/builder/elements/elem-03-video.php:11 templates/builder/elements/tab-style-full.php:488 templates/builder/settings/acc-01-canvas-styling.php:38
 msgid "Width (px)"
 msgstr ""
 
-#: includes/class-zappoppop-builder-theme.php:1404 templates/builder/drawer-inspector.php:419 templates/builder/panel-properties.php:31 templates/builder/elements/elem-01-shape.php:32 templates/builder/elements/elem-03-video.php:15 templates/builder/settings/acc-01-canvas-styling.php:42
+#: includes/class-zappoppop-builder-theme.php:1404 templates/builder/drawer-inspector.php:390 templates/builder/panel-properties.php:31 templates/builder/elements/elem-01-shape.php:32 templates/builder/elements/elem-03-video.php:15 templates/builder/settings/acc-01-canvas-styling.php:42
 msgid "Height (px)"
 msgstr ""
 
@@ -3390,7 +4253,7 @@ msgstr ""
 msgid "Start Delay (ms)"
 msgstr ""
 
-#: includes/class-zappoppop-builder-theme.php:1422 templates/builder/drawer-inspector.php:404
+#: includes/class-zappoppop-builder-theme.php:1422 templates/builder/drawer-inspector.php:375
 msgid "Coordinates & Bounds"
 msgstr ""
 
@@ -3671,7 +4534,7 @@ msgstr ""
 msgid "Notification messages for popup events."
 msgstr ""
 
-#: includes/class-zappoppop-modules-engine.php:66 templates/settings/tab-module.php:69
+#: includes/class-zappoppop-modules-engine.php:66 includes/admin/class-admin-ai.php:251 includes/admin/class-admin-library-promo.php:31 templates/builder/header.php:41 templates/settings/tab-module.php:69
 msgid "PRO"
 msgstr ""
 
@@ -3745,11 +4608,6 @@ msgstr ""
 msgid "No modules match."
 msgstr ""
 
-#. translators: %s: module author.
-#: includes/class-zappoppop-modules-installer.php:373 includes/admin/class-admin-assets.php:336 templates/settings/guide-editor.php:43 templates/settings/tab-module.php:77
-msgid "Built-in"
-msgstr ""
-
 #: includes/class-zappoppop-modules-installer.php:374
 msgid "Add-on"
 msgstr ""
@@ -3770,7 +4628,7 @@ msgstr ""
 msgid "Installed"
 msgstr ""
 
-#: includes/class-zappoppop-modules-installer.php:379 includes/admin/class-zappoppop-list-table.php:112 includes/admin/class-zappoppop-list-table.php:160 templates/settings/tab-module.php:45 templates/submissions/header.php:52 templates/submissions/modal-editor.php:49
+#: includes/class-zappoppop-modules-installer.php:379 includes/admin/class-zappoppop-list-table.php:112 includes/admin/class-zappoppop-list-table.php:160 templates/settings/tab-module.php:45 templates/submissions/header.php:82 templates/submissions/modal-editor.php:49
 msgid "All"
 msgstr ""
 
@@ -3830,7 +4688,7 @@ msgstr ""
 msgid "Category name"
 msgstr ""
 
-#: includes/class-zappoppop-modules-installer.php:398 templates/builder/drawer-inspector.php:369
+#: includes/class-zappoppop-modules-installer.php:398 templates/builder/drawer-inspector.php:340
 msgid "Default"
 msgstr ""
 
@@ -3866,10 +4724,6 @@ msgstr ""
 
 #: includes/class-zappoppop-modules-installer.php:408 includes/class-zappoppop-modules-installer.php:417 includes/admin/class-admin-guide.php:453
 msgid "Saving…"
-msgstr ""
-
-#: includes/class-zappoppop-modules-installer.php:409 includes/ajax/class-ajax-modules.php:88 includes/ajax/class-ajax-templates.php:422
-msgid "Categories saved."
 msgstr ""
 
 #. translators: %s: module name
@@ -4000,106 +4854,6 @@ msgstr ""
 msgid "Invalid or expired security token."
 msgstr ""
 
-#: includes/class-zappoppop-settings-defaults.php:144
-msgid "Unauthorized user."
-msgstr ""
-
-#: includes/class-zappoppop-settings-defaults.php:157
-msgid "Settings successfully reset to updated defaults."
-msgstr ""
-
-#: includes/class-zappoppop-settings-reset.php:45 includes/admin/class-admin-export.php:210 includes/ajax/class-ajax-frontend.php:246 includes/ajax/class-ajax-frontend.php:283 includes/ajax/class-ajax-guide.php:13 includes/ajax/class-ajax-settings.php:14
-msgid "Unauthorized capability."
-msgstr ""
-
-#: includes/class-zappoppop-settings-reset.php:49 includes/ajax/class-ajax-settings.php:18
-msgid "Security verification failed. Please reload the page."
-msgstr ""
-
-#: includes/class-zappoppop-settings-reset.php:75
-msgid "This tab has no stored settings to reset."
-msgstr ""
-
-#: includes/class-zappoppop-settings-reset.php:121
-msgid "All settings were reset to defaults."
-msgstr ""
-
-#: includes/class-zappoppop-settings-reset.php:122
-msgid "This tab was reset to defaults."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:209 includes/ajax/class-ajax-template-bundle.php:48
-msgid "The PHP Zip extension is not available on this server."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:213 includes/class-zappoppop-template-bundle.php:573 includes/ajax/class-ajax-templates.php:99 includes/ajax/class-ajax-templates.php:528
-msgid "Could not encode template."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:217
-msgid "Could not create a temporary file."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:222
-msgid "Could not create the zip file."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:230
-msgid "Could not write the zip file."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:313 includes/class-zappoppop-template-preview.php:23
-msgid "The template file is empty or too large."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:320 includes/class-zappoppop-template-preview.php:111
-msgid "The PHP Zip extension is not available on this server. Upload the template .json instead."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:324 includes/class-zappoppop-template-preview.php:115
-msgid "This zip file could not be opened."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:328 includes/class-zappoppop-template-preview.php:119
-msgid "This zip contains too many files."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:345 includes/class-zappoppop-template-preview.php:136
-msgid "This zip contains unsafe file paths and was rejected."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:360 includes/class-zappoppop-template-preview.php:151
-msgid "template.json was not found in this zip."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:365 includes/class-zappoppop-template-preview.php:156
-msgid "template.json is empty or too large."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:390 includes/class-zappoppop-template-preview.php:37
-msgid "This is not a valid template file."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:401 includes/class-zappoppop-template-preview.php:48
-msgid "This file does not look like a ZapPopPop template."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:430
-msgid "The uploads folder is not available."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:435
-msgid "Could not create the template image folder in uploads."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:529 includes/ajax/class-ajax-templates.php:135
-msgid "Template limit reached (200). Delete some templates first."
-msgstr ""
-
-#: includes/class-zappoppop-template-bundle.php:584
-msgid "Imported template"
-msgstr ""
-
 #: includes/class-zappoppop-template-preview.php:16
 msgid "The template file is empty."
 msgstr ""
@@ -4152,90 +4906,325 @@ msgstr ""
 msgid "Return to Site"
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:127 includes/admin/class-admin-theme.php:472 templates/builder/elements/tab-style-full.php:64
-msgid "Hue"
+#: includes/admin/class-admin-ai.php:55 includes/admin/class-admin-network.php:81 includes/admin/class-admin-network.php:109 includes/admin/class-admin-pages.php:67 includes/admin/class-admin-pages.php:105 includes/admin/class-admin-pages.php:112 includes/admin/class-admin-theme.php:37 includes/admin/class-admin-theme.php:493 templates/extend-view.php:7
+msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:327
-msgid "Tour reset. It will start the next time you open the builder."
+#: includes/admin/class-admin-ai.php:79
+msgid "MCP server JSON"
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:328
-msgid "Could not reset the tour. Please reload the page and try again."
+#: includes/admin/class-admin-ai.php:80 includes/admin/class-admin-ai.php:140
+msgid "Command"
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:335
-msgid "{n} of {max} steps"
+#: includes/admin/class-admin-ai.php:93
+msgid "Create an application password: Users > Profile > Application Passwords (the button above opens it). Copy it once, WordPress will not show it again."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:337
-msgid "Delete this step?"
+#: includes/admin/class-admin-ai.php:94
+msgid "Put the password where the text says YOUR_APPLICATION_PASSWORD."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:338
-msgid "Reset all guide steps to the built-in defaults? Save settings to apply."
+#: includes/admin/class-admin-ai.php:95
+msgid "Ask the assistant to call zappoppop/get-spec-guide. If it answers with the popup guide, you are connected."
 msgstr ""
 
-#. translators: 1: first item number, 2: last item number, 3: total number of items.
-#: includes/admin/class-admin-assets.php:394
-msgid "Showing %1$s-%2$s of %3$s"
+#: includes/admin/class-admin-ai.php:96
+msgid "Run /mcp in Claude Code and check that zappoppop shows as connected."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:409
-msgid "Reading template..."
+#: includes/admin/class-admin-ai.php:97
+msgid "Needs Node.js on this computer."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:411
-msgid "elements"
+#: includes/admin/class-admin-ai.php:100
+msgid "Claude Code"
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:412
-msgid "images"
+#: includes/admin/class-admin-ai.php:100 includes/admin/class-admin-ai.php:137 includes/admin/class-admin-ai.php:143
+msgid "CLI"
 msgstr ""
 
-#. translators: %d: number of templates
-#: includes/admin/class-admin-assets.php:417
-msgid "Import %d templates"
+#: includes/admin/class-admin-ai.php:101
+msgid "Add the server from your terminal, then ask Claude to use it."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:427
-msgid "Some images could not be found and were left as links."
+#: includes/admin/class-admin-ai.php:103 includes/admin/class-admin-ai.php:146
+msgid "Direct HTTP"
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:429
-msgid "Only .zip or .json files can be imported."
+#: includes/admin/class-admin-ai.php:105
+msgid "Copy the command, replace YOUR_APPLICATION_PASSWORD, and run it in your terminal (macOS or Linux; on Windows use the Node proxy tab)."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:430
-msgid "File is too large."
+#: includes/admin/class-admin-ai.php:107 includes/admin/class-admin-ai.php:115 includes/admin/class-admin-ai.php:123 includes/admin/class-admin-ai.php:131
+msgid "Node proxy"
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:431
-msgid "Importing..."
+#: includes/admin/class-admin-ai.php:107
+msgid "Run the command in your terminal. It works on every operating system."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:529 includes/admin/class-zappoppop-list-table.php:31 includes/admin/class-zappoppop-list-table.php:113 includes/admin/class-zappoppop-list-table.php:396 templates/extend/addons.php:35 templates/settings/tab-module.php:46 templates/theme/preview.php:23 templates/theme/preview.php:28
-msgid "Active"
+#: includes/admin/class-admin-ai.php:108
+msgid "WP-CLI (same computer)"
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:530 includes/admin/class-zappoppop-list-table.php:114 includes/admin/class-zappoppop-list-table.php:396 templates/extend/addons.php:37 templates/settings/tab-module.php:47
-msgid "Inactive"
+#: includes/admin/class-admin-ai.php:109
+msgid "Use this when Claude Code runs on the same computer as the site and WP-CLI is installed. No application password is needed."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:532
-msgid "Add-on activated. Reloading to load its modules…"
+#: includes/admin/class-admin-ai.php:110
+msgid "It does not work for sites that run in Docker (for example wp-env). Use Direct HTTP there."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:535 templates/extend/addons.php:71
-msgid "Activated"
+#: includes/admin/class-admin-ai.php:111 includes/admin/class-admin-ai.php:140
+msgid "Run the command in your terminal."
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:536 templates/extend/addons.php:71
-msgid "Deactivated"
+#: includes/admin/class-admin-ai.php:113
+msgid "Cursor"
 msgstr ""
 
-#: includes/admin/class-admin-assets.php:537
-msgid "Add-on deactivated. Reloading…"
+#: includes/admin/class-admin-ai.php:113 includes/admin/class-admin-ai.php:121
+msgid "Editor"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:114
+msgid "Add the server to Cursor's MCP file, then ask the agent to use it."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:117
+msgid "Open ~/.cursor/mcp.json (all projects) or .cursor/mcp.json (one project). Create the file if it does not exist."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:118 includes/admin/class-admin-ai.php:134
+msgid "Paste the JSON. If the file already has an \"mcpServers\" object, add only the \"zappoppop\" entry inside it."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:119
+msgid "Open the MCP section of Cursor's settings and check that zappoppop is enabled."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:121
+msgid "VS Code (Copilot)"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:122
+msgid "VS Code uses a \"servers\" key, not \"mcpServers\"."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:125
+msgid "Create .vscode/mcp.json in your project and paste the JSON. If the file exists, add only the \"zappoppop\" entry inside \"servers\"."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:126
+msgid "Open the Command Palette, run MCP: List Servers, choose zappoppop and start it."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:127
+msgid "Open Copilot Chat in Agent mode, then:"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:129
+msgid "Claude Desktop & JSON clients"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:129
+msgid "JSON"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:130
+msgid "Works for Claude Desktop and for other clients that read an \"mcpServers\" object."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:133
+msgid "In Claude Desktop open Settings > Developer > Edit Config. That opens claude_desktop_config.json. Other clients: check their documentation for the file location."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:135
+msgid "Save the file and restart the app."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:137
+msgid "Codex (OpenAI)"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:138
+msgid "Add the server with one command, or edit the config file. Codex uses TOML, not JSON."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:141
+msgid "config.toml"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:141
+msgid "Open ~/.codex/config.toml and add the block."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:141
+msgid "Restart Codex."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:143
+msgid "Gemini CLI"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:144
+msgid "Add the server from your terminal, or edit the settings file."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:146
+msgid "Copy the command, replace YOUR_APPLICATION_PASSWORD, and run it in your terminal (macOS or Linux; on Windows use the settings.json tab)."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:146
+msgid "Run gemini mcp list and check that zappoppop is listed."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:147
+msgid "settings.json"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:147
+msgid "Open ~/.gemini/settings.json and paste the JSON. If the file already has an \"mcpServers\" object, add only the \"zappoppop\" entry inside it."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:147
+msgid "Restart Gemini CLI."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:149
+msgid "Ask your AI to set it up"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:149 includes/admin/class-admin-ai.php:151 includes/admin/class-admin-ai.php:157 includes/admin/class-admin-ai.php:159
+msgid "Prompt"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:150
+msgid "For agents that can edit their own configuration (Claude Code, Cursor agent, Codex and similar)."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:153
+msgid "Copy the prompt and paste it into your assistant."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:154
+msgid "Give it the application password when it asks, and approve the configuration change."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:155
+msgid "Wait for it to confirm the connection."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:157
+msgid "Starter prompt"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:158
+msgid "Use this once your assistant is connected."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:160
+msgid "Copy the prompt and paste it into your connected assistant."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:161
+msgid "Finish the sentence with the popup you want, for example: a 300x600 sneaker drop popup with a countdown and an email field."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:162
+msgid "The assistant validates the design and creates an inactive draft. Open it from the Popups list."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:164
+msgid "Not yet"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:165
+msgid "Cloud chat apps cannot connect to ZapPopPop yet."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:167
+msgid "Claude on the web and ChatGPT connect to a public HTTPS server with OAuth sign-in. ZapPopPop connects with application passwords, so these apps cannot connect yet."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:168
+msgid "Use Claude Code, Claude Desktop, Cursor, VS Code, Codex or Gemini CLI from this list."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:169
+msgid "Any chat app works without a connection: open the Paste a spec tab, copy the AI brief, and paste the JSON the assistant writes."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:251 templates/builder/header.php:40
+msgid "Generate with AI"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:252
+msgid "Describe a popup in your own words and let your AI platform design it as a draft, with an automatic layout check. This needs ZapPopPop Pro. Connecting an assistant over MCP and pasting an AI spec stay free."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:253 includes/admin/class-admin-library-promo.php:33
+msgid "Learn about ZapPopPop Pro"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:254
+msgid "AI & MCP settings"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:288
+msgid "Copied"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:289
+msgid "Copy failed. Select the text and copy it manually."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:290 includes/admin/class-admin-ai.php:330
+msgid "Paste the AI spec first."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:291
+msgid "The spec is valid."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:292
+msgid "Draft popup created."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:293
+msgid "Open in builder"
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:294
+msgid "Saved."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:296
+msgid "Warnings"
+msgstr ""
+
+#. translators: %s: estimated cost in US dollars.
+#: includes/admin/class-admin-ai.php:300
+msgid "About %s per popup (rough estimate: ~4,000 tokens in, ~2,000 out)."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:356
+msgid "The base URL must be https (or http://localhost with Local model on) and must not contain a login, query or fragment."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:359
+msgid "Enter a model name."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:366
+msgid "This server cannot encrypt keys (PHP sodium is missing)."
+msgstr ""
+
+#: includes/admin/class-admin-ai.php:369
+msgid "That does not look like a valid API key."
 msgstr ""
 
 #: includes/admin/class-admin-export.php:152 includes/ajax/class-ajax-submissions.php:38 includes/ajax/class-ajax-submissions.php:108 includes/ajax/class-ajax-submissions.php:215
@@ -4395,104 +5384,12 @@ msgstr ""
 msgid "Close guide"
 msgstr ""
 
-#: includes/admin/class-admin-help.php:28
-msgid "For more information:"
+#: includes/admin/class-admin-library-promo.php:31
+msgid "More templates"
 msgstr ""
 
-#: includes/admin/class-admin-help.php:29
-msgid "Documentation & GitHub"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:30
-msgid "Support & Issue Tracker"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:50
-msgid "Overview"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:51
-msgid "This screen provides an overview of all popup marketing campaigns. You can organize campaigns, evaluate performance KPIs (impressions, submissions, conversion rate), toggle draft/published states, and launch the visual builder."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:56
-msgid "Trash & Restore"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:57
-msgid "ZapPopPop uses a native two-stage soft trash lifecycle. Trashing a campaign moves it to the Trash view and deactivates it on the frontend. Trashed campaigns can be restored with a single click. Permanent deletion is reserved for administrators and removes all linked submission records."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:62
-msgid "Quick & Bulk Actions"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:63
-msgid "Hover over any row to use Quick Edit (for changing title and status inline), or Duplicate (to clone a campaign). Use the checkbox column on the left to apply bulk actions (Move to Trash, Publish, Draft, Duplicate) across multiple campaigns at once."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:73
-msgid "Canvas & Viewports"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:74
-msgid "Drag elements from the top ribbon palette onto the canvas stage. Use the header controls to switch between Desktop (640px) and Mobile (360px) viewports, or navigate between multi-step sequence screens (Screen 1, Screen 2, Screen 3)."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:79
-msgid "Layer Properties"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:80
-msgid "Selecting any element opens the Layer Properties inspector drawer. Here you can configure pixel coordinates, dimensions, typography, CSS colors, drop shadows, border radius, animations, and conditional visibility logic."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:85
-msgid "Campaign Settings"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:86
-msgid "Click Campaign Settings in the top bar to configure display triggers (Exit Intent, Scroll %, Idle Inactivity, Page Load Delay), targeting filters (Geolocation, Devices, User authentication), subscriber autoresponders, and webhook integrations."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:91
-msgid "Keyboard Shortcuts"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:92
-msgid "Undo the previous canvas action."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:93
-msgid "Redo the last undone canvas action."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:94
-msgid "Deselect active layer or close open inspector drawers."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:104
-msgid "Lead Management"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:105
-msgid "All form submissions captured across your campaigns are recorded here in real time, including email addresses, custom fields, visitor IP, detected country, and quiz scores."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:110
-msgid "CSV Export & Delimiters"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:111
-msgid "Use the \"Export CSV\" button to download your subscriber lists. The file delimiter (comma, semicolon, or tab) can be adjusted in ZapPopPop Settings under the General tab."
-msgstr ""
-
-#: includes/admin/class-admin-help.php:121
-msgid "Global Settings"
-msgstr ""
-
-#: includes/admin/class-admin-help.php:122
-msgid "Configure global settings for automated autoresponder emails, performance optimizations, font and UI component libraries, Geolocation providers, and custom global CSS/JS stylesheets."
+#: includes/admin/class-admin-library-promo.php:32
+msgid "ZapPopPop Pro adds a growing library of ready-made popups. Pick one and it downloads straight to your site, no zip files to handle. Every template shown here stays free."
 msgstr ""
 
 #: includes/admin/class-admin-menu.php:61 templates/dashboard-overview.php:11 templates/dashboard-overview.php:15 templates/partials/dash-bar.php:7 templates/partials/dash-bar.php:23 templates/partials/dash-bar.php:56
@@ -4523,10 +5420,6 @@ msgstr ""
 msgid "Transactions"
 msgstr ""
 
-#: includes/admin/class-admin-menu.php:68 templates/library/header.php:6 templates/partials/dash-bar.php:30
-msgid "Popups Library"
-msgstr ""
-
 #: includes/admin/class-admin-menu.php:69 templates/network-view.php:59 templates/builder/header.php:23 templates/builder/top-bar.php:8 templates/builder/elements/elem-04-label.php:41 templates/partials/dash-bar.php:34 templates/settings/header.php:6
 msgid "Settings"
 msgstr ""
@@ -4543,7 +5436,7 @@ msgstr ""
 msgid "Tools & Export"
 msgstr ""
 
-#: includes/admin/class-admin-menu.php:172
+#: includes/admin/class-admin-menu.php:173
 msgid "Unread submissions"
 msgstr ""
 
@@ -4553,22 +5446,6 @@ msgstr ""
 
 #: includes/admin/class-admin-network.php:70
 msgid "ZapPopPop"
-msgstr ""
-
-#: includes/admin/class-admin-network.php:81 includes/admin/class-admin-network.php:109 includes/admin/class-admin-pages.php:67 includes/admin/class-admin-pages.php:105 includes/admin/class-admin-pages.php:112 includes/admin/class-admin-theme.php:37 includes/admin/class-admin-theme.php:493 templates/extend-view.php:7
-msgid "You do not have sufficient permissions to access this page."
-msgstr ""
-
-#: includes/admin/class-admin-settings.php:22
-msgid "Global configuration options for ZapPopPop."
-msgstr ""
-
-#: includes/admin/class-admin-settings.php:200
-msgid "Invalid sender email address provided. Reverted to site administrator email."
-msgstr ""
-
-#: includes/admin/class-admin-settings.php:236
-msgid "Some custom font lines were not saved. Use one font per line, like: Font Name: url(https://example.com/font.woff2) (https links to .woff2, .woff, .ttf or .otf files only)."
 msgstr ""
 
 #: includes/admin/class-admin-theme.php:67
@@ -5111,10 +5988,6 @@ msgstr ""
 msgid "Last modified"
 msgstr ""
 
-#: includes/admin/class-zappoppop-list-table.php:52 includes/admin/class-zappoppop-list-table.php:244
-msgid "Restore"
-msgstr ""
-
 #: includes/admin/class-zappoppop-list-table.php:55 includes/admin/class-zappoppop-list-table.php:257
 msgid "Delete Permanently"
 msgstr ""
@@ -5168,7 +6041,7 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#: includes/admin/class-zappoppop-list-table.php:286 templates/builder/header.php:68 templates/builder/top-bar.php:38
+#: includes/admin/class-zappoppop-list-table.php:286 templates/builder/header.php:74 templates/builder/top-bar.php:38
 msgid "Embed"
 msgstr ""
 
@@ -5223,14 +6096,6 @@ msgstr ""
 
 #: includes/admin/class-zappoppop-list-table.php:601
 msgid "You do not have permission to modify campaign statuses."
-msgstr ""
-
-#: includes/ajax/class-ajax-addons.php:20 includes/ajax/class-ajax-builder.php:27 includes/ajax/class-ajax-dash-layout.php:83 includes/ajax/class-ajax-modules.php:24 includes/ajax/class-ajax-saved-defaults.php:21 includes/ajax/class-ajax-submissions.php:304 includes/ajax/class-ajax-submissions.php:320 includes/ajax/class-ajax-submissions.php:349 includes/ajax/class-ajax-submissions.php:371 includes/ajax/class-ajax-submissions.php:386 includes/ajax/class-ajax-template-bundle.php:20 includes/ajax/class-ajax-templates.php:30 includes/ajax/class-ajax-tools.php:30 includes/ajax/class-ajax-tools.php:283 includes/front/class-front-preview.php:32
-msgid "Unauthorized action."
-msgstr ""
-
-#: includes/ajax/class-ajax-addons.php:24 includes/ajax/class-ajax-builder.php:31 includes/ajax/class-ajax-dash-layout.php:87 includes/ajax/class-ajax-dashboard.php:20 includes/ajax/class-ajax-modules.php:32 includes/ajax/class-ajax-saved-defaults.php:25 includes/ajax/class-ajax-template-bundle.php:24 includes/ajax/class-ajax-templates.php:34 includes/ajax/class-ajax-tools.php:34 includes/front/class-front-preview.php:36
-msgid "Security check failed. Please refresh the page."
 msgstr ""
 
 #: includes/ajax/class-ajax-addons.php:39 includes/ajax/class-ajax-addons.php:72
@@ -5389,10 +6254,6 @@ msgstr ""
 msgid "Unknown guide action."
 msgstr ""
 
-#: includes/ajax/class-ajax-modules.php:84 includes/ajax/class-ajax-templates.php:393
-msgid "Malformed category list."
-msgstr ""
-
 #: includes/ajax/class-ajax-modules.php:98
 msgid "Editing is disabled for this module in its module.json."
 msgstr ""
@@ -5464,76 +6325,6 @@ msgstr ""
 #. translators: 1: admin emails sent, 2: user emails sent
 #: includes/ajax/class-ajax-submissions.php:432
 msgid "Notification resent (admin: %1$d, user: %2$d)."
-msgstr ""
-
-#: includes/ajax/class-ajax-template-bundle.php:53 includes/ajax/class-ajax-templates.php:187 includes/ajax/class-ajax-templates.php:247 includes/ajax/class-ajax-templates.php:294 includes/ajax/class-ajax-templates.php:446 includes/ajax/class-ajax-templates.php:467 includes/ajax/class-ajax-templates.php:507
-msgid "Template not found."
-msgstr ""
-
-#: includes/ajax/class-ajax-template-bundle.php:56 includes/ajax/class-ajax-templates.php:511
-msgid "Download is disabled for this template."
-msgstr ""
-
-#: includes/ajax/class-ajax-template-bundle.php:60 includes/ajax/class-ajax-templates.php:298 includes/ajax/class-ajax-templates.php:515
-msgid "Template data is damaged."
-msgstr ""
-
-#: includes/ajax/class-ajax-template-bundle.php:96 includes/ajax/class-ajax-template-bundle.php:115
-msgid "No file received."
-msgstr ""
-
-#: includes/ajax/class-ajax-template-bundle.php:100 includes/ajax/class-ajax-template-bundle.php:119
-msgid "The upload failed or the file is larger than the server allows."
-msgstr ""
-
-#: includes/ajax/class-ajax-template-bundle.php:103 includes/ajax/class-ajax-template-bundle.php:122
-msgid "The file is invalid or too large (max 60 MB)."
-msgstr ""
-
-#. translators: 1: template title, 2: number of images
-#: includes/ajax/class-ajax-template-bundle.php:130
-msgid "Imported \"%1$s\" with %2$d image."
-msgid_plural "Imported \"%1$s\" with %2$d images."
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: number of skipped images.
-#: includes/ajax/class-ajax-template-bundle.php:135
-msgid "%d image was skipped (invalid or too large)."
-msgid_plural "%d images were skipped (invalid or too large)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/ajax/class-ajax-templates.php:81
-msgid "Save As Template is turned off in Settings > Builder."
-msgstr ""
-
-#: includes/ajax/class-ajax-templates.php:94
-msgid "Malformed popup definition."
-msgstr ""
-
-#: includes/ajax/class-ajax-templates.php:160
-msgid "Template saved to Popups Library!"
-msgstr ""
-
-#: includes/ajax/class-ajax-templates.php:208
-msgid "Could not generate a unique UID."
-msgstr ""
-
-#: includes/ajax/class-ajax-templates.php:217
-msgid "Database error while creating popup."
-msgstr ""
-
-#: includes/ajax/class-ajax-templates.php:251
-msgid "Template deleted."
-msgstr ""
-
-#: includes/ajax/class-ajax-templates.php:362
-msgid "E-Commerce & Coupons"
-msgstr ""
-
-#: includes/ajax/class-ajax-templates.php:482
-msgid "Template updated."
 msgstr ""
 
 #: includes/ajax/class-ajax-tools.php:43
@@ -5663,31 +6454,31 @@ msgstr ""
 msgid "Powered by"
 msgstr ""
 
-#: includes/front/class-front-renderer.php:907 includes/front/elements/class-front-decomposed-26.php:202 includes/front/elements/class-front-element-inputs.php:39 templates/builder/elements/elem-11-email.php:8
+#: includes/front/class-front-renderer.php:909 includes/front/elements/class-front-decomposed-26.php:202 includes/front/elements/class-front-element-inputs.php:39 templates/builder/elements/elem-11-email.php:8
 msgid "Enter your email..."
 msgstr ""
 
-#: includes/front/class-front-renderer.php:922 includes/front/elements/class-front-decomposed-26.php:249
+#: includes/front/class-front-renderer.php:924 includes/front/elements/class-front-decomposed-26.php:249
 msgid "Enter number..."
 msgstr ""
 
-#: includes/front/class-front-renderer.php:989 includes/front/elements/class-front-element-inputs.php:137
+#: includes/front/class-front-renderer.php:991 includes/front/elements/class-front-element-inputs.php:137
 msgid "I agree to the terms"
 msgstr ""
 
-#: includes/front/class-front-renderer.php:1000 templates/builder/elements/elem-21-date.php:10
+#: includes/front/class-front-renderer.php:1002 templates/builder/elements/elem-21-date.php:10
 msgid "Select date..."
 msgstr ""
 
-#: includes/front/class-front-renderer.php:1022
+#: includes/front/class-front-renderer.php:1015
 msgid "Next Canvas →"
 msgstr ""
 
-#: includes/front/class-front-renderer.php:1029 includes/front/elements/class-front-decomposed-26.php:156 templates/builder/elements/elem-09-button.php:8
+#: includes/front/class-front-renderer.php:1022 includes/front/elements/class-front-decomposed-26.php:156 templates/builder/elements/elem-09-button.php:8
 msgid "Click Here"
 msgstr ""
 
-#: includes/front/class-front-renderer.php:1157 includes/front/elements/class-front-element-actions.php:62
+#: includes/front/class-front-renderer.php:1150 includes/front/elements/class-front-element-actions.php:62
 msgid "Pay Now"
 msgstr ""
 
@@ -5719,32 +6510,12 @@ msgstr ""
 msgid "Popup Order"
 msgstr ""
 
-#: includes/front/elements/class-front-element-gamification.php:62
+#: includes/front/elements/class-front-element-gamification.php:59
 msgid "Clear Signature"
-msgstr ""
-
-#: includes/front/elements/class-front-element-gamification.php:75
-msgid "SPIN TO WIN!"
 msgstr ""
 
 #: includes/front/elements/class-front-element-inputs.php:171
 msgid "Choose File"
-msgstr ""
-
-#: includes/rest/class-rest-delivery.php:24
-msgid "Missing popup identifier."
-msgstr ""
-
-#: includes/rest/class-rest-delivery.php:32
-msgid "Popup not found or inactive."
-msgstr ""
-
-#: includes/rest/class-rest-delivery.php:37
-msgid "Popup configuration data corrupted."
-msgstr ""
-
-#: includes/rest/class-rest-delivery.php:43
-msgid "This popup needs a module that is not installed."
 msgstr ""
 
 #: includes/rest/class-rest-diagnostics.php:31
@@ -5998,10 +6769,6 @@ msgstr ""
 
 #: templates/extend-view.php:39
 msgid "Last page"
-msgstr ""
-
-#: templates/library-view.php:42
-msgid "Premade"
 msgstr ""
 
 #: templates/log-view.php:15
@@ -6302,19 +7069,19 @@ msgstr ""
 msgid "Default message: This field is required."
 msgstr ""
 
-#: templates/builder/drawer-inspector.php:168 templates/builder/drawer-inspector.php:386 templates/builder/elements/elem-10-text.php:7
+#: templates/builder/drawer-inspector.php:168 templates/builder/drawer-inspector.php:357 templates/builder/elements/elem-10-text.php:7
 msgid "Placeholder Text"
 msgstr ""
 
-#: templates/builder/drawer-inspector.php:172 templates/builder/drawer-inspector.php:361
+#: templates/builder/drawer-inspector.php:172 templates/builder/drawer-inspector.php:332
 msgid "Min"
 msgstr ""
 
-#: templates/builder/drawer-inspector.php:176 templates/builder/drawer-inspector.php:365
+#: templates/builder/drawer-inspector.php:176 templates/builder/drawer-inspector.php:336
 msgid "Max"
 msgstr ""
 
-#: templates/builder/drawer-inspector.php:184 templates/builder/drawer-inspector.php:203 templates/builder/drawer-inspector.php:227 templates/builder/drawer-inspector.php:373
+#: templates/builder/drawer-inspector.php:184 templates/builder/drawer-inspector.php:203 templates/builder/drawer-inspector.php:227 templates/builder/drawer-inspector.php:344
 msgid "Field Name / Token"
 msgstr ""
 
@@ -6407,74 +7174,26 @@ msgid "Alignment"
 msgstr ""
 
 #: templates/builder/drawer-inspector.php:321
-msgid "Prize Slices (Comma Separated)"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:322
-msgid "10% OFF, FREE SHIPPING, 25% OFF, JACKPOT"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:323
-msgid "Spin Button Label"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:325
-msgid "Win Message"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:330
-msgid "Secret Winning / Reveal Text"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:332
-msgid "Foil Cover Color"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:334
-msgid "Percent Uncovered to Reveal (10-90%)"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:339
-msgid "Duration (Seconds)"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:340
-msgid "e.g. 900 for 15 minutes"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:341
-msgid "Action on Expire"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:343
-msgid "Stay at 00:00"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:345
-msgid "Redirect URL"
-msgstr ""
-
-#: templates/builder/drawer-inspector.php:350
 msgid "Pen Ink Color"
 msgstr ""
 
-#: templates/builder/drawer-inspector.php:352
+#: templates/builder/drawer-inspector.php:323
 msgid "Clear Button Label"
 msgstr ""
 
-#: templates/builder/drawer-inspector.php:354
+#: templates/builder/drawer-inspector.php:325
 msgid "Field Name"
 msgstr ""
 
-#: templates/builder/drawer-inspector.php:396
+#: templates/builder/drawer-inspector.php:367
 msgid "Element Content / Label"
 msgstr ""
 
-#: templates/builder/drawer-inspector.php:407
+#: templates/builder/drawer-inspector.php:378
 msgid "X Pos (px)"
 msgstr ""
 
-#: templates/builder/drawer-inspector.php:411
+#: templates/builder/drawer-inspector.php:382
 msgid "Y Pos (px)"
 msgstr ""
 
@@ -6502,31 +7221,39 @@ msgstr ""
 msgid "Duplicate Active Canvas"
 msgstr ""
 
-#: templates/builder/header.php:44
+#: templates/builder/header.php:38
+msgid "Generate a new popup with AI"
+msgstr ""
+
+#: templates/builder/header.php:38
+msgid "Generate with AI is part of ZapPopPop Pro"
+msgstr ""
+
+#: templates/builder/header.php:50
 msgid "Desktop Viewport (640px)"
 msgstr ""
 
-#: templates/builder/header.php:47
+#: templates/builder/header.php:53
 msgid "Mobile Viewport (360px)"
 msgstr ""
 
-#: templates/builder/header.php:55
+#: templates/builder/header.php:61
 msgid "Stage Zoom"
 msgstr ""
 
-#: templates/builder/header.php:60 templates/builder/ribbon.php:41
+#: templates/builder/header.php:66 templates/builder/ribbon.php:41
 msgid "Fit"
 msgstr ""
 
-#: templates/builder/header.php:63
+#: templates/builder/header.php:69
 msgid "Builder guide"
 msgstr ""
 
-#: templates/builder/header.php:71
+#: templates/builder/header.php:77
 msgid "More save options"
 msgstr ""
 
-#: templates/builder/header.php:73
+#: templates/builder/header.php:79
 msgid "Save Draft"
 msgstr ""
 
@@ -6545,6 +7272,14 @@ msgstr ""
 
 #: templates/builder/layers-panel.php:16
 msgid "Toggle Layers Panel"
+msgstr ""
+
+#: templates/builder/layers-panel.php:28
+msgid "Drag to Resize Layers Panel (double-click to reset)"
+msgstr ""
+
+#: templates/builder/layers-panel.php:28
+msgid "Resize Layers Panel"
 msgstr ""
 
 #: templates/builder/modals.php:11
@@ -6579,10 +7314,6 @@ msgstr ""
 msgid "Paste this shortcode anywhere inside your WordPress page, post, or template:"
 msgstr ""
 
-#: templates/builder/modals.php:45 templates/builder/modals.php:71 templates/builder/modals.php:99 templates/dashboard/modal-embed.php:20 templates/dashboard/modal-embed.php:26 templates/dashboard/modal-embed.php:32 templates/dashboard/modal-embed.php:38
-msgid "Copy"
-msgstr ""
-
 #: templates/builder/modals.php:49 templates/builder/modals.php:75 templates/builder/modals.php:103
 msgid "How to use"
 msgstr ""
@@ -6597,10 +7328,6 @@ msgstr ""
 
 #: templates/builder/modals.php:53
 msgid "Paste the shortcode, update the page, then view it on your site."
-msgstr ""
-
-#: templates/builder/modals.php:55 templates/builder/modals.php:83 templates/builder/modals.php:114
-msgid "Recommended"
 msgstr ""
 
 #: templates/builder/modals.php:57
@@ -6679,8 +7406,8 @@ msgstr ""
 msgid "Click to upload"
 msgstr ""
 
-#: templates/builder/modals.php:139 templates/library/modal-template-edit.php:16
-msgid "Click to upload image"
+#: templates/builder/modals.php:139
+msgid "Click to upload image or drop one here"
 msgstr ""
 
 #: templates/builder/modals.php:143 templates/library/modal-template-edit.php:20
@@ -7479,10 +8206,6 @@ msgstr ""
 
 #: templates/builder/elements/elem-10-text.php:17
 msgid "On (Default)"
-msgstr ""
-
-#: templates/builder/elements/elem-10-text.php:18
-msgid "Off"
 msgstr ""
 
 #: templates/builder/elements/elem-10-text.php:19 templates/builder/elements/elem-11-email.php:19 templates/builder/elements/elem-12-number.php:36 templates/builder/elements/elem-13-phone.php:14 templates/builder/elements/elem-24-password.php:25
@@ -9250,29 +9973,8 @@ msgstr ""
 msgid "%s selections"
 msgstr ""
 
-#: templates/library/bar-actions.php:7 templates/library/modal-categories.php:9
-msgid "Manage Categories"
-msgstr ""
-
-#. translators: 1: number of elements, 2: canvas width in pixels, 3: canvas height in pixels
 #: templates/library/grid.php:43
-msgid "%1$d Elements • %2$sx%3$spx"
-msgstr ""
-
-#: templates/library/header.php:11 templates/library/header.php:18
-msgid "Popups & Templates Library"
-msgstr ""
-
-#: templates/library/header.php:19
-msgid "Browse pre-configured, high-converting templates and import them directly into the visual builder."
-msgstr ""
-
-#: templates/library/header.php:23
-msgid "Search templates by keyword..."
-msgstr ""
-
-#: templates/library/header.php:28
-msgid "All Templates"
+msgid "Needs ZapPopPop Pro to run"
 msgstr ""
 
 #: templates/library/import-zone.php:14
@@ -9323,12 +10025,8 @@ msgstr ""
 msgid "Edit Template"
 msgstr ""
 
-#: templates/library/pager.php:10
-msgid "Cards per page"
-msgstr ""
-
-#: templates/library/pager.php:17
-msgid "Library pagination"
+#: templates/library/modal-template-edit.php:16
+msgid "Click to upload image"
 msgstr ""
 
 #: templates/log/header.php:9
@@ -9459,7 +10157,7 @@ msgstr ""
 msgid "No popups yet."
 msgstr ""
 
-#: templates/partials/dash-bar.php:87 templates/submissions/header.php:53 templates/submissions/table.php:68
+#: templates/partials/dash-bar.php:87 templates/submissions/header.php:83 templates/submissions/table.php:68
 msgid "Unread"
 msgstr ""
 
@@ -9776,92 +10474,12 @@ msgstr ""
 msgid "New category name…"
 msgstr ""
 
-#: templates/settings/tab-builder.php:16
-msgid "Builder sections"
+#: templates/settings/tab-builder.php:67 templates/settings/tab-builder.php:70
+msgid "Auto Thumbnail"
 msgstr ""
 
-#: templates/settings/tab-builder.php:17
-msgid "Builder Tools"
-msgstr ""
-
-#: templates/settings/tab-builder.php:18
-msgid "Element / Layer Settings"
-msgstr ""
-
-#: templates/settings/tab-builder.php:19
-msgid "Guide Steps"
-msgstr ""
-
-#: templates/settings/tab-builder.php:23
-msgid "Turn visual builder tools on or off. Save settings, then reload the builder."
-msgstr ""
-
-#: templates/settings/tab-builder.php:26 templates/settings/tab-builder.php:29
-msgid "Alignment Tool"
-msgstr ""
-
-#: templates/settings/tab-builder.php:27
-msgid "Floating toolbar on the stage: align left / center / right, top / middle / bottom, and distribute."
-msgstr ""
-
-#: templates/settings/tab-builder.php:36 templates/settings/tab-builder.php:39
-msgid "Viewport"
-msgstr ""
-
-#: templates/settings/tab-builder.php:37
-msgid "Show the Desktop / Mobile viewport switch in the builder header."
-msgstr ""
-
-#: templates/settings/tab-builder.php:46 templates/settings/tab-builder.php:49
-msgid "Zoom Select"
-msgstr ""
-
-#: templates/settings/tab-builder.php:47
-msgid "Show the stage zoom dropdown (50% - Fit) in the builder header."
-msgstr ""
-
-#: templates/settings/tab-builder.php:57
-msgid "Show the green Save As Template button in the builder header so popups can be saved to the Popups Library."
-msgstr ""
-
-#: templates/settings/tab-builder.php:66 templates/settings/tab-builder.php:69
-msgid "Click Canvas - Open Popup Settings"
-msgstr ""
-
-#: templates/settings/tab-builder.php:67
-msgid "Clicking an empty area of the canvas slides in Popup Settings. Off by default."
-msgstr ""
-
-#: templates/settings/tab-builder.php:76 templates/settings/tab-builder.php:79
-msgid "Click Element - Open Layer Settings"
-msgstr ""
-
-#: templates/settings/tab-builder.php:77
-msgid "Clicking an element on the canvas slides in Layer Settings. Off by default."
-msgstr ""
-
-#: templates/settings/tab-builder.php:86 templates/settings/tab-builder.php:89
-msgid "Show guide"
-msgstr ""
-
-#: templates/settings/tab-builder.php:87
-msgid "Show the guided tour the first time each admin opens the builder. A Help (?) button in the builder toolbar can always relaunch it."
-msgstr ""
-
-#: templates/settings/tab-builder.php:96 templates/settings/tab-builder.php:100
-msgid "Restart tour"
-msgstr ""
-
-#: templates/settings/tab-builder.php:97
-msgid "Reset your own tour progress so it starts again the next time you open the builder."
-msgstr ""
-
-#: templates/settings/tab-builder.php:103 templates/settings/tab-builder.php:106
-msgid "Hide Field Labels by Default"
-msgstr ""
-
-#: templates/settings/tab-builder.php:104
-msgid "New form elements (Text, Email, Date, Radio, etc.) start with their field label visible. Turn this on to start them hidden. Existing elements are not changed; each element can still show its label with the Hide Label switch. Saving a layer with Save Layer Settings as Default overrides this."
+#: templates/settings/tab-builder.php:68
+msgid "When you click Save As Template, take a picture of the popup canvas and use it as the template thumbnail. It only fills an empty thumbnail; you can replace or remove it before saving."
 msgstr ""
 
 #: templates/settings/tab-general.php:17
@@ -10321,23 +10939,35 @@ msgstr ""
 msgid "Filter by popup"
 msgstr ""
 
-#: templates/submissions/bar-filter.php:9 templates/submissions/header.php:45
+#: templates/submissions/bar-filter.php:9 templates/submissions/header.php:45 templates/submissions/header.php:65 templates/submissions/header.php:74
 msgid "All popups"
 msgstr ""
 
-#: templates/submissions/header.php:44
+#: templates/submissions/header.php:55 templates/submissions/header.php:64
 msgid "Select popup"
 msgstr ""
 
-#: templates/submissions/header.php:54 templates/submissions/table.php:168
+#: templates/submissions/header.php:62
+msgid "Search popups..."
+msgstr ""
+
+#: templates/submissions/header.php:62
+msgid "Search popups"
+msgstr ""
+
+#: templates/submissions/header.php:70
+msgid "No popups found."
+msgstr ""
+
+#: templates/submissions/header.php:84 templates/submissions/table.php:168
 msgid "Pending"
 msgstr ""
 
-#: templates/submissions/header.php:55 templates/submissions/table.php:168
+#: templates/submissions/header.php:85 templates/submissions/table.php:168
 msgid "Confirmed"
 msgstr ""
 
-#: templates/submissions/header.php:60
+#: templates/submissions/header.php:90
 msgid "Search"
 msgstr ""
 

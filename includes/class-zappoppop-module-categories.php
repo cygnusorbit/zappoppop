@@ -16,6 +16,46 @@ class ZapPopPop_Module_Categories {
     const DEFAULT_SLUG = 'all-modules';
     const MAX          = 30;
     const NAME_MAX     = 40;
+    const DEFAULT_OPT  = 'zappoppop_module_category_default'; /* ZAPPOPPOP_CAT_DEFAULTS: user-saved default list + assignments */
+
+    /** ZAPPOPPOP_DEFAULT_CATS: built-in module => category slug, used when a module's manifest names none. */
+    const DEFAULT_MAP = [
+        'acc-01-canvas-styling'        => 'design',
+        'acc-popup-overlay'            => 'design',
+        'acc-popup-positions'          => 'design',
+        'acc-side-tabs'                => 'design',
+        'acc-animation'                => 'design',
+        'acc-success-celebration'      => 'design',
+        'acc-display-triggers'         => 'triggers',
+        'acc-targeting-triggers'       => 'triggers',
+        'acc-targeting'                => 'triggers',
+        'acc-mailchimp'                => 'marketing',
+        'acc-getresponse'              => 'marketing',
+        'acc-autoresponder'            => 'marketing',
+        'acc-double-optin'             => 'marketing',
+        'acc-brevo'                    => 'marketing',
+        'acc-mailerlite'               => 'marketing',
+        'acc-kit'                      => 'marketing',
+        'acc-activecampaign'           => 'marketing',
+        'acc-klaviyo'                  => 'marketing',
+        'acc-aweber'                   => 'marketing',
+        'acc-mailpoet'                 => 'marketing',
+        'acc-fluentcrm'                => 'marketing',
+        'acc-woo-cart'                 => 'ecommerce',
+        'acc-notifications'            => 'security',
+        'acc-security'                 => 'security',
+    ];
+
+    /** Categories every site starts with (until the user saves their own list). One word each. */
+    public static function default_categories() {
+        return [
+            ['slug' => 'design',    'name' => __('Design', 'zappoppop')],
+            ['slug' => 'triggers',  'name' => __('Triggers', 'zappoppop')],
+            ['slug' => 'marketing', 'name' => __('Marketing', 'zappoppop')],
+            ['slug' => 'ecommerce', 'name' => __('eCommerce', 'zappoppop')],
+            ['slug' => 'security',  'name' => __('Security', 'zappoppop')],
+        ];
+    }
 
     public static function default_name() {
         return __('All Modules', 'zappoppop');
@@ -27,7 +67,10 @@ class ZapPopPop_Module_Categories {
 
     /** User categories only, in saved order. */
     public static function custom() {
-        $raw = get_option(self::OPT, []);
+        $raw = get_option(self::OPT, false);
+        if ($raw === false) {
+            $raw = self::default_categories();
+        }
         return self::clean(is_array($raw) ? $raw : []);
     }
 
@@ -114,6 +157,12 @@ class ZapPopPop_Module_Categories {
             }
         }
         $c = self::match(isset($module['category']) ? $module['category'] : '', $cats);
+        if (($c === '' || $c === self::DEFAULT_SLUG) && isset(self::DEFAULT_MAP[$module['slug']])) {
+            $d = self::match(self::DEFAULT_MAP[$module['slug']], $cats);
+            if ($d !== '' && $d !== self::DEFAULT_SLUG) {
+                return $d;
+            }
+        }
         return $c === '' ? self::DEFAULT_SLUG : $c;
     }
 
@@ -128,6 +177,41 @@ class ZapPopPop_Module_Categories {
             }
         }
         update_option(self::MAP_OPT, $map, false);
+        return self::all();
+    }
+
+    public static function has_default() {
+        $d = get_option(self::DEFAULT_OPT, false);
+        return is_array($d) && isset($d['cats']) && is_array($d['cats']);
+    }
+
+    /** Snapshot the current (saved) category list and module assignments as the user's default. */
+    public static function save_default() {
+        update_option(self::DEFAULT_OPT, ['cats' => self::custom(), 'map' => self::map()], false);
+    }
+
+    public static function clear_default() {
+        delete_option(self::DEFAULT_OPT);
+    }
+
+    /** Restore the saved default, or the built-in categories when none is saved. Returns the category list. */
+    public static function reset() {
+        $d = get_option(self::DEFAULT_OPT, false);
+        if (is_array($d) && isset($d['cats']) && is_array($d['cats'])) {
+            update_option(self::OPT, self::clean($d['cats']), false);
+            $valid = array_column(self::all(), 'slug');
+            $map   = [];
+            foreach ((isset($d['map']) && is_array($d['map'])) ? $d['map'] : [] as $mod => $cat) {
+                if (is_string($mod) && is_string($cat) && in_array($cat, $valid, true)) {
+                    $map[sanitize_key($mod)] = $cat;
+                }
+            }
+            update_option(self::MAP_OPT, $map, false);
+        } else {
+            delete_option(self::OPT);
+            delete_option(self::MAP_OPT);
+        }
+        ZapPopPop_Modules::flush();
         return self::all();
     }
 

@@ -19,9 +19,25 @@ if (!$zappoppop_addons) {
         <span><?php esc_html_e('Once an add-on is activated, its module appears in the builder under Popup Settings.', 'zappoppop'); ?></span>
     </div>
     <div class="zpp-ext-grid zpp-ext-addon-grid">
+        <?php $zappoppop_shown = 0; ?>
         <?php foreach ($zappoppop_addons as $zappoppop_it) :
             $zappoppop_status = ZapPopPop_Addon_Catalog::status($zappoppop_it);
             $zappoppop_act    = ZapPopPop_Addon_Catalog::action($zappoppop_it, $zappoppop_status);
+            /* ZAPPOPPOP_ADDON_FLOW_V2: an active add-on whose module is installed is managed from the Modules list (Uninstall there) */
+            $zappoppop_todo = null;
+            if ($zappoppop_status === 'active') {
+                foreach (ZapPopPop_Addon_Catalog::modules($zappoppop_it) as $zappoppop_mod) {
+                    if ($zappoppop_mod['state'] !== 'installed') {
+                        $zappoppop_todo = $zappoppop_mod;
+                        break;
+                    }
+                }
+                if (!$zappoppop_todo) {
+                    continue;
+                }
+            }
+            $zappoppop_shown++;
+            
             ?>
             <div class="zpp-ext-item" data-addon="<?php echo esc_attr($zappoppop_it['slug']); ?>">
                 <div class="zpp-ext-item-top">
@@ -38,13 +54,38 @@ if (!$zappoppop_addons) {
                         <?php else : ?>
                             <span class="zpp-mod-pill is-lock"><?php esc_html_e('Not installed', 'zappoppop'); ?></span>
                         <?php endif; ?>
+                        <?php
+                        /**
+                         * Optional extra label on an add-on card. Structured data only (no HTML):
+                         * ['label' => string, 'tone' => 'warn'|'ok', 'url' => admin URL (optional)].
+                         */
+                        $zappoppop_note = apply_filters('zappoppop_addon_card_note', null, $zappoppop_it, $zappoppop_status);
+                        if (is_array($zappoppop_note) && isset($zappoppop_note['label']) && is_string($zappoppop_note['label']) && $zappoppop_note['label'] !== '') :
+                            $zappoppop_note_tone  = (isset($zappoppop_note['tone']) && 'ok' === $zappoppop_note['tone']) ? ' is-ok' : ' is-warn';
+                            $zappoppop_note_label = wp_html_excerpt($zappoppop_note['label'], 24);
+                            $zappoppop_note_url   = (isset($zappoppop_note['url']) && is_string($zappoppop_note['url'])) ? esc_url_raw($zappoppop_note['url']) : '';
+                            $zappoppop_note_admin = $zappoppop_note_url !== '' && 0 === strpos($zappoppop_note_url, admin_url());
+                            if ($zappoppop_note_admin) :
+                                ?>
+                                <a class="zpp-mod-pill<?php echo esc_attr($zappoppop_note_tone); ?>" href="<?php echo esc_url($zappoppop_note_url); ?>"><?php echo esc_html($zappoppop_note_label); ?></a>
+                            <?php else : ?>
+                                <span class="zpp-mod-pill<?php echo esc_attr($zappoppop_note_tone); ?>"><?php echo esc_html($zappoppop_note_label); ?></span>
+                            <?php endif; ?>
+                        <?php endif; ?>
                     </div>
                 </div>
                 <?php if ($zappoppop_it['description'] !== '') : ?>
                     <p class="zpp-ext-item-desc"><?php echo esc_html($zappoppop_it['description']); ?></p>
                 <?php endif; ?>
-                <?php if ($zappoppop_act && $zappoppop_status === 'missing') : ?>
-                    <div class="zpp-ext-item-actions">
+                <?php if ($zappoppop_act && ($zappoppop_status === 'missing' || $zappoppop_status === 'inactive')) : ?>
+                    <?php $zappoppop_showver = ($zappoppop_status === 'missing' && !empty($zappoppop_it['version'])); /* ZAPPOPPOP_ADDON_STORE_VER */ ?>
+                    <div class="zpp-ext-item-actions<?php echo $zappoppop_showver ? ' zpp-ext-item-installed' : ''; ?>">
+                        <?php if ($zappoppop_showver) : ?>
+                            <span class="zpp-ext-item-ver"><?php
+                            /* translators: %s: add-on version number */
+                            echo esc_html(sprintf(__('Version: %s', 'zappoppop'), $zappoppop_it['version']));
+                            ?></span>
+                        <?php endif; ?>
                         <a class="button<?php echo $zappoppop_act['primary'] ? ' button-primary' : ''; ?>" href="<?php echo esc_url($zappoppop_act['url']); ?>"<?php echo $zappoppop_act['external'] ? ' target="_blank" rel="noopener noreferrer"' : ''; ?><?php echo $zappoppop_act['act'] !== '' ? ' data-zpp-act="' . esc_attr($zappoppop_act['act']) . '"' : ''; ?>>
                             <?php echo esc_html($zappoppop_act['label']); ?>
                             <?php if ($zappoppop_act['external']) : ?>
@@ -66,17 +107,15 @@ if (!$zappoppop_addons) {
                             }
                             ?>
                         </span>
-                        <?php if (current_user_can('activate_plugins')) : ?>
-                            <span class="zpp-ext-switch-wrap">
-                                <span class="zpp-ext-switch-label"><?php echo $zappoppop_on ? esc_html__('Activated', 'zappoppop') : esc_html__('Deactivated', 'zappoppop'); ?></span>
-                                <a class="zpp-ext-switch<?php echo $zappoppop_on ? ' is-on' : ''; ?>" role="switch" aria-checked="<?php echo $zappoppop_on ? 'true' : 'false'; ?>" href="<?php echo esc_url(ZapPopPop_Addon_Catalog::toggle_url($zappoppop_it, $zappoppop_on)); ?>">
-                                    <span class="screen-reader-text"><?php echo $zappoppop_on ? esc_html__('Deactivate', 'zappoppop') : esc_html__('Activate', 'zappoppop'); ?></span>
-                                </a>
-                            </span>
+                        <?php if ($zappoppop_todo && current_user_can('manage_options')) : ?>
+                            <button type="button" class="button button-primary" data-zpp-mod-act="install" data-zpp-mod-slug="<?php echo esc_attr($zappoppop_todo['slug']); ?>" data-zpp-mod-name="<?php echo esc_attr($zappoppop_todo['name']); ?>"><?php echo ($zappoppop_todo['state'] === 'deleted') ? esc_html__('Restore', 'zappoppop') : esc_html__('Install', 'zappoppop'); ?></button>
                         <?php endif; ?>
                     </div>
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>
+        <?php if (!$zappoppop_shown) : ?>
+            <p class="zpp-ext-help"><?php esc_html_e('All add-ons are installed. To remove one, uninstall its module in the Modules list above.', 'zappoppop'); ?></p>
+        <?php endif; ?>
     </div>
 </section>

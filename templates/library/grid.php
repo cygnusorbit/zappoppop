@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
         ?>
         <div class="zappoppop-tpl-card" 
              data-id="<?php echo esc_attr($tpl['id']); ?>" 
-             data-category="<?php echo esc_attr($tpl['category']); ?>" data-preset="<?php echo !empty($tpl['preset']) ? '1' : '0'; ?>" data-nodl="<?php echo !empty($tpl['no_download']) ? '1' : '0'; ?>" 
+             data-category="<?php echo esc_attr($tpl['category']); ?>" data-preset="<?php echo !empty($tpl['preset']) ? '1' : '0'; ?>" data-nodl="<?php echo !empty($tpl['no_download']) ? '1' : '0'; ?>" data-noedit="<?php echo !empty($tpl['no_edit']) ? '1' : '0'; ?>" 
              data-title="<?php echo esc_attr(strtolower($tpl['title'])); ?>" 
              data-desc="<?php echo esc_attr(strtolower($tpl['description'])); ?>"
              style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.05);display:flex;flex-direction:column;transition:transform 0.2s ease, box-shadow 0.2s ease;">
@@ -40,6 +40,7 @@ if (!defined('ABSPATH')) {
                     $zappoppop_added    = isset($tpl['added']) ? (int) $tpl['added'] : 0;
                     if ($zappoppop_added > 0 && $zappoppop_new_days > 0 && (time() - $zappoppop_added) <= $zappoppop_new_days * DAY_IN_SECONDS) : ?> <span class="zpp-new-badge"><?php esc_html_e('New', 'zappoppop'); ?></span><?php endif; ?></h3>
                 <p class="zpp-tpl-desc" style="margin:0 0 14px 0;font-size:12px;color:#64748b;line-height:1.4;flex:1;"><?php echo esc_html($tpl['description']); ?></p>
+                <?php if (!empty($tpl['pro_missing'])) : /* ZPP_REQUIRES */ ?><span class="zpp-needs-pro"><?php esc_html_e('Needs ZapPopPop Pro to run', 'zappoppop'); ?></span><?php endif; ?>
                 
                 <div class="zpp-tpl-foot" style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid #f1f5f9;margin-top:auto;">
                     <span class="zpp-tpl-meta" style="font-size:11px;color:#94a3b8;font-weight:600;">

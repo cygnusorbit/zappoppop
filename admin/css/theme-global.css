@@ -358,22 +358,32 @@ body.zappoppop-admin-themed .zappoppop-subs-tabs button.active small { color: va
 
 /* ZPP_TGL: the one admin Toggle-Slide look. Add class "zpp-tgl" to a checkbox; the same input is drawn as a slide switch.
    Uses theme tokens; Chrome, Safari, Firefox, Edge. Beats WordPress core's checkbox + checkmark rules. */
+/* ZPP_TGL_UNIFY: the single toggle-slide look. Track 36x20, knob 14px, 3px gap on all sides. ON = theme Success colour. */
 html body #wpbody-content input[type="checkbox"].zpp-tgl {
     -webkit-appearance: none; -moz-appearance: none; appearance: none;
     position: relative; box-sizing: border-box; display: inline-block; vertical-align: middle; flex: 0 0 auto;
-    width: 36px; height: 20px; min-width: 36px; min-height: 20px; margin: 0 8px 0 0;
-    border: 0; border-radius: 20px; background: var(--zpp-c-input-border, #c3c4c7); box-shadow: none;
-    cursor: pointer; outline: 0; -webkit-transition: background-color .15s ease; transition: background-color .15s ease;
+    width: 36px; height: 20px; min-width: 36px; min-height: 20px; margin: 0 8px 0 0; padding: 0;
+    border: 0; border-radius: 20px; box-shadow: none; outline: 0; cursor: pointer;
+    background-color: var(--zpp-c-input-border, #c3c4c7);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='7' fill='%23fff'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 14px 14px; background-position: 3px 50%;
+    -webkit-transition: background-color .15s ease, background-position .15s ease; transition: background-color .15s ease, background-position .15s ease;
 }
-html body #wpbody-content input[type="checkbox"].zpp-tgl::before {
-    content: "" !important; position: absolute !important; top: 3px !important; left: 3px !important; float: none !important;
-    width: 14px !important; height: 14px !important; margin: 0 !important; border-radius: 50% !important; background: #fff !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .3) !important; -webkit-transition: -webkit-transform .15s ease; transition: transform .15s ease;
-}
-html body #wpbody-content input[type="checkbox"].zpp-tgl:checked { background: var(--zpp-c-primary, #2271b1); }
-html body #wpbody-content input[type="checkbox"].zpp-tgl:checked::before { -webkit-transform: translateX(16px); transform: translateX(16px); }
-html body #wpbody-content input[type="checkbox"].zpp-tgl:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--zpp-c-primary, #2271b1); }
+html body #wpbody-content input[type="checkbox"].zpp-tgl::before,
+html body #wpbody-content input[type="checkbox"].zpp-tgl::after { content: none !important; display: none !important; }
+html body #wpbody-content input[type="checkbox"].zpp-tgl:checked { background-color: var(--zpp-c-success, #16a34a); background-position: 19px 50%; }
+html body #wpbody-content input[type="checkbox"].zpp-tgl:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--zpp-c-success, #16a34a); }
 html body #wpbody-content input[type="checkbox"].zpp-tgl:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ZPP_TGL_ROW: layout for a toggle + its text. Add class "zpp-tgl-row" to the <label>. The switch stays beside the first line,
+   long text wraps in its own column, stacked rows get an even gap. Flex + gap + max(): Chrome, Safari, Firefox, Edge. */
+html body #wpbody-content label.zpp-tgl-row {
+    display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: start; -ms-flex-align: start; align-items: flex-start;
+    gap: 10px; margin: 0 0 var(--zpp-toggle-row-gap, 10px) !important; padding: 0; cursor: pointer; /* ZPP_TGL_ROW_IMPORTANT: WP core forms.css forces .form-table td fieldset label margin-bottom with !important */
+    line-height: 20px; line-height: max(20px, 1.5em);
+}
+html body #wpbody-content label.zpp-tgl-row > input.zpp-tgl { margin: 0; }
+html body #wpbody-content label.zpp-tgl-row > .zpp-tgl-text { display: block; min-width: 0; -webkit-box-flex: 1; -ms-flex: 1 1 auto; flex: 1 1 auto; }
+html body #wpbody-content td > label.zpp-tgl-row:last-child, html body #wpbody-content fieldset > label.zpp-tgl-row:last-of-type { margin-bottom: 0 !important; }
 
 /* ZPP_ICO_ROBOT: robot icon for AI & MCP (dashicons has none). Drawn as a mask, so it follows the current text colour. */
 .dashicons.zpp-ico-robot:before {

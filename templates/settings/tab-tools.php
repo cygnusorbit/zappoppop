@@ -37,7 +37,7 @@ $db_version         = get_option('zappoppop_db_version', defined('ZAPPOPPOP_VERS
         <tr>
             <th scope="row"><?php esc_html_e('Uninstall Data Removal', 'zappoppop'); ?></th>
             <td>
-                <label>
+                <label class="zpp-tgl-row">
                     <input type="checkbox" class="zpp-tgl" name="settings[clean_on_uninstall]" value="1" <?php checked($clean_on_uninstall); ?>>
                     <span style="color:#b91c1c;font-weight:600;"><?php esc_html_e('Purge all database tables and settings upon plugin deletion', 'zappoppop'); ?></span>
                 </label>

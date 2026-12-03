@@ -136,7 +136,27 @@ class ZapPopPop_Tracking {
     public static function verify_front_nonce($request) {
         $nonce = $request->get_param('nonce');
         $nonce = is_string($nonce) ? sanitize_text_field(wp_unslash($nonce)) : '';
-        return $nonce !== '' && (wp_verify_nonce($nonce, 'zappoppop_front_nonce') || wp_verify_nonce($nonce, 'zappoppop_submit_nonce'));
+        if ($nonce === '') {
+            return false;
+        }
+        if (self::front_nonce_ok($nonce)) {
+            return true;
+        }
+        /* ZAPPOPPOP_REST_NONCE_USER: core runs a cookie REST request without X-WP-Nonce as user 0, but a logged-in visitor's page nonce was created
+         * for that user. Re-check it as the visitor the (core-validated) login cookie names, then restore the request user. */
+        $zappoppop_uid  = (int) wp_validate_auth_cookie('', 'logged_in');
+        $zappoppop_prev = get_current_user_id();
+        if ($zappoppop_uid > 0 && $zappoppop_uid !== $zappoppop_prev) {
+            wp_set_current_user($zappoppop_uid);
+            $zappoppop_ok = self::front_nonce_ok($nonce);
+            wp_set_current_user($zappoppop_prev);
+            return $zappoppop_ok;
+        }
+        return false;
+    }
+
+    protected static function front_nonce_ok($nonce) {
+        return (bool) (wp_verify_nonce($nonce, 'zappoppop_front_nonce') || wp_verify_nonce($nonce, 'zappoppop_submit_nonce'));
     }
 
     /* ----------------------------------------------------------- impressions */

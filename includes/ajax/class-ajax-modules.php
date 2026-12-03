@@ -14,7 +14,7 @@ if (!class_exists('ZapPopPop_Sanitizer')) {
 class ZapPopPop_Ajax_Modules {
 
     public function __construct() {
-        foreach (['install', 'uninstall', 'delete', 'usage', 'cats_save', 'set_category'] as $a) {
+        foreach (['install', 'uninstall', 'delete', 'usage', 'cats_save', 'set_category', 'cats_default_save', 'cats_default_clear', 'cats_reset' /* ZAPPOPPOP_CAT_DEFAULTS */] as $a) {
             add_action('wp_ajax_zappoppop_module_' . $a, [$this, $a]);
         }
     }
@@ -87,6 +87,30 @@ class ZapPopPop_Ajax_Modules {
             'categories' => ZapPopPop_Module_Categories::save($raw),
             'message'    => __('Categories saved.', 'zappoppop'),
         ]);
+    }
+
+    /** Save the shown categories, then keep them (and module assignments) as the default. */
+    public function cats_default_save() {
+        $this->verify();
+        $raw = ZapPopPop_Sanitizer::request_json('cats');
+        if (!is_array($raw)) {
+            wp_send_json_error(['message' => __('Malformed category list.', 'zappoppop')]);
+        }
+        $cats = ZapPopPop_Module_Categories::save($raw);
+        ZapPopPop_Module_Categories::save_default();
+        wp_send_json_success(['categories' => $cats, 'has_default' => true, 'message' => __('Saved as default.', 'zappoppop')]);
+    }
+
+    public function cats_default_clear() {
+        $this->verify();
+        ZapPopPop_Module_Categories::clear_default();
+        wp_send_json_success(['has_default' => false, 'message' => __('Saved default cleared.', 'zappoppop')]);
+    }
+
+    public function cats_reset() {
+        $this->verify();
+        $cats = ZapPopPop_Module_Categories::reset();
+        wp_send_json_success(['categories' => $cats, 'has_default' => ZapPopPop_Module_Categories::has_default(), 'message' => __('Categories reset to default.', 'zappoppop')]);
     }
 
     /** Extend page "Edit": set a module's category (written to its module.json). */

@@ -22,6 +22,12 @@ if (!defined('ABSPATH')) {
             <div class="zpp-cat-msg" id="zpp-cat-msg" role="status" aria-live="polite" hidden></div>
         </div>
         <div class="zpp-cat-ft">
+            <!-- ZAPPOPPOP_CAT_DEFAULTS -->
+            <div class="zpp-cat-ft-defaults">
+                <button type="button" class="button" id="zpp-cat-def-save"><?php esc_html_e('Save as Default', 'zappoppop'); ?></button>
+                <button type="button" class="button" id="zpp-cat-def-clear"><?php esc_html_e('Clear Default', 'zappoppop'); ?></button>
+                <button type="button" class="button" id="zpp-cat-def-reset"><?php esc_html_e('Reset to Default', 'zappoppop'); ?></button>
+            </div>
             <button type="button" class="button" id="zpp-cat-cancel"><?php esc_html_e('Cancel', 'zappoppop'); ?></button>
             <button type="button" class="button button-primary" id="zpp-cat-save"><?php esc_html_e('Save Categories', 'zappoppop'); ?></button>
         </div>

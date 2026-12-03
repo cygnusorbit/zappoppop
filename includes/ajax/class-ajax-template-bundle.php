@@ -65,6 +65,9 @@ class ZapPopPop_Ajax_Template_Bundle {
             'category'    => (isset($t['category']) && $t['category'] !== '') ? (string) $t['category'] : 'custom',
             'image'       => isset($t['image']) ? (string) $t['image'] : '',
             'download'    => false, // exported template.json hides the Download button by default when placed in library-presets/
+            'version'     => '1.0.0',          /* ZPP_STORE_READY: the catalog builder reads these two */
+            'added'       => gmdate('Y-m-d'),
+            'requires'    => ZapPopPop_Template_Bundle::requires($data), /* ZPP_REQUIRES */
         );
         $b    = ZapPopPop_Template_Bundle::bundle($meta, $data);
         $slug = substr(sanitize_title($meta['title']), 0, 60);

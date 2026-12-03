@@ -21,13 +21,21 @@
 
         function rows() { return $list.children('li.zpp-mod-row'); }
 
+        // ZAPPOPPOP_PIN_JS: pinned rows (is-pinned) always stay first, in markup order.
+        function enforcePins() {
+            var $pins = $list.children('li.zpp-mod-row.is-pinned');
+            for (var i = $pins.length - 1; i >= 0; i--) { $list.prepend($pins.eq(i)); }
+        }
+
         function renumber() {
+            enforcePins();
             rows().each(function (i) { $(this).find('.mod-num').first().text((i + 1) + '.'); });
         }
 
         // Locked rows have a disabled checkbox and always count as active.
         function isActive($li) {
             var $cb = $li.find('input[type=checkbox]').first();
+            if (!$cb.length) { return true; } /* ZAPPOPPOP_MODULE_ADDON_ACTIVE: no switch, every listed module is active */
             return $cb.prop('checked') || $cb.prop('disabled');
         }
 
@@ -63,6 +71,8 @@
         if ($.fn.sortable) {
             $list.sortable({
                 handle: '.zappoppop-mod-handle',
+                items: '> li.zpp-mod-row:not(.is-pinned)', /* ZAPPOPPOP_PIN_SORT */
+                cancel: '.is-pinned',
                 axis: 'y',
                 cursor: 'grabbing',
                 tolerance: 'pointer',

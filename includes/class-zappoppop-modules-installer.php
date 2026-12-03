@@ -49,6 +49,8 @@ class ZapPopPop_Modules_Installer {
             'can_delete'  => !isset($m['allow_delete']) || !empty($m['allow_delete']),
             'can_manage'  => !isset($m['allow_manage']) || !empty($m['allow_manage']),
             'can_uninstall' => !isset($m['allow_uninstall']) || !empty($m['allow_uninstall']),
+            'via_addon'   => class_exists('ZapPopPop_Addon_Catalog') && ZapPopPop_Addon_Catalog::owner($m) !== '', /* ZAPPOPPOP_ADDON_FLOW_V2 */
+            'addon'       => class_exists('ZapPopPop_Addon_Catalog') ? ZapPopPop_Addon_Catalog::owner($m) : '',
             'show_source' => !isset($m['show_source_pill']) || !empty($m['show_source_pill']),
             'show_state'  => !isset($m['show_state_pill']) || !empty($m['show_state_pill']),
             'pills'       => isset($m['pills']) ? array_values((array) $m['pills']) : [],
@@ -346,6 +348,7 @@ class ZapPopPop_Modules_Installer {
             'modules_url' => admin_url('admin.php?page=zappoppop-settings#module'),
             'categories'   => ZapPopPop_Module_Categories::all(),
             'cat_max'      => ZapPopPop_Module_Categories::MAX,
+            'cat_has_default' => ZapPopPop_Module_Categories::has_default(), /* ZAPPOPPOP_CAT_DEFAULTS */
             'cat_name_max' => ZapPopPop_Module_Categories::NAME_MAX,
             'i18n'       => [
                 'cancel'          => __('Cancel', 'zappoppop'),
@@ -407,6 +410,9 @@ class ZapPopPop_Modules_Installer {
                 'cat_save'        => __('Save Categories', 'zappoppop'),
                 'cat_saving'      => __('Saving…', 'zappoppop'),
                 'cat_saved'       => __('Categories saved.', 'zappoppop'),
+                'cat_default_saved' => __('Saved as default.', 'zappoppop'),
+                'cat_default_cleared' => __('Saved default cleared.', 'zappoppop'),
+                'cat_reset_confirm' => __('Reset the categories and module assignments to the default? Unsaved changes in this window are lost.', 'zappoppop'),
                 'edit'            => __('Edit', 'zappoppop'),
                 /* translators: %s: module name */
                 'edit_title'      => __('Edit %s', 'zappoppop'),
@@ -415,6 +421,10 @@ class ZapPopPop_Modules_Installer {
                 'edit_img_bad'    => __('Enter a valid image URL or path.', 'zappoppop'),
                 'edit_save'       => __('Save', 'zappoppop'),
                 'edit_saving'     => __('Saving…', 'zappoppop'),
+                'rm_addon_title'  => __('Uninstall add-on', 'zappoppop'),
+                /* translators: %s: add-on module name */
+                'rm_addon_msg'    => __('Uninstall "%s"? The module is uninstalled and the add-on plugin is deactivated and deleted from this site, including its own clean-up. You can install it again from Add-ons.', 'zappoppop'),
+                'rm_addon_done'   => __('Add-on uninstalled. Reloading…', 'zappoppop'),
             ],
         ];
         return array_merge($vars, $extra);
@@ -571,6 +581,38 @@ class ZapPopPop_Modules_Installer {
      * Carries state and settings of renamed modules over to their new slugs.
      * Bundled modules live in the plugin's modules/ folder, so nothing is copied into uploads any more.
      */
+    /**
+     * ZAPPOPPOP_MODULE_ADDON_ACTIVE: add-on modules are installed the first time they appear (add-on activated on Extend or on the Plugins screen).
+     * The first run only records a baseline, so nothing already on the site changes. A module the user uninstalled or deleted is left alone.
+     */
+    public static function adopt_new_addon_modules() {
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+        $now = [];
+        foreach (ZapPopPop_Modules::all() as $slug => $m) {
+            if ($m['source'] === 'pro') {
+                $now[] = $slug;
+            }
+        }
+        $seen = get_option('zappoppop_modules_seen', null);
+        if (!is_array($seen)) {
+            update_option('zappoppop_modules_seen', $now, false);
+            return;
+        }
+        $new = array_diff($now, $seen);
+        if (!$new) {
+            return;
+        }
+        $states = ZapPopPop_Modules::states();
+        foreach ($new as $slug) {
+            if (!isset($states[$slug])) {
+                self::install($slug);
+            }
+        }
+        update_option('zappoppop_modules_seen', array_values(array_unique(array_merge($seen, $now))), false);
+    }
+
     public static function migrate_legacy() {
         if (!current_user_can('manage_options')) {
             return;

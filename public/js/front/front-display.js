@@ -99,6 +99,19 @@
             return $('#zappoppop-popup-' + uid + ', #zappoppop-wrap-' + uid).first();
         },
 
+        /* ZAPPOPPOP_TRIGGER_NONE: true when the wrapper carries any trigger (load, always, exit, scroll, idle, video, Pro data-tt-* / data-trigger-*) */
+        hasTrigger: function($wrap) {
+            if (!$wrap || !$wrap.length) { return false; }
+            if ($wrap.is('[data-trigger-load],[data-trigger-always],[data-trigger-exit],[data-trigger-scroll],[data-trigger-idle],[data-trigger-video-end],[data-tt-event],[data-video-listen]')) { return true; }
+            var el = $wrap[0], i, n;
+            if (!el || !el.attributes) { return false; }
+            for (i = 0; i < el.attributes.length; i++) {
+                n = el.attributes[i].name;
+                if (n.indexOf('data-trigger-') === 0 || n.indexOf('data-tt-') === 0) { return true; }
+            }
+            return false;
+        },
+
         evaluateTriggers: function() {
             var self = this;
             $('.zappoppop-popup-wrap, .zappoppop-overlay[data-uid]').each(function() {
@@ -116,6 +129,7 @@
                 var hasLoad = $wrap.attr('data-trigger-load') === '1';
                 var hasOther = $wrap.is('[data-trigger-exit],[data-trigger-scroll],[data-trigger-idle],[data-trigger-video-end],[data-tt-event],[data-video-listen]');
                 if (!hasLoad && hasOther) return;
+                if (!hasLoad && !self.hasTrigger($wrap) && $wrap.attr('data-inline') !== '1') return; /* ZAPPOPPOP_TRIGGER_NONE: every trigger OFF = opened only by button / link / JS API */
                 var loadDelay = hasLoad ? (parseFloat($wrap.attr('data-trigger-load-delay')) || 0) * 1000 : 0;
                 if (loadDelay > 0) {
                     setTimeout(function() { self.show(uid); }, loadDelay);
@@ -530,7 +544,7 @@
     function waitUntil(uid, due) {
         clearTimeout(timers[uid]);
         var left = due - Date.now();
-        if (left <= 0) { clr(uid); D.show(uid); return; }
+        if (left <= 0) { clr(uid); if (D.hasTrigger(D.getPopupWrap(uid))) { D.show(uid); } return; }
         timers[uid] = setTimeout(function() { waitUntil(uid, due); }, Math.min(left, 2147000000)); /* setTimeout max ~24.8d */
     }
 
@@ -547,7 +561,7 @@
                 var due = ts + h * 3600000;
                 if (Date.now() >= due) {
                     clr(uid);
-                    if ($w.attr('data-trigger-load') !== '1') { D.show(uid); }
+                    if ($w.attr('data-trigger-load') !== '1' && D.hasTrigger($w)) { D.show(uid); }
                 } else {
                     waitUntil(uid, due);
                 }

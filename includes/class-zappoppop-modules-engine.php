@@ -14,6 +14,11 @@ class ZapPopPop_Modules_Engine {
 
     protected static $front_ready = [];
 
+    /* ZAPPOPPOP_ENGINE_LATE_PRINT: handles queued while popups render at wp_footer 50, after WordPress printed the footer scripts (priority 20) */
+    protected static $late_scripts = [];
+    protected static $late_styles  = [];
+    protected static $late_hooked  = false;
+
     /** Installed, compatible, declarative modules (slug => manifest). */
     public static function installed_declarative() {
         $out = [];
@@ -145,7 +150,7 @@ class ZapPopPop_Modules_Engine {
             case 'select':
                 return (is_scalar($v) && array_key_exists((string) $v, $f['options'])) ? (string) $v : $def;
             case 'color':
-                return (is_string($v) && preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $v) === 1) ? strtolower($v) : $def;
+                return (is_string($v) && preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $v) === 1) ? strtolower($v) : $def;
             case 'url':
                 if (!is_string($v)) {
                     return $def;
@@ -170,7 +175,7 @@ class ZapPopPop_Modules_Engine {
             case 'select':
                 return (is_scalar($d) && array_key_exists((string) $d, $f['options'])) ? (string) $d : (string) array_key_first($f['options']);
             case 'color':
-                return (is_string($d) && preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $d) === 1) ? strtolower($d) : '#000000';
+                return (is_string($d) && preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $d) === 1) ? strtolower($d) : '#000000';
             default:
                 return is_scalar($d) ? self::sanitize_value($f, (string) $d, false) : '';
         }
@@ -241,7 +246,7 @@ class ZapPopPop_Modules_Engine {
                 } elseif ($f['type'] === 'number') {
                     $h .= '<input type="number" class="widefat" min="' . esc_attr($f['min']) . '" max="' . esc_attr($f['max']) . '" step="' . esc_attr($f['step']) . '"' . $attr . '>';
                 } elseif ($f['type'] === 'color') {
-                    $h .= '<input type="color"' . $attr . '>';
+                    $h .= '<input type="color" data-zpp-alpha="1"' . $attr . '>'; /* ZAPPOPPOP_ALPHA_COLOR */
                 } elseif ($f['type'] === 'url') {
                     $h .= '<input type="url" class="widefat" maxlength="' . (int) $f['max_length'] . '"' . $attr . '>';
                 } else {
@@ -324,6 +329,7 @@ class ZapPopPop_Modules_Engine {
                 $deps[] = 'zappoppop-front-triggers-js';
             }
             wp_enqueue_script('zappoppop-ext-' . $slug . '-front', $url . 'module.js', $deps, self::ver($m), true);
+            self::late_queue('script', 'zappoppop-ext-' . $slug . '-front');
         }
     }
 
@@ -336,11 +342,47 @@ class ZapPopPop_Modules_Engine {
         return strtr($j, array('<' => '\u003c', '>' => '\u003e', '&' => '\u0026', "'" => '\u0027'));
     }
 
+    /** Remember a front-end handle so it can still be printed after the popup markup (see print_late). */
+    protected static function late_queue($type, $handle) {
+        if ($type === 'style') {
+            self::$late_styles[$handle] = $handle;
+        } else {
+            self::$late_scripts[$handle] = $handle;
+        }
+        if (!self::$late_hooked) {
+            self::$late_hooked = true;
+            add_action('wp_footer', [__CLASS__, 'print_late'], 100);
+        }
+    }
+
+    /** Prints what is queued but not printed yet. A no-op when WordPress already printed it (popup rendered early, e.g. an inline shortcode). Same pattern as the Pro modules. */
+    public static function print_late() {
+        $styles = [];
+        foreach (self::$late_styles as $h) {
+            if (wp_style_is($h, 'enqueued') && !wp_style_is($h, 'done')) {
+                $styles[] = $h;
+            }
+        }
+        if ($styles) {
+            wp_print_styles($styles);
+        }
+        $scripts = [];
+        foreach (self::$late_scripts as $h) {
+            if (wp_script_is($h, 'enqueued') && !wp_script_is($h, 'done')) {
+                $scripts[] = $h;
+            }
+        }
+        if ($scripts) {
+            wp_print_scripts($scripts);
+        }
+    }
+
     protected static function emit($uid, $m, $vals) {
         if (!wp_script_is('zappoppop-ext', 'registered')) {
             wp_register_script('zappoppop-ext', ZAPPOPPOP_URL . 'public/js/front/front-ext.js', ['jquery'], ZAPPOPPOP_VERSION, true);
         }
         wp_enqueue_script('zappoppop-ext');
+        self::late_queue('script', 'zappoppop-ext');
         $zappoppop_ju = self::js_json($uid);
         $zappoppop_js = self::js_json($m['slug']);
         $zappoppop_jv = self::js_json($vals);
@@ -359,9 +401,11 @@ class ZapPopPop_Modules_Engine {
         }
         if ($m['assets']['css']) {
             wp_enqueue_style('zappoppop-ext-' . $m['slug'], $url . 'module.css', [], self::ver($m));
+            self::late_queue('style', 'zappoppop-ext-' . $m['slug']);
         }
         if ($m['assets']['js']) {
             wp_enqueue_script('zappoppop-ext-' . $m['slug'], $url . 'module.js', ['jquery', 'zappoppop-ext'], self::ver($m), true);
+            self::late_queue('script', 'zappoppop-ext-' . $m['slug']);
         }
     }
 }

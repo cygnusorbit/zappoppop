@@ -148,6 +148,12 @@ class ZapPopPop_Template_Bundle {
      *
      * @return array meta, data (object), files (relative => absolute path), missing (count)
      */
+    /** ZPP_REQUIRES: "pro" when the popup uses something only ZapPopPop Pro provides (Pro answers the filter), else "core". */
+    public static function requires($data, $from_meta = '') {
+        $r = apply_filters('zappoppop_template_requires', 'core', $data);
+        return ($r === 'pro' || $from_meta === 'pro') ? 'pro' : 'core';
+    }
+
     public static function bundle(array $meta, $data) {
         $st = (object) array('files' => array(), 'map' => array(), 'paths' => array(), 'used' => array(), 'missing' => 0, 'total' => 0);
 
@@ -612,6 +618,7 @@ class ZapPopPop_Template_Bundle {
             'description' => isset($meta['description']) ? sanitize_textarea_field((string) $meta['description']) : '',
             'image'       => $img,
             'category'    => $cat,
+            'requires'    => self::requires($data, isset($meta['requires']) ? (string) $meta['requires'] : ''), /* ZPP_REQUIRES */
             'counts'      => $sum['counts'],
             'total'       => $sum['total'],
             'width'       => $sum['width'],

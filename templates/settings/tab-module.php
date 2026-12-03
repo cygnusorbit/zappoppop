@@ -36,15 +36,13 @@ $__total = count($__rows);
             <a class="button zpp-mod-add" href="<?php echo esc_url(admin_url('admin.php?page=zappoppop-extend')); ?>"><span class="dashicons dashicons-plus-alt2"></span><?php esc_html_e('Add Module', 'zappoppop'); ?></a>
         </div>
     </div>
-    <p class="description"><?php esc_html_e('Drag a module to change its position; the number is its position. Switch a module off to hide it from Popup Settings in the builder. Saved values are kept, so switching it back on restores them. Uninstall and Delete apply immediately; the switches and order need Save Settings. Reload the builder afterwards.', 'zappoppop'); ?></p>
+    <p class="description"><?php esc_html_e('Drag a module to change its position; the number is its position. A module is active as soon as it is installed; activate an add-on on the Extend page to add its modules. Uninstall and Delete apply immediately; the order needs Save Settings. Reload the builder afterwards.', 'zappoppop'); ?></p>
 
     <div id="zpp-mod-notice" class="zpp-mod-notice" role="status" aria-live="polite" hidden></div>
 
     <div class="zpp-mod-toolbar">
         <ul class="zpp-mod-filters" id="zpp-mod-filters">
             <li><button type="button" class="is-active" data-filter="all"><?php esc_html_e('All', 'zappoppop'); ?> <span class="count">(<?php echo (int) $__total; ?>)</span></button></li>
-            <li><button type="button" data-filter="active"><?php esc_html_e('Active', 'zappoppop'); ?> <span class="count">(<?php echo (int) $__active; ?>)</span></button></li>
-            <li><button type="button" data-filter="inactive"><?php esc_html_e('Inactive', 'zappoppop'); ?> <span class="count">(<?php echo (int) ($__total - $__active); ?>)</span></button></li>
         </ul>
         <div class="zpp-mod-search">
             <label class="screen-reader-text" for="zpp-mod-search"><?php esc_html_e('Search installed modules', 'zappoppop'); ?></label>
@@ -56,13 +54,14 @@ $__total = count($__rows);
         <?php $__i = 0; foreach ($__rows as $__k => $__r) :
             $__i++;
             $__lk = in_array($__k, $__locked, true);
+            $__pin = in_array($__k, ZapPopPop_Admin_Settings::get_pinned_modules(), true); /* ZAPPOPPOP_PIN_ROW */
             $__on = $__lk || !empty($__mods[$__k]);
             $__search = $__r['name'] . ' ' . $__r['description'] . ' ' . $__r['author'] . ' ' . $__k;
             ?>
-            <li class="zpp-mod-row" data-module="<?php echo esc_attr($__k); ?>" data-name="<?php echo esc_attr($__r['name']); ?>" data-source="<?php echo esc_attr($__r['source']); ?>" data-search="<?php echo esc_attr($__search); ?>">
+            <li class="zpp-mod-row<?php echo $__pin ? ' is-pinned' : ''; /* ZAPPOPPOP_PIN_CLASS */ ?>" data-module="<?php echo esc_attr($__k); ?>" data-name="<?php echo esc_attr($__r['name']); ?>" data-source="<?php echo esc_attr($__r['source']); ?>" data-search="<?php echo esc_attr($__search); ?>">
                 <div class="zpp-mod-main">
                     <div class="zpp-mod-title">
-                        <span class="dashicons dashicons-menu zappoppop-mod-handle" title="<?php esc_attr_e('Drag to reorder', 'zappoppop'); ?>"></span>
+                        <span class="dashicons dashicons-menu zappoppop-mod-handle" title="<?php echo esc_attr($__pin ? __('Fixed position', 'zappoppop') : __('Drag to reorder', 'zappoppop')); /* ZAPPOPPOP_PIN_TITLE */ ?>"></span>
                         <input type="hidden" name="settings[module_order][]" value="<?php echo esc_attr($__k); ?>">
                         <span class="mod-num"><?php echo (int) $__i; ?>.</span>
                         <span class="zpp-mod-name"><?php echo esc_html($__r['name']); ?></span>
@@ -82,13 +81,10 @@ $__total = count($__rows);
                         </p>
                     <?php endif; ?>
                 </div>
-                <label class="zappoppop-switch-mod<?php echo $__lk ? ' is-locked' : ''; ?>" title="<?php echo esc_attr($__r['name']); ?>">
-                    <input type="hidden" name="settings[modules][<?php echo esc_attr($__k); ?>]" value="<?php echo $__lk ? '1' : '0'; ?>">
-                    <input type="checkbox" class="zpp-tgl" name="settings[modules][<?php echo esc_attr($__k); ?>]" value="1" <?php checked($__on); ?><?php echo $__lk ? ' disabled="disabled" onclick="return false;"' : ''; ?>>
-                    <span class="trk"></span>
-                </label>
             </li>
         <?php endforeach; ?>
     </ul>
     <p class="zpp-mod-empty" id="zpp-mod-empty" hidden><?php esc_html_e('No modules found.', 'zappoppop'); ?></p>
 </div>
+
+<?php /* ZAPPOPPOP_MODULE_ADDON_ACTIVE */ ?>

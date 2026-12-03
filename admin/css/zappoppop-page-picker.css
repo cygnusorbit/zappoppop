@@ -1,0 +1,20 @@
+/* ZAPPOPPOP_DISPLAY_SCOPE: page / post picker. Tokens follow /admin.php?page=zappoppop-theme; the builder drawer is dark, so it gets its own override. */
+.zpp-pick { position: relative; max-width: 520px; }
+.zpp-pick-chips { display: -webkit-box; display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.zpp-pick-chip { display: -webkit-inline-box; display: -ms-inline-flexbox; display: inline-flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; gap: 6px; margin: 0; padding: 3px 4px 3px 10px; border: 1px solid var(--zpp-c-border, #c3c4c7); border-radius: 999px; background: var(--zpp-c-bg-card, #fff); color: var(--zpp-c-text, #1d2327); font-size: 12px; line-height: 1.4; }
+.zpp-pick-chip small { opacity: .65; font-size: 10px; text-transform: uppercase; }
+.zpp-pick-x { width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 15px; line-height: 18px; cursor: pointer; }
+.zpp-pick-x:hover, .zpp-pick-x:focus-visible { background: var(--zpp-c-danger, #b32d2e); color: #fff; outline: none; }
+.zpp-pick-search { width: 100%; box-sizing: border-box; }
+.zpp-pick-results { position: absolute; z-index: 20; left: 0; right: 0; max-height: 220px; margin: 2px 0 0; padding: 4px; overflow: auto; list-style: none; border: 1px solid var(--zpp-c-border, #c3c4c7); border-radius: 6px; background: var(--zpp-c-bg-card, #fff); -webkit-box-shadow: 0 6px 18px rgba(0, 0, 0, .15); box-shadow: 0 6px 18px rgba(0, 0, 0, .15); }
+.zpp-pick-results[hidden], .zpp-pick-chips[hidden] { display: none; }
+.zpp-pick-results li { margin: 0; }
+.zpp-pick-opt { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 8px; border: 0; border-radius: 4px; background: transparent; color: var(--zpp-c-text, #1d2327); font-size: 13px; text-align: left; cursor: pointer; }
+.zpp-pick-opt small { opacity: .6; font-size: 10px; text-transform: uppercase; white-space: nowrap; }
+.zpp-pick-opt:hover, .zpp-pick-opt:focus-visible { background: var(--zpp-c-row-hover, #f0f0f1); outline: none; }
+.zpp-pick-none { padding: 8px; font-size: 12px; opacity: .7; }
+/* builder drawer (dark) */
+#zappoppop-settings-drawer .zpp-pick-chip, #zappoppop-settings-drawer .zpp-pick-results { background: #1e293b; border-color: #334155; color: #f8fafc; }
+#zappoppop-settings-drawer .zpp-pick-opt { color: #f8fafc; }
+#zappoppop-settings-drawer .zpp-pick-opt:hover, #zappoppop-settings-drawer .zpp-pick-opt:focus-visible { background: #334155; }
+#zappoppop-settings-drawer .zpp-pick-search { background: #1e293b; border: 1px solid #334155; color: #f8fafc; padding: 4px 8px; border-radius: 4px; font-size: 12px; }

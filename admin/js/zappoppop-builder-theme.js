@@ -1130,9 +1130,11 @@
 
                     if (/^(General\s*&\s*Color|Canvas\s*Logic|CONTENT|STYLE|LOGIC)$/i.test(nTxt) && r.height >= 20 && r.height <= 48 && node.children.length <= 1) {
                         var bBotW = parseFloat(cs.borderBottomWidth) || 0;
-                        var isSubActive = node.classList.contains('active') || node.classList.contains('is-active') ||
+                        var isSubActive = node.classList.contains('zappoppop-csubtab') /* ZAPPOPPOP_CSUBTAB_INSTANT: class decides, never a stale inline border */
+                                          ? node.classList.contains('active')
+                                          : (node.classList.contains('active') || node.classList.contains('is-active') ||
                                           node.getAttribute('aria-selected') === 'true' ||
-                                          (bBotW >= 1.5 && cs.borderBottomColor !== 'rgba(0, 0, 0, 0)' && cs.borderBottomColor !== 'transparent');
+                                          (bBotW >= 1.5 && cs.borderBottomColor !== 'rgba(0, 0, 0, 0)' && cs.borderBottomColor !== 'transparent'));
                         if (isSubActive) {
                             setZppRole(node, 'subtab-active');
                             setVarImportant(node, 'color', 'var(--zpp-builder-accent-color)');
@@ -1142,6 +1144,7 @@
                             setZppRole(node, 'subtab-inactive');
                             setVarImportant(node, 'color', 'var(--zpp-builder-muted-text)');
                             setVarImportant(node, 'background-color', 'transparent');
+                            if (node.classList.contains('zappoppop-csubtab')) { setVarImportant(node, 'border-bottom-color', 'transparent'); }
                         }
                         if (node.parentElement && node.parentElement.getBoundingClientRect().height <= 54) {
                             setVarImportant(node.parentElement, 'background-color', 'var(--zpp-builder-content-bg)');

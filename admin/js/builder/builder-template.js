@@ -92,6 +92,8 @@
             this.setImage('');
             if ($('#zappoppop-tpl-category option[value="custom"]').length) { $('#zappoppop-tpl-category').val('custom'); }
             $('#zappoppop-tpl-msg').hide().text('');
+            this.hint();
+            this.capture();
             $('#zappoppop-tpl-submit').prop('disabled', false);
             $('#zappoppop-modal-save-template').css('display', 'flex');
             $('#zappoppop-tpl-name').focus();
@@ -100,9 +102,11 @@
         close: function () { $('#zappoppop-modal-save-template').hide(); },
 
         setImage: function (url) {
+            this.thumbData = null; /* ZPP_AUTO_THUMB: any manual choice or removal drops the pending capture */
             $('#zappoppop-tpl-image').val(url || '');
             $('#zappoppop-tpl-prev').toggleClass('has-img', !!url);
             $('#zappoppop-tpl-prev').css('background-image', url ? 'url("' + url.replace(/"/g, '%22') + '")' : 'none');
+            if (this.hint) { this.hint(); }
         },
 
         pickImage: function () {
@@ -118,11 +122,89 @@
             this.frame.open();
         },
 
+        /* ZPP_AUTO_THUMB: picture of the canvas, taken in the browser (bundled html2canvas). Any failure leaves the box empty. */
+        autoOn: function () {
+            var v = window.zappoppop_vars && window.zappoppop_vars.auto_thumbnail;
+            return v === 1 || v === '1' || v === true;
+        },
+
+        /* ZPP_AUTO_THUMB_LAYOUT: popup centred on a dark 640x320 card (the Library card crops with object-fit: cover) */
+        compose: function (src) {
+            try {
+                var W = 640, H = 320, c = document.createElement('canvas');
+                c.width = W; c.height = H;
+                var x = c.getContext('2d');
+                x.fillStyle = '#1a1a2e'; x.fillRect(0, 0, W, H);
+                var k = Math.min(W * 0.92 / src.width, H * 0.66 / src.height, 1.5);
+                var w = Math.round(src.width * k), h = Math.round(src.height * k);
+                x.drawImage(src, Math.round((W - w) / 2), Math.round((H - h) / 2), w, h);
+                return c.toDataURL('image/png');
+            } catch (e) { return ''; }
+        },
+
+        capture: function () {
+            var self = this, box = document.getElementById('zappoppop-canvas-box');
+            if (!this.autoOn() || typeof window.html2canvas !== 'function' || !box || $('#zappoppop-tpl-image').val()) { return; }
+            var tok = (this.capTok = (this.capTok || 0) + 1);
+            var w = box.offsetWidth || 640;
+            try {
+                window.html2canvas(box, {
+                    backgroundColor: null, scale: w > 800 ? 800 / w : 2, useCORS: true, logging: false,
+                    onclone: function (doc) { /* ZPP_AUTO_THUMB_LAYOUT: no guide frame, brackets or shadow in the picture */
+                        var st = doc.createElement('style');
+                        st.appendChild(doc.createTextNode('#zappoppop-canvas-box::before,#zappoppop-canvas-box::after{content:none !important;display:none !important;border:0 !important}#zappoppop-canvas-box{box-shadow:none !important;outline:0 !important}'));
+                        (doc.head || doc.documentElement).appendChild(st);
+                    },
+                    ignoreElements: function (el) {
+                        var id = el.id || '', cl = (typeof el.className === 'string') ? el.className : '';
+                        return id === 'zappoppop-canvas-size-guide' || id === 'zappoppop-canvas-size-badge' || id === 'zappoppop-canvas-corner-handle' ||
+                            id === 'zappoppop-guide-v' || id === 'zappoppop-guide-h' || /ui-resizable-handle|zappoppop-smart-guide|zappoppop-marquee/.test(cl);
+                    }
+                }).then(function (canvas) {
+                    if (tok !== self.capTok || $('#zappoppop-tpl-image').val() || !$('#zappoppop-modal-save-template').is(':visible')) { return; }
+                    var url = '';
+                    url = self.compose(canvas); /* '' when an image from another site blocked the capture */
+                    if (!url || url.length < 200 || url.length > 4000000) { return; }
+                    self.thumbData = url;
+                    $('#zappoppop-tpl-prev').addClass('has-img').css('background-image', 'url("' + url + '")');
+                    self.hint();
+                }, function () {});
+            } catch (e) {}
+        },
+
+        /* ZPP_STORE_READY: soft hint, never blocks Save */
+        hint: function () {
+            var miss = [], cat = $('#zappoppop-tpl-category').val() || 'custom';
+            if (!$.trim($('#zappoppop-tpl-desc').val())) { miss.push(wp.i18n.__('description', 'zappoppop')); }
+            if ((cat === 'custom' || cat === '') && !/\s-\s/.test($('#zappoppop-tpl-name').val() || '')) { miss.push(wp.i18n.__('category', 'zappoppop')); }
+            if (!$('#zappoppop-tpl-image').val() && !this.thumbData) { miss.push(wp.i18n.__('thumbnail image', 'zappoppop')); }
+            if (miss.length) { $('#zappoppop-tpl-msg').css('color', '#996800').text(wp.i18n.__('For a store-ready export, add:', 'zappoppop') + ' ' + miss.join(', ')).show(); }
+            else { $('#zappoppop-tpl-msg').hide().text(''); }
+        },
+
         msg: function (text, ok) {
             $('#zappoppop-tpl-msg').css('color', ok ? '#008a20' : '#b32d2e').text(text).show();
         },
 
         submit: function () {
+            var self = this, v = this.vars();
+            var nm = $.trim($('#zappoppop-tpl-name').val());
+            if (!nm) { this.msg('Please enter a popup name.', false); return; }
+            if (!this.thumbData || $('#zappoppop-tpl-image').val()) { this.save_now(); return; }
+            $('#zappoppop-tpl-submit').prop('disabled', true);
+            $.ajax({
+                url: v.ajax_url, type: 'POST', dataType: 'json',
+                data: { action: 'zappoppop_template_thumb', nonce: v.nonce, png: this.thumbData, name: nm },
+                success: function (res) {
+                    if (res && res.success && res.data && res.data.url) { $('#zappoppop-tpl-image').val(res.data.url); }
+                    self.thumbData = null; /* a failed upload still saves the template, just without a thumbnail */
+                    self.save_now();
+                },
+                error: function () { self.thumbData = null; self.save_now(); }
+            });
+        },
+
+        save_now: function () {
             var self = this, v = this.vars();
             var name = $.trim($('#zappoppop-tpl-name').val());
             if (!name) { this.msg('Please enter a popup name.', false); return; }
@@ -160,6 +242,7 @@
                 .on('click.zappoppopTpl', '#zappoppop-tpl-upload, #zappoppop-tpl-prev', function (e) { e.preventDefault(); self.pickImage(); })
                 .on('click.zappoppopTpl', '#zappoppop-tpl-remove-img', function (e) { e.preventDefault(); self.setImage(''); })
                 .on('click.zappoppopTpl', '#zappoppop-tpl-submit', function (e) { e.preventDefault(); self.submit(); })
+                .on('input.zappoppopTpl change.zappoppopTpl', '#zappoppop-tpl-name, #zappoppop-tpl-desc, #zappoppop-tpl-category', function () { self.hint(); })
                 .on('click.zappoppopTpl', '#zappoppop-modal-save-template', function (e) { if (e.target === this) { self.close(); } })
                 .on('keydown.zappoppopTpl', function (e) { if (e.keyCode === 27) { self.close(); } });
         }

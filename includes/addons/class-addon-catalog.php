@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  * ZAPPOPPOP_ADDONS_INPLACE: the Extend page installs through wp.updates and activates through ZapPopPop_Ajax_Addons.
  *
  * Entry fields: slug, file (plugin-folder/main-file.php), name, description, kind (wporg | link), url (https, kind link only),
- * icon (dashicons-*), badge (up to 12 characters).
+ * icon (dashicons-*), badge (up to 12 characters), version (optional, latest available version, digits and dots only).
  */
 class ZapPopPop_Addon_Catalog {
 
@@ -76,6 +76,7 @@ class ZapPopPop_Addon_Catalog {
                 return null;
             }
         }
+        $ver  = (isset($r['version']) && is_string($r['version']) && preg_match('/^\d+(\.\d+){0,3}([-+][0-9A-Za-z.-]+)?$/', trim($r['version'])) === 1) ? trim($r['version']) : ''; /* ZAPPOPPOP_ADDON_STORE_VER */
         $icon = (isset($r['icon']) && is_string($r['icon']) && preg_match('/^dashicons-[a-z0-9-]+$/', $r['icon'])) ? $r['icon'] : 'dashicons-admin-plugins';
         return [
             'slug'        => $slug,
@@ -86,6 +87,7 @@ class ZapPopPop_Addon_Catalog {
             'url'         => $url,
             'icon'        => $icon,
             'badge'       => self::text($r, 'badge', 12),
+            'version'     => $ver,
         ];
     }
 
@@ -111,6 +113,53 @@ class ZapPopPop_Addon_Catalog {
         }
         $all = get_plugins();
         return isset($all[$it['file']]['Version']) ? (string) $all[$it['file']]['Version'] : '';
+    }
+
+    /** ZAPPOPPOP_ADDON_FLOW_V2: modules that ship inside this add-on plugin (only while it is active; an inactive add-on registers none). */
+    public static function modules($it) {
+        if (!class_exists('ZapPopPop_Modules') || !is_array($it) || empty($it['file'])) {
+            return [];
+        }
+        $root = realpath(WP_PLUGIN_DIR . '/' . dirname($it['file']));
+        if ($root === false) {
+            return [];
+        }
+        $out = [];
+        foreach (ZapPopPop_Modules::all() as $m) {
+            if (empty($m['dir']) || !is_string($m['dir']) || empty($m['slug'])) {
+                continue;
+            }
+            $d = realpath($m['dir']);
+            if ($d === false || strpos($d . DIRECTORY_SEPARATOR, rtrim($root, '/\\') . DIRECTORY_SEPARATOR) !== 0) {
+                continue;
+            }
+            $out[] = ['slug' => $m['slug'], 'name' => ZapPopPop_Modules::display($m, 'name'), 'state' => ZapPopPop_Modules::state($m['slug'])];
+        }
+        return $out;
+    }
+
+    /** Catalog slug of the add-on plugin a module manifest lives in, '' when it belongs to none. */
+    public static function owner($m) {
+        if (!is_array($m) || empty($m['dir']) || !is_string($m['dir'])) {
+            return '';
+        }
+        $d = realpath($m['dir']);
+        if ($d === false) {
+            return '';
+        }
+        foreach (self::items() as $it) {
+            $root = realpath(WP_PLUGIN_DIR . '/' . dirname($it['file']));
+            if ($root !== false && strpos($d . DIRECTORY_SEPARATOR, rtrim($root, '/\\') . DIRECTORY_SEPARATOR) === 0) {
+                return $it['slug'];
+            }
+        }
+        return '';
+    }
+
+    /** May this user delete plugin files here (the gate WordPress uses for Plugins > Delete). */
+    public static function can_delete() {
+        $mods = function_exists('wp_is_file_mod_allowed') ? wp_is_file_mod_allowed('can_install_plugins') : !(defined('DISALLOW_FILE_MODS') && DISALLOW_FILE_MODS);
+        return $mods && current_user_can('delete_plugins');
     }
 
     /** Plain WordPress link that activates or deactivates the add-on (used when JavaScript is off). */

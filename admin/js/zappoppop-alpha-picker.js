@@ -10,7 +10,9 @@
 
     /* ZPP_CP_INSP: every colour input of the Layer Settings drawer (all tabs) gets the same [swatch][hex][revert] row, 30px high. The Layer Color swatch beside the Layer Name (data-zpp-fl) keeps its own compact look. */
     var INSP = '#zappoppop-inspector-drawer';
-    var SEL = 'input[data-zpp-alpha], ' + INSP + ' input[type="color"]:not([data-zpp-fl])';
+    /* ZPP_CP_SETTINGS_DRAWER: every colour input of the Popup Settings drawer (core AND Pro/companion modules, whose HTML is kses-sanitised and cannot carry data-zpp-alpha) gets the same picker */
+    var DRW = '#zappoppop-settings-drawer';
+    var SEL = 'input[data-zpp-alpha], ' + INSP + ' input[type="color"]:not([data-zpp-fl]), ' + DRW + ' input[type="color"]:not([data-zpp-fl])';
     var proto = window.HTMLInputElement && window.HTMLInputElement.prototype;
     var desc = proto && Object.getOwnPropertyDescriptor(proto, 'value');
     var pop = null, cur = null, uid = 0, R = {};
@@ -142,6 +144,8 @@
         ui.btn = el('button', 'zpp-cp-btn');
         ui.btn.type = 'button';
         ui.btn.style.height = h + 'px';
+        /* ZPP_COLOR_SWATCH_SQUARE */
+        if (ui.wrap.className.indexOf('is-compact') === -1) { ui.btn.style.width = h + 'px'; ui.btn.style.flex = '0 0 ' + h + 'px'; }
         ui.btn.setAttribute('aria-haspopup', 'dialog');
         ui.btn.setAttribute('aria-expanded', 'false');
         ui.chk = el('span', 'zpp-cp-chk');

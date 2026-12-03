@@ -16,6 +16,7 @@ class ZapPopPop_Ajax_Templates {
 
     public function __construct() {
         add_action('wp_ajax_zappoppop_template_save', array($this, 'save'));
+        add_action('wp_ajax_zappoppop_template_thumb', array($this, 'thumb')); /* ZPP_AUTO_THUMB */
         add_action('wp_ajax_zappoppop_template_use', array($this, 'use_template'));
         add_action('wp_ajax_zappoppop_template_delete', array($this, 'delete'));
         add_action('wp_ajax_zappoppop_template_restore_presets', array($this, 'restore_presets'));
@@ -555,19 +556,24 @@ class ZapPopPop_Ajax_Templates {
             wp_send_json_error(array('message' => __('Template not found.', 'zappoppop')));
         }
         $t    = $all[$id];
-        if (!empty($t['no_download'])) {
+        $zappoppop_locked = apply_filters('zappoppop_library_locked_ids', array()); /* ZPP_LIB_LOCKED */
+        if (!empty($t['no_download']) || (is_array($zappoppop_locked) && in_array($id, array_map('strval', $zappoppop_locked), true))) {
             wp_send_json_error(array('message' => __('Download is disabled for this template.', 'zappoppop')), 403);
         }
         $data = json_decode($t['data']);
         if (!is_object($data)) {
             wp_send_json_error(array('message' => __('Template data is damaged.', 'zappoppop')));
         }
+        if (!class_exists('ZapPopPop_Template_Bundle')) { require_once ZAPPOPPOP_PATH . 'includes/class-zappoppop-template-bundle.php'; } /* ZPP_REQUIRES */
         $payload = array(
             'template' => array(
                 'title'       => isset($t['title']) ? (string) $t['title'] : '',
                 'description' => isset($t['description']) ? (string) $t['description'] : '',
                 'category'    => (isset($t['category']) && $t['category'] !== '') ? (string) $t['category'] : 'custom',
                 'image'       => isset($t['image']) ? (string) $t['image'] : '',
+                'version'     => '1.0.0', /* ZPP_STORE_READY */
+                'added'       => gmdate('Y-m-d'),
+                'requires'    => ZapPopPop_Template_Bundle::requires($data),
             ),
             'data' => $data,
         );
@@ -580,6 +586,37 @@ class ZapPopPop_Ajax_Templates {
             'filename' => ($name !== '' ? $name : 'template') . '-zappoppop-template.json',
             'payload'  => $json,
         ));
+    }
+
+    /** ZPP_AUTO_THUMB: stores the canvas picture taken by Save As Template (PNG only, size and type checked, uploads/zappoppop-templates/thumbs/). */
+    public function thumb() {
+        $this->guard();
+        $s = get_option('zappoppop_settings', array());
+        if (is_array($s) && array_key_exists('builder_auto_thumbnail', $s) && empty($s['builder_auto_thumbnail'])) {
+            wp_send_json_error(array('message' => __('Auto Thumbnail is turned off in Settings > Builder.', 'zappoppop')));
+        }
+        $raw = isset($_POST['png']) ? sanitize_text_field(wp_unslash($_POST['png'])) : '';
+        if ($raw === '' || strlen($raw) > 4200000 || !preg_match('#^data:image/png;base64,([A-Za-z0-9+/]+={0,2})$#', $raw, $m)) {
+            wp_send_json_error(array('message' => __('The thumbnail is not a valid PNG image.', 'zappoppop')));
+        }
+        $bytes = base64_decode($m[1], true);
+        if (!is_string($bytes) || strlen($bytes) < 100 || strlen($bytes) > 3145728) {
+            wp_send_json_error(array('message' => __('The thumbnail is empty or too large.', 'zappoppop')));
+        }
+        if (!class_exists('ZapPopPop_Template_Bundle')) {
+            require_once ZAPPOPPOP_PATH . 'includes/class-zappoppop-template-bundle.php';
+        }
+        $info = /* phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- invalid image data must not raise a warning */ @getimagesizefromstring($bytes);
+        if (!ZapPopPop_Template_Bundle::valid_image_bytes($bytes, 'png') || !is_array($info) || empty($info['mime']) || $info['mime'] !== 'image/png' || (int) $info[0] < 20 || (int) $info[1] < 20 || (int) $info[0] > 2000 || (int) $info[1] > 2000) {
+            wp_send_json_error(array('message' => __('The thumbnail is not a valid PNG image.', 'zappoppop')));
+        }
+        $name = sanitize_title(isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '');
+        $name = ($name !== '' ? substr($name, 0, 40) : 'template') . '-thumb-' . strtolower(wp_generate_password(6, false)) . '.png';
+        $res  = ZapPopPop_Template_Bundle::store('thumbs', $name, $bytes);
+        if (!is_array($res) || empty($res['url'])) {
+            wp_send_json_error(array('message' => __('The thumbnail could not be saved to the uploads folder.', 'zappoppop')));
+        }
+        wp_send_json_success(array('url' => esc_url_raw($res['url'])));
     }
 
     /** Saved templates + premade files from /library-presets/ (premade are read-only, never written back). */

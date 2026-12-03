@@ -12,6 +12,7 @@ $__cc_on = !empty($__bld['builder_click_canvas_settings']);
 $__ce_on = !empty($__bld['builder_click_element_settings']);
 $__hl_on = !empty($settings['builder_hide_field_labels']); /* default OFF: new form elements show their label */
 $__bg_on = !array_key_exists('builder_guide', (array) $settings) || !empty($settings['builder_guide']);
+$__at_on = !array_key_exists('builder_auto_thumbnail', (array) $settings) || !empty($settings['builder_auto_thumbnail']); /* ZPP_AUTO_THUMB: default ON */
 ?>
 <?php ZapPopPop_Inline_Assets::style('settings-tab-builder'); ?><nav class="zappoppop-bld-subtabs zpp-theme-tabs" aria-label="<?php esc_attr_e('Builder sections', 'zappoppop'); ?>">
     <button type="button" class="zpp-theme-tab zappoppop-bld-subtab is-active" data-bld-pane="tools" aria-selected="true"><?php esc_html_e('Builder Tools', 'zappoppop'); ?></button>
@@ -59,6 +60,16 @@ $__bg_on = !array_key_exists('builder_guide', (array) $settings) || !empty($sett
             <label class="zappoppop-switch-bld" title="<?php esc_attr_e('Save As Template', 'zappoppop'); ?>">
                 <input type="hidden" name="settings[builder_save_template]" value="0">
                 <input type="checkbox" name="settings[builder_save_template]" value="1" <?php checked($__st_on); ?>>
+                <span class="trk"></span>
+            </label>
+        </li>
+        <li>
+            <span class="bld-name"><?php esc_html_e('Auto Thumbnail', 'zappoppop'); ?>
+                <span class="bld-desc"><?php esc_html_e('When you click Save As Template, take a picture of the popup canvas and use it as the template thumbnail. It only fills an empty thumbnail; you can replace or remove it before saving.', 'zappoppop'); ?></span>
+            </span>
+            <label class="zappoppop-switch-bld" title="<?php esc_attr_e('Auto Thumbnail', 'zappoppop'); ?>">
+                <input type="hidden" name="settings[builder_auto_thumbnail]" value="0">
+                <input type="checkbox" name="settings[builder_auto_thumbnail]" value="1" <?php checked($__at_on); ?>>
                 <span class="trk"></span>
             </label>
         </li>

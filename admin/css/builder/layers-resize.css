@@ -1,4 +1,4 @@
-/* ZPP_LAYERS_RESIZE: bottom-edge grip of the Builder Layers Panel = a small two-line mini button that is always visible
+/* ZPP_LAYERS_RESIZE: bottom-edge grip of the Builder Layers Panel = a small one-line mini button that is always visible
    (indicates "drag to resize"); it turns accent coloured on hover / focus / drag. Colours follow the Builder theme. */
 html body #zappoppop-floating-layers-panel #zappoppop-layers-resize {
     --zpp-lp-line: var(--zpp-builder-muted-text, #94a3b8);
@@ -11,8 +11,9 @@ html body #zappoppop-floating-layers-panel #zappoppop-layers-resize::after {
     content: ""; display: block; box-sizing: border-box; width: 34px; height: 10px; border-radius: 5px;
     border: 1px solid var(--zpp-builder-layers-area-border, #374151);
     background-color: var(--zpp-builder-layers-title-bg, #1f2937);
-    background-image: linear-gradient(var(--zpp-lp-line), var(--zpp-lp-line)), linear-gradient(var(--zpp-lp-line), var(--zpp-lp-line));
-    background-repeat: no-repeat; background-size: 14px 2px, 14px 2px; background-position: center 1px, center 5px;
+    /* ZPP_LAYERS_RESIZE_ONELINE: single centred line (was two) */
+    background-image: linear-gradient(var(--zpp-lp-line), var(--zpp-lp-line));
+    background-repeat: no-repeat; background-size: 14px 2px; background-position: center center;
     transition: border-color .15s ease;
 }
 html body #zappoppop-floating-layers-panel #zappoppop-layers-resize:hover,

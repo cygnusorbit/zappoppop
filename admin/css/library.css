@@ -7,3 +7,15 @@
 @import url("library/grid.css");
 @import url("library/modal.css");
 @import url("library/theme-sync.css");
+
+/* ZPP_LIB_AI_BTN */
+.zpp-bar-btn.zpp-bar-ai { gap: 6px; }
+.zpp-bar-btn.zpp-bar-ai svg { display: block; flex: 0 0 auto; }
+.zpp-bar-btn.zpp-bar-ai .zpp-pro-bullet { display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ff5722; color: #fff; font-size: 10px; font-weight: 700; line-height: 1.3; letter-spacing: .3px; }
+/* ZPP_LIB_AI_BTN primary: the PRO pill turns white so it stays readable on the primary colour */
+.zpp-bar-btn.zpp-bar-ai.is-primary .zpp-pro-bullet { background: #fff; color: #ff5722; }
+.zpp-bar-btn.zpp-bar-ai.is-locked, .zpp-bar-btn.zpp-bar-ai.is-locked:hover, .zpp-bar-btn.zpp-bar-ai.is-locked:focus { opacity: .55; cursor: default; background: var(--zpp-c-primary, #c1272d); border-color: var(--zpp-c-primary, #c1272d); color: var(--zpp-c-primary-text, #fff); }
+/* ZPP_LIB_AI_BTN no hover: the button keeps its colours on hover and focus */
+.zpp-bar-btn.zpp-bar-ai.is-primary:hover, .zpp-bar-btn.zpp-bar-ai.is-primary:focus { background: var(--zpp-c-primary, #c1272d); border-color: var(--zpp-c-primary, #c1272d); color: var(--zpp-c-primary-text, #fff); box-shadow: none; }
+/* ZPP_LIB_AI_BTN no hover (beats the theme's primary-hover rule) */
+body.zappoppop-admin-themed .zappoppop-dash-bar .zpp-bar-btn.zpp-bar-ai.is-primary, body.zappoppop-admin-themed .zappoppop-dash-bar .zpp-bar-btn.zpp-bar-ai.is-primary:hover, body.zappoppop-admin-themed .zappoppop-dash-bar .zpp-bar-btn.zpp-bar-ai.is-primary:focus, body.zappoppop-admin-themed .zappoppop-dash-bar .zpp-bar-btn.zpp-bar-ai.is-primary:active { background: var(--zpp-c-primary, #c1272d); border-color: var(--zpp-c-primary, #c1272d); color: var(--zpp-c-primary-text, #fff); box-shadow: none; }

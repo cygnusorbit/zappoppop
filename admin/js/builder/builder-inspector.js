@@ -1471,10 +1471,10 @@
         $('#prop-close-action').off('change.zappoppopClose').on('change.zappoppopClose', function() {
             var val = $(this).val();
             var activeEl = self.getActiveElement();
-        this.hydrateStyleLogicFields(activeEl);
             if (activeEl) {
                 activeEl.closeAction = val;
                 activeEl.close_action = val;
+                if (typeof self.hydrateStyleLogicFields === 'function') { self.hydrateStyleLogicFields(activeEl); }
                 if (val === 'redirect') {
                     $('#prop-close-redirect-wrap').slideDown(150);
                 } else {

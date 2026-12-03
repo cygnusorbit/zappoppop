@@ -236,4 +236,4 @@ body.zappoppop-admin-themed #wpbody-content .zappoppop-theme-wrap .zpp-theme-fie
 
 /* Alpha colour picker inside Theme page field rows */
 #wpbody-content .zappoppop-theme-wrap .zpp-theme-input-row .zpp-cp { flex: 0 0 auto; width: auto; }
-#wpbody-content .zappoppop-theme-wrap .zpp-theme-input-row .zpp-cp-btn { width: 40px; height: var(--zpp-h-input, 32px); min-height: var(--zpp-h-input, 32px); border-radius: var(--zpp-r-input, 3px); }
+#wpbody-content .zappoppop-theme-wrap .zpp-theme-input-row .zpp-cp-btn { /* ZPP_COLOR_SWATCH_SQUARE */ width: var(--zpp-h-input, 32px); flex: 0 0 var(--zpp-h-input, 32px); height: var(--zpp-h-input, 32px); min-height: var(--zpp-h-input, 32px); border-radius: var(--zpp-r-input, 3px); }

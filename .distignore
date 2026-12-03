@@ -24,3 +24,9 @@ __pycache__
 /bin
 .wp-env.override.json
 /_to_delete
+*.bak-*
+.wp-env*
+*.orig
+*.rej
+*~
+*.swp

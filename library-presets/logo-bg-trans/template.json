@@ -5,7 +5,7 @@
         "category": "lead-gen",
         "tier": "core",
         "image": "images/Screenshot-2026-11-08-at-12.22.07.png",
-        "download": true,
+        "download": false,
         "assets": [
             "images/ZapPopPop-Logo-100px.png",
             "images/Screenshot-2026-11-08-at-12.22.07.png"

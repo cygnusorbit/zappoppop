@@ -10,6 +10,11 @@
 .zappoppop-trig-sub.is-off{opacity:.5;}
 .zappoppop-trig-sub label{font-size:10px;color:#64748b;display:block;text-transform:uppercase;}
 .zappoppop-trig-sub input[type=number]{background:#1e293b;border:1px solid #334155;color:#f8fafc;padding:4px 8px;border-radius:4px;font-size:12px;}
+/* ZAPPOPPOP_DISPLAY_SCOPE */
+.zappoppop-trig-field{margin:8px 0 6px;}
+.zappoppop-trig-field label{font-size:10px;color:#64748b;display:block;text-transform:uppercase;margin-bottom:3px;}
+.zappoppop-trig-field select{background:#1e293b;border:1px solid #334155;color:#f8fafc;padding:4px 8px;border-radius:4px;font-size:12px;width:100%;}
+.zappoppop-trig-sub[hidden]{display:none;}
 .zappoppop-trig-hr{border:0;border-top:1px solid #e2e8f0;margin:10px 0;}
 .zappoppop-trig-dim{opacity:.7;font-weight:400;}
 .zappoppop-trig-note{opacity:.8;}

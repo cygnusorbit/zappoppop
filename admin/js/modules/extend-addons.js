@@ -49,12 +49,41 @@
             busy($b, true, t('installing', 'Installing…'));
             window.wp.updates.installPlugin({
                 slug: String($c.data('addon')),
-                success: function () {
-                    pill($c, t('inactive', 'Inactive'), 'is-warn');
-                    M.notice($notice, 'success', t('installed', 'Add-on installed. Reloading…'));
-                    window.setTimeout(function () { window.location.reload(); }, 700);
+                success: function () { /* ZAPPOPPOP_ADDON_FLOW_V2: install = plugin install + activate; its module installs itself on the next load */
+                    $b.text(t('activating', 'Activating…'));
+                    $.ajax({
+                        url: M.vars.ajax_url,
+                        type: 'POST',
+                        dataType: 'json',
+                        data: { action: 'zappoppop_addon_activate', nonce: M.vars.nonce, slug: String($c.data('addon')) }
+                    }).done(function (res) {
+                        if (!res || !res.success) { pill($c, t('inactive', 'Inactive'), 'is-warn'); fail($b, res && res.data && res.data.message ? res.data.message : ''); return; }
+                        pill($c, t('active', 'Active'), 'is-ok');
+                        M.notice($notice, 'success', t('installedActivated', 'Add-on installed and activated. Reloading…'));
+                        window.setTimeout(function () { window.location.reload(); }, 900);
+                    }).fail(function () { fail($b, ''); });
                 },
                 error: function (r) { fail($b, r && r.errorMessage ? r.errorMessage : ''); }
+            });
+        });
+
+        /* ZAPPOPPOP_ADDON_FLOW_V2: module Install / Restore (plugin active, module not installed) */
+        $wrap.on('click', 'button[data-zpp-mod-act="install"]', function () {
+            var $b = $(this);
+            var $c = card(this);
+            if ($b.data('zppBusy')) { return; }
+            $b.data('zppBusy', true).prop('disabled', true);
+            M.act('install', { slug: String($b.data('zppModSlug')), name: String($b.data('zppModName') || '') }, {
+                busy: function (on) { $c.toggleClass('is-busy', on); },
+                done: function (r) {
+                    if (!r.ok) {
+                        $b.data('zppBusy', false).prop('disabled', false);
+                        M.notice($notice, 'error', r.message || t('failed', 'Something went wrong. Please try again.'));
+                        return;
+                    }
+                    M.notice($notice, 'success', (r.data && r.data.message) ? r.data.message : t('moduleInstalled', 'Module installed. Reloading…'));
+                    window.setTimeout(function () { window.location.reload(); }, 900);
+                }
             });
         });
 

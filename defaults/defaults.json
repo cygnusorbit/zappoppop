@@ -4,7 +4,7 @@
             "sender_name": "ZapPopPop",
             "csv_separator": ",",
             "user_uploads": "delete",
-            "powered_by_badge": 1,
+            "powered_by_badge": 0,
             "powered_by_badge_nolink": 1,
             "test_mode": 0,
             "preload_popups": 0,
@@ -13,6 +13,8 @@
             "cache_busting": 1,
             "render_delay": 0,
             "default_embed_type": "inline",
+            "legacy_trigger_load": 1,
+            "legacy_trigger_load_delay": 0,
             "default_font": "inherit",
             "default_font_weight": "inherit",
             "default_font_size": 0,
@@ -30,34 +32,22 @@
             "modules": {
                 "acc-01-canvas-styling": 1,
                 "acc-animation": 1,
-                "acc-display-triggers": 1,
                 "acc-side-tabs": 1,
-                "acc-autoresponder": 1,
-                "acc-security": 1,
-                "acc-targeting": 1,
-                "acc-popup-overlay": 1,
-                "acc-double-optin": 1,
-                "acc-notifications": 1,
-                "acc-success-celebration": 1,
-                "acc-popup-positions": 1,
-                "acc-targeting-triggers": 1,
-                "acc-woo-cart": 1
+                "acc-popup-overlay": 0,
+                "acc-double-optin": 0,
+                "acc-popup-positions": 0,
+                "acc-targeting-triggers": 0,
+                "acc-woo-cart": 0
             },
             "module_order": [
                 "acc-01-canvas-styling",
-                "acc-display-triggers",
-                "acc-notifications",
                 "acc-animation",
-                "acc-popup-overlay",
-                "acc-woo-cart",
                 "acc-side-tabs",
-                "acc-autoresponder",
-                "acc-security",
-                "acc-targeting",
+                "acc-popup-overlay",
                 "acc-double-optin",
-                "acc-success-celebration",
                 "acc-popup-positions",
-                "acc-targeting-triggers"
+                "acc-targeting-triggers",
+                "acc-woo-cart"
             ],
             "builder_alignment_tool": 1,
             "builder_viewport_toggle": 0,
@@ -67,6 +57,7 @@
             "builder_click_canvas_settings": 0,
             "builder_click_element_settings": 0,
             "builder_hide_field_labels": 1,
+            "builder_auto_thumbnail": 1,
             "builder_guide": 1,
             "builder_guide_steps_on": 1,
             "builder_guide_steps": [
@@ -398,15 +389,20 @@
                     "hidden": 0,
                     "order": 13
                 },
-                "zappoppop-settings": {
+                "zappoppop-ai": {
                     "label": "",
                     "hidden": 0,
                     "order": 14
                 },
-                "zappoppop-license": {
+                "zappoppop-settings": {
                     "label": "",
                     "hidden": 0,
                     "order": 15
+                },
+                "zappoppop-license": {
+                    "label": "",
+                    "hidden": 0,
+                    "order": 16
                 }
             },
             "clean_on_uninstall": 0,
@@ -447,7 +443,7 @@
             "geoip_service": "none",
             "geoip_api_service": "none"
         },
-        "saved": 1795460313
+        "saved": 1796265843
     },
     "theme": {
         "data": {
@@ -640,7 +636,7 @@
                 ]
             }
         },
-        "saved": 1794390441
+        "saved": 1796048812
     },
     "layers": {
         "data": {
@@ -2153,8 +2149,62 @@
                     "filters": [],
                     "validators": []
                 }
+            },
+            "wheel": {
+                "basic": {
+                    "shapeFill": "transparent",
+                    "content": "",
+                    "goto_canvas": 2,
+                    "slices": "FREE GIFT, 10% OFF, 20% OFF, FREE SHIP, 30% OFF, MYSTERY",
+                    "wheelColors": "",
+                    "btnText": "SPIN",
+                    "wheelDuration": "4",
+                    "winMsg": "Congratulations! You won {prize}!",
+                    "wheelTextColor": "#ffffff",
+                    "wheelPointerColor": "#111827",
+                    "wheelBtnBg": "#ffffff",
+                    "wheelBtnColor": "#111827",
+                    "wheelOnce": true,
+                    "animation": "none",
+                    "animIn": "none",
+                    "animStart": "after",
+                    "animDuration": 1000,
+                    "animDelay": 0,
+                    "left": 60,
+                    "top": 80,
+                    "width": 300,
+                    "height": 300,
+                    "w": 300,
+                    "h": 300
+                },
+                "style": {
+                    "textAlign": "left",
+                    "opacity": 1,
+                    "bgColor": "transparent",
+                    "fontWeight": "400",
+                    "fontSize": 14,
+                    "lineHeight": 1.4,
+                    "letterSpacing": 0,
+                    "borderRadius": 0
+                },
+                "logic": {
+                    "logicEnabled": false,
+                    "logicAction": "show",
+                    "logicMatch": "all",
+                    "logicRules": [],
+                    "goto_canvas": 2,
+                    "goto_screen": 2
+                },
+                "advanced": {
+                    "inputMask": "",
+                    "errorMessage": "",
+                    "validatorEqual": "",
+                    "validatorList": "",
+                    "filters": [],
+                    "validators": []
+                }
             }
         },
-        "saved": 1795923593
+        "saved": 1796265843
     }
 }

@@ -136,9 +136,15 @@
             if ($returnTo && $returnTo.length) { $returnTo.trigger('focus'); }
         }
 
+        /* ZAPPOPPOP_CAT_DEFAULTS */
+        function syncDefaultBtns() {
+            $('#zpp-cat-def-clear').prop('disabled', !M.vars.cat_has_default);
+        }
+
         function openModal() {
             $returnTo = $(document.activeElement);
             fill();
+            syncDefaultBtns();
             say('', '');
             $new.val('');
             $modal.prop('hidden', false);
@@ -172,6 +178,46 @@
                 M.notice($('#zpp-ext-notice').length ? $('#zpp-ext-notice') : $('#zpp-mod-notice'), 'success', r.data.message || M.t('cat_saved'));
             });
         }
+
+        $('#zpp-cat-def-save').on('click', function () {
+            if (busy) { return; }
+            var rows = check();
+            if (!rows) { return; }
+            busy = true;
+            M.post('cats_default_save', { cats: JSON.stringify(rows) }, function (r) {
+                busy = false;
+                if (!r.ok) { say('error', r.message); return; }
+                M.vars.categories = r.data.categories || M.vars.categories;
+                M.vars.cat_has_default = true;
+                fill();
+                syncDefaultBtns();
+                say('success', r.data.message || M.t('cat_default_saved'));
+                $(document).trigger('zappoppop:module-cats-saved', [M.vars.categories]);
+            });
+        });
+
+        $('#zpp-cat-def-clear').on('click', function () {
+            if (busy || !M.vars.cat_has_default) { return; }
+            busy = true;
+            M.post('cats_default_clear', {}, function (r) {
+                busy = false;
+                if (!r.ok) { say('error', r.message); return; }
+                M.vars.cat_has_default = false;
+                syncDefaultBtns();
+                say('success', r.data.message || M.t('cat_default_cleared'));
+            });
+        });
+
+        $('#zpp-cat-def-reset').on('click', function () {
+            if (busy) { return; }
+            if (!window.confirm(M.t('cat_reset_confirm'))) { return; }
+            busy = true;
+            M.post('cats_reset', {}, function (r) {
+                busy = false;
+                if (!r.ok) { say('error', r.message); return; }
+                window.location.reload(); /* module cards carry their category: reload to re-read every assignment */
+            });
+        });
 
         $open.on('click', openModal);
         $('#zpp-cat-close, #zpp-cat-cancel').on('click', close);

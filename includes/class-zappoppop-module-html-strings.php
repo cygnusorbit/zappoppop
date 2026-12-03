@@ -19,6 +19,7 @@ class ZapPopPop_Module_Html_Strings {
             'After a successful form submission the notification, welcome, thank-you or any other email can be sent. You can customize these emails and use conditional logic.' => __('After a successful form submission the notification, welcome, thank-you or any other email can be sent. You can customize these emails and use conditional logic.', 'zappoppop'),
             'Appear Continuously Every X Hours' => __('Appear Continuously Every X Hours', 'zappoppop'),
             'Delay (seconds)' => __('Delay (seconds)', 'zappoppop'),
+            'No display trigger is on. The popup stays hidden until a button, link or the JS API opens it, unless another trigger module opens it.' => __('No display trigger is on. The popup stays hidden until a button, link or the JS API opens it, unless another trigger module opens it.', 'zappoppop'),
             'On Exit Intent' => __('On Exit Intent', 'zappoppop'),
             'On Page Load' => __('On Page Load', 'zappoppop'),
             'On Scroll Depth (%)' => __('On Scroll Depth (%)', 'zappoppop'),
