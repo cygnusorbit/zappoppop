@@ -296,48 +296,6 @@
         });
         $search.on('keydown', function (e) { if (e.which === 13) { e.preventDefault(); } });
 
-        /* ZAPPOPPOP_ADDON_FLOW_V2: Uninstall on an add-on module = uninstall module + deactivate and delete the add-on plugin */
-        function removeAddon(m, $c) {
-            function send(removeData, force) {
-                $c.addClass('is-busy');
-                $.ajax({
-                    url: M.vars.ajax_url,
-                    type: 'POST',
-                    dataType: 'json',
-                    data: { action: 'zappoppop_addon_remove', nonce: M.vars.nonce, slug: String(m.addon), force: force ? 1 : 0, remove_data: removeData ? 1 : 0 }
-                }).done(function (res) {
-                    if (res && res.success) {
-                        M.notice($notice, 'success', M.t('rm_addon_done'));
-                        window.setTimeout(function () { window.location.reload(); }, 900);
-                        return;
-                    }
-                    $c.removeClass('is-busy');
-                    var d = (res && res.data) || {};
-                    if (d.code === 'in_use' && !force) {
-                        M.dialog({
-                            title: M.t('in_use_title'),
-                            message: (d.message || '') + ' ' + M.t('in_use_msg'),
-                            confirm: M.t('continue_anyway'),
-                            danger: true,
-                            onConfirm: function () { send(removeData, true); }
-                        });
-                        return;
-                    }
-                    M.notice($notice, 'error', d.message || M.t('error_generic'));
-                }).fail(function () {
-                    $c.removeClass('is-busy');
-                    M.notice($notice, 'error', M.t('error_generic'));
-                });
-            }
-            M.dialog({
-                title: M.t('rm_addon_title'),
-                message: M.fmt(M.t('rm_addon_msg'), m.name || m.slug),
-                checkbox: M.t('remove_data'),
-                confirm: M.t('uninstall'),
-                danger: true,
-                onConfirm: function (removeData) { send(removeData, false); }
-            });
-        }
 
         /* card actions */
         $grid.on('click', '[data-act]', function () {
@@ -346,7 +304,6 @@
             if (i === -1) { return; }
             var m = items[i];
             var action = String($(this).data('act'));
-            if (action === 'uninstall' && m.via_addon && m.addon) { removeAddon(m, $c); return; }
             M.act(action, m, {
                 busy: function (on) { $c.toggleClass('is-busy', on); },
                 done: function (r) {

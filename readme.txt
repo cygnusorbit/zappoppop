@@ -6,7 +6,7 @@ Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.18
-License: GPLv2 or later
+License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 A flexible, modular real-time responsive popup and form builder for WordPress.
@@ -52,7 +52,7 @@ Only in `wp-content/uploads/` (resolved with `wp_upload_dir()`): imported templa
 Extension modules ship with ZapPopPop or with companion plugins. Open ZapPopPop > Modules and click Install on a module to turn it on. ZapPopPop does not accept uploaded JavaScript, CSS, HTML or PHP files: a module only runs code that is part of a plugin you installed through WordPress.
 
 = What are add-ons? =
-Add-ons are separate plugins listed under ZapPopPop > Modules > Add-ons. The Install button runs WordPress's own plugin installer (the same one as Plugins > Add New) and Activate uses WordPress's normal plugin activation, so WordPress itself downloads, verifies and updates the add-on. ZapPopPop does not download or run anything on its own and sends no data to any server for this.
+Add-ons are separate plugins listed under ZapPopPop > Modules > Add-ons. The Install button runs WordPress's own plugin installer (the same one as Plugins > Add New) and Activate, Deactivate and Delete are WordPress's own Plugins screen, so WordPress itself downloads, verifies, activates and updates the add-on. ZapPopPop never activates, deactivates or deletes another plugin. ZapPopPop does not download or run anything on its own and sends no data to any server for this.
 
 = Is there a Pro version? =
 ZapPopPop is complete and fully functional on its own. Every feature in this plugin works without a license, with no trial period, usage limits or locked options.
@@ -78,6 +78,7 @@ ZapPopPop makes no outgoing request on its own and loads no scripts from a CDN. 
 == Changelog ==
 
 = 1.0.18 =
+* Tweak: The Extend page installs an add-on through WordPress's own installer and leaves Activate, Deactivate and Delete to the Plugins screen.
 * New: Show On in Display Triggers lets a popup run on the entire site or only on the pages and posts you pick.
 * New: Default Display Location under Settings > Performance sets where popups show when a popup has no choice of its own. It starts as Entire Site.
 * Tweak: Color pickers in the Popup Settings drawer, including the ones added by Pro modules, all use the same square picker with opacity.

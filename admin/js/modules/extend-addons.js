@@ -1,7 +1,7 @@
 /**
- * ZapPopPop Extend page: install and activate add-ons without leaving the page. ZAPPOPPOP_ADDONS_INPLACE
+ * ZapPopPop Extend page: install add-ons without leaving the page. ZAPPOPPOP_ADDONS_INPLACE
  * Install = WordPress's own installer (wp.updates.installPlugin, the same code as Plugins > Add New).
- * Activate = zappoppop_addon_activate (only plugins listed in the add-on catalog).
+ * Activate / Deactivate are plain WordPress links to the Plugins screen: ZapPopPop never activates, deactivates or deletes another plugin.
  * Progressive enhancement: if anything is missing or fails, the button's normal WordPress link still works.
  * ES5 only (Chrome, Safari, Firefox, Edge).
  */
@@ -49,19 +49,10 @@
             busy($b, true, t('installing', 'Installing…'));
             window.wp.updates.installPlugin({
                 slug: String($c.data('addon')),
-                success: function () { /* ZAPPOPPOP_ADDON_FLOW_V2: install = plugin install + activate; its module installs itself on the next load */
-                    $b.text(t('activating', 'Activating…'));
-                    $.ajax({
-                        url: M.vars.ajax_url,
-                        type: 'POST',
-                        dataType: 'json',
-                        data: { action: 'zappoppop_addon_activate', nonce: M.vars.nonce, slug: String($c.data('addon')) }
-                    }).done(function (res) {
-                        if (!res || !res.success) { pill($c, t('inactive', 'Inactive'), 'is-warn'); fail($b, res && res.data && res.data.message ? res.data.message : ''); return; }
-                        pill($c, t('active', 'Active'), 'is-ok');
-                        M.notice($notice, 'success', t('installedActivated', 'Add-on installed and activated. Reloading…'));
-                        window.setTimeout(function () { window.location.reload(); }, 900);
-                    }).fail(function () { fail($b, ''); });
+                success: function () { /* installed only: after the reload the card shows WordPress's own Activate link */
+                    pill($c, t('inactive', 'Inactive'), 'is-warn');
+                    M.notice($notice, 'success', t('installed', 'Add-on installed. Click Activate to turn it on.'));
+                    window.setTimeout(function () { window.location.reload(); }, 900);
                 },
                 error: function (r) { fail($b, r && r.errorMessage ? r.errorMessage : ''); }
             });
@@ -87,52 +78,5 @@
             });
         });
 
-        $wrap.on('click', 'a[data-zpp-act="activate"]', function (e) {
-            var $b = $(this);
-            e.preventDefault();
-            if ($b.data('zppBusy')) { return; }
-            var $c = card(this);
-            busy($b, true, t('activating', 'Activating…'));
-            $.ajax({
-                url: M.vars.ajax_url,
-                type: 'POST',
-                dataType: 'json',
-                data: { action: 'zappoppop_addon_activate', nonce: M.vars.nonce, slug: String($c.data('addon')) }
-            }).done(function (res) {
-                if (!res || !res.success) { fail($b, res && res.data && res.data.message ? res.data.message : ''); return; }
-                pill($c, t('active', 'Active'), 'is-ok');
-                $c.find('.zpp-ext-item-actions').remove();
-                M.notice($notice, 'success', t('activated', 'Add-on activated. Reloading to load its modules…'));
-                window.setTimeout(function () { window.location.reload(); }, 900);
-            }).fail(function () { fail($b, ''); });
-        });
-
-        $wrap.on('click', 'a.zpp-ext-switch', function (e) {
-            var $s = $(this);
-            var $c = card(this);
-            var on = $s.hasClass('is-on');
-            e.preventDefault();
-            if ($s.data('zppBusy')) { return; }
-            $s.data('zppBusy', true);
-            $c.addClass('is-busy');
-            function stop(message) {
-                $s.data('zppBusy', false);
-                $c.removeClass('is-busy');
-                M.notice($notice, 'error', message || t('failed', 'Something went wrong. Please try again.'), { href: $s.attr('href'), text: t('native', 'Use the WordPress Plugins screen') });
-            }
-            $.ajax({
-                url: M.vars.ajax_url,
-                type: 'POST',
-                dataType: 'json',
-                data: { action: on ? 'zappoppop_addon_deactivate' : 'zappoppop_addon_activate', nonce: M.vars.nonce, slug: String($c.data('addon')) }
-            }).done(function (res) {
-                if (!res || !res.success) { stop(res && res.data && res.data.message ? res.data.message : ''); return; }
-                $s.toggleClass('is-on', !on).attr('aria-checked', on ? 'false' : 'true');
-                $c.find('.zpp-ext-switch-label').text(on ? t('deactivatedLabel', 'Deactivated') : t('activatedLabel', 'Activated'));
-                pill($c, on ? t('inactive', 'Inactive') : t('active', 'Active'), on ? 'is-warn' : 'is-ok');
-                M.notice($notice, 'success', on ? t('deactivated', 'Add-on deactivated. Reloading…') : t('activated', 'Add-on activated. Reloading to load its modules…'));
-                window.setTimeout(function () { window.location.reload(); }, 900);
-            }).fail(function () { stop(''); });
-        });
     });
 })(jQuery);

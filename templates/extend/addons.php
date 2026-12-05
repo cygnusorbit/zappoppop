@@ -115,7 +115,7 @@ if (!$zappoppop_addons) {
             </div>
         <?php endforeach; ?>
         <?php if (!$zappoppop_shown) : ?>
-            <p class="zpp-ext-help"><?php esc_html_e('All add-ons are installed. To remove one, uninstall its module in the Modules list above.', 'zappoppop'); ?></p>
+            <p class="zpp-ext-help"><?php esc_html_e('All add-ons are installed. To deactivate or delete an add-on, use Plugins > Installed Plugins.', 'zappoppop'); ?></p>
         <?php endif; ?>
     </div>
 </section>

@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
  * standard WordPress links to install (update.php?action=install-plugin) or activate (plugins.php?action=activate) them.
  * The list comes from defaults/addons.json and the zappoppop_addon_catalog filter. Nothing is fetched from a remote server.
  *
- * ZAPPOPPOP_ADDONS_INPLACE: the Extend page installs through wp.updates and activates through ZapPopPop_Ajax_Addons.
+ * ZAPPOPPOP_ADDONS_INPLACE: the Extend page installs through wp.updates; Activate / Deactivate / Delete are WordPress's own Plugins screen links.
  *
  * Entry fields: slug, file (plugin-folder/main-file.php), name, description, kind (wporg | link), url (https, kind link only),
  * icon (dashicons-*), badge (up to 12 characters), version (optional, latest available version, digits and dots only).

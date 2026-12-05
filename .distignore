@@ -30,3 +30,13 @@ __pycache__
 *.rej
 *~
 *.swp
+# WordPress.org rejects archives inside a plugin (e.g. library-presets/*-template.zip export copies)
+*.zip
+# Extensions the WordPress.org upload checker refuses (zip is listed above)
+*.phar
+*.sh
+*.gz
+*.tgz
+*.rar
+*.tar
+*.7z
