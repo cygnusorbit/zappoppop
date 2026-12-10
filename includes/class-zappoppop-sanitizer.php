@@ -66,6 +66,17 @@ class ZapPopPop_Sanitizer {
         return is_string($value) ? $value : '';
     }
 
+    /** ZAPPOPPOP_P47: posted free text (valid UTF-8, no control characters, size-capped). The caller parses and validates it. */
+    public static function post_text($key, $source = 'POST', $max = 262144) {
+        $text = self::request_text($key, $source);
+        if ($text === '' || strlen($text) > (int) $max) {
+            return '';
+        }
+        $text = wp_check_invalid_utf8($text);
+        $text = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $text);
+        return is_string($text) ? $text : '';
+    }
+
     /**
      * Text of a posted JSON field: valid UTF-8, no control characters, size-capped and syntactically valid JSON.
      * Returns '' when the field is missing or invalid. Use request_json() when the decoded value is needed.
@@ -352,7 +363,7 @@ class ZapPopPop_Sanitizer {
             return null;
         }
         if (!$raw && $key !== '' && $depth > 0 && (is_array($node) || is_object($node)) && in_array($key, self::module_keys(), true)) {
-            $raw = true; // keep markup intact; keys are still cleaned below
+            $raw = ($key === 'overlay') ? 'markup' : true; /* ZAPPOPPOP_P47: core's own overlay subtree still gets its markup filtered; keys added by extensions sanitise themselves */
         }
         if ($depth > 0 && $key === 'htmlAttrs' && (is_array($node) || is_object($node))) { /* ZPP_HTML_ATTRS: Attributes rows are structured data, only allow-listed name / value pairs survive */
             return ZapPopPop_Html_Attrs::clean_list(is_object($node) ? array_values(get_object_vars($node)) : $node);
@@ -398,6 +409,9 @@ class ZapPopPop_Sanitizer {
         if (is_string($node)) {
             if ($raw) {
                 $node = str_replace("\0", '', $node);
+                if ($raw === 'markup' && strpos($node, '<') !== false) {
+                    $node = wp_kses($node, self::allowed_html());
+                }
                 return preg_match('/^\s*(?:javascript|vbscript|livescript)\s*:/i', $node) ? '' : $node;
             }
             return self::clean_string($node, (string) $key);

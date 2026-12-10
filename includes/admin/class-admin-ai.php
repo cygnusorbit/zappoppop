@@ -325,15 +325,17 @@ class ZapPopPop_Admin_Ai {
     public function ajax_spec() {
         $this->guard();
         $mode = isset($_POST['mode']) ? sanitize_key(wp_unslash($_POST['mode'])) : 'validate';
-        $raw  = isset($_POST['spec']) ? wp_unslash($_POST['spec']) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded as JSON, then every value is whitelisted by ZapPopPop_Ai_Spec
+        $raw  = ZapPopPop_Sanitizer::post_text('spec'); /* ZAPPOPPOP_P47 */
         if (!is_string($raw) || $raw === '') {
             wp_send_json_error(array('message' => __('Paste the AI spec first.', 'zappoppop')));
         }
         $r = ZapPopPop_Ai_Spec::create_draft($raw, $mode !== 'create');
+        $zappoppop_errs  = array_map('sanitize_text_field', array_map('strval', (array) $r['errors']));
+        $zappoppop_warns = array_map('sanitize_text_field', array_map('strval', (array) $r['warnings']));
         if (!$r['ok']) {
-            wp_send_json_error(array('message' => implode(' ', array_map('wp_strip_all_tags', $r['errors'])), 'errors' => $r['errors'], 'warnings' => $r['warnings']));
+            wp_send_json_error(array('message' => implode(' ', $zappoppop_errs), 'errors' => $zappoppop_errs, 'warnings' => $zappoppop_warns));
         }
-        wp_send_json_success(array('warnings' => $r['warnings'], 'uid' => $r['uid'], 'edit_url' => $r['edit_url']));
+        wp_send_json_success(array('warnings' => $zappoppop_warns, 'uid' => $r['uid'], 'edit_url' => esc_url_raw((string) $r['edit_url'])));
     }
 
     /* ZPP_AI_PROV_AJAX: save platform, model, custom URL and (optionally) the API key. The key is encrypted and never returned. */

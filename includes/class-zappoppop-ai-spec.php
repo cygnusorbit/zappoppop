@@ -147,7 +147,7 @@ class ZapPopPop_Ai_Spec {
     protected static function build_layer($l, $n, $W, $H, &$warn) {
         $type = isset($l['type']) ? strtolower((string) $l['type']) : '';
         if (!in_array($type, self::layer_types(), true)) {
-            $warn[] = sprintf('Layer %d: unknown type "%s" was skipped.', $n, is_scalar($type) ? $type : '?');
+            $warn[] = sprintf('Layer %d: unknown type "%s" was skipped.', $n, self::msg_text($type)); /* ZAPPOPPOP_P47 */
             return null;
         }
         $fonts = self::fonts();
@@ -369,8 +369,15 @@ class ZapPopPop_Ai_Spec {
      *
      * @return array {ok, errors[], warnings[], uid, edit_url}
      */
+    /** ZAPPOPPOP_P47: text quoted from a pasted spec inside a message: plain text, short. */
+    protected static function msg_text($v) {
+        return is_scalar($v) ? mb_substr(sanitize_text_field((string) $v), 0, 40) : '?';
+    }
+
     public static function create_draft($spec, $dry_run = false) {
         $c = self::compile($spec);
+        $c['warnings'] = array_map('sanitize_text_field', array_map('strval', (array) $c['warnings']));
+        $c['errors']   = array_map('sanitize_text_field', array_map('strval', (array) $c['errors']));
         if (!$c['ok']) { return array('ok' => false, 'errors' => $c['errors'], 'warnings' => $c['warnings'], 'uid' => '', 'edit_url' => ''); }
         if ($dry_run) { return array('ok' => true, 'errors' => array(), 'warnings' => $c['warnings'], 'uid' => '', 'edit_url' => ''); }
         global $wpdb;

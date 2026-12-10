@@ -82,6 +82,7 @@ ZapPopPop makes no outgoing request on its own and loads no scripts from a CDN. 
 * Tweak: The Extend page installs an add-on through WordPress's own installer and leaves Activate, Deactivate and Delete to the Plugins screen.
 * Tweak: The readme licence line matches the plugin header (GPL-2.0-or-later).
 * Tweak: The WordPress.org package no longer contains archive or script files.
+* Tweak: Text quoted from a pasted AI spec in warnings is cleaned, and markup inside the popup overlay settings is filtered when a preview is staged.
 
 = 1.0.18 =
 * New: Show On in Display Triggers lets a popup run on the entire site or only on the pages and posts you pick.
