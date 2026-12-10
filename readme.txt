@@ -5,7 +5,7 @@ Tags: popup, modal, popup builder, optin, lead generation
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.18
+Stable tag: 1.0.19
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,8 +77,13 @@ ZapPopPop makes no outgoing request on its own and loads no scripts from a CDN. 
 
 == Changelog ==
 
-= 1.0.18 =
+= 1.0.19 =
+* Fix: With Anonymise IP Addresses on, the new-lead notification email now shows the anonymised IP too, not only the stored copy.
 * Tweak: The Extend page installs an add-on through WordPress's own installer and leaves Activate, Deactivate and Delete to the Plugins screen.
+* Tweak: The readme licence line matches the plugin header (GPL-2.0-or-later).
+* Tweak: The WordPress.org package no longer contains archive or script files.
+
+= 1.0.18 =
 * New: Show On in Display Triggers lets a popup run on the entire site or only on the pages and posts you pick.
 * New: Default Display Location under Settings > Performance sets where popups show when a popup has no choice of its own. It starts as Entire Site.
 * Tweak: Color pickers in the Popup Settings drawer, including the ones added by Pro modules, all use the same square picker with opacity.
