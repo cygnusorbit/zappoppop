@@ -194,7 +194,7 @@ class ZapPopPop_Ajax_Frontend {
                 $msg .= '<tr>';$msg .= '<td style="padding:10px 14px;border-bottom:1px solid #f1f5f9;font-weight:600;color:#334155;width:35%;">' . esc_html(isset($zappoppop_lead_labels[$field_label]) ? $zappoppop_lead_labels[$field_label] : ucwords(str_replace(['_', '-'], ' ', $field_label))) . '</td>';$msg .= '<td style="padding:10px 14px;border-bottom:1px solid #f1f5f9;color:#64748b;">' . esc_html(is_array($field_val) ? implode(', ', $field_val) : $field_val) . '</td>';$msg .= '</tr>';
             }
 
-            if (empty($zappoppop_sp_mail_skip)) { $msg .= '<tr><td style="padding:10px 14px;font-weight:600;color:#334155;">' . esc_html__('IP Address', 'zappoppop') . '</td><td style="padding:10px 14px;color:#64748b;">' . esc_html($ip) . '</td></tr>'; }$msg .= '</table></div>';
+            if (empty($zappoppop_sp_mail_skip)) { $msg .= '<tr><td style="padding:10px 14px;font-weight:600;color:#334155;">' . esc_html__('IP Address', 'zappoppop') . '</td><td style="padding:10px 14px;color:#64748b;">' . esc_html(isset($clean_fields['_ip']) && is_string($clean_fields['_ip']) ? $clean_fields['_ip'] : ZapPopPop_Tracking::anonymize_ip($ip)) . '</td></tr>'; } /* ZAPPOPPOP_MAIL_IP_ANON */$msg .= '</table></div>';
 
             wp_mail($admin_notification_email,$subject, $msg,$headers);
         }
