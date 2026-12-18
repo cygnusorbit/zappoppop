@@ -5,7 +5,7 @@ Tags: popup, modal, popup builder, optin, lead generation
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.20
+Stable tag: 1.0.21
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,7 +77,7 @@ ZapPopPop makes no outgoing request on its own and loads no scripts from a CDN. 
 
 == Changelog ==
 
-= 1.0.20 =
+= 1.0.21 =
 * New: Divider element for the builder, with line style, thickness, colour, width and spacing options.
 * New: A file chosen in an Upload field now shows a preview (image thumbnail or file-type tile) and is saved with the lead.
 * New: Uploaded images show as thumbnails in the lead details window, and clicking one opens it full size.

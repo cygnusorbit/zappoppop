@@ -78,7 +78,7 @@
 
     function setHidden(target, hide) {
         var was = target.getAttribute('data-logic-hidden') === '1';
-        if (hide === was) { return; }
+        if (hide === was && !hide) { return; } /* ZAPPOPPOP_LOGIC_PREHIDE: a layer printed hidden by PHP still gets its controls disabled */
         var ctrls = target.querySelectorAll('input, select, textarea');
         var i;
         if (hide) {

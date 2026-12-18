@@ -363,6 +363,7 @@ class ZapPopPop_Front_Renderer {
         $attrs = '';
         $id = isset($el['id']) ? $norm($el['id']) : '';
         if ($id !== '') { $attrs .= ' data-layer-id="' . esc_attr($id) . '"'; }
+        $zpp_prehide = false; /* ZAPPOPPOP_LOGIC_PREHIDE */
         $on = !empty($el['logicEnabled']) && $el['logicEnabled'] !== 'false' && $el['logicEnabled'] !== '0';
         if ($on && !empty($el['logicRules']) && is_array($el['logicRules'])) {
             $rules = array();
@@ -378,11 +379,20 @@ class ZapPopPop_Front_Renderer {
                 $action = (isset($el['logicAction']) && $el['logicAction'] === 'hide') ? 'hide' : 'show';
                 $match  = (isset($el['logicMatch']) && $el['logicMatch'] === 'any') ? 'any' : 'all';
                 $attrs .= ' data-logic-enabled="1" data-logic-action="' . $action . '" data-logic-match="' . $match . '" data-logic-rules="' . esc_attr(wp_json_encode($rules)) . '"';
+                $zpp_prehide = ($action === 'show');
             }
         }
         if ($attrs === '') { return $html; }
-        return preg_replace_callback('/<div\b(?=[^>]*\bzappoppop-layer-item\b)([^>]*)>/', function ($m) use ($attrs) {
-            return '<div' . $m[1] . $attrs . '>';
+        return preg_replace_callback('/<div\b(?=[^>]*\bzappoppop-layer-item\b)([^>]*)>/', function ($m) use ($attrs, $zpp_prehide) {
+            $inner = $m[1];
+            $extra = '';
+            if ($zpp_prehide) { /* start hidden: no flash before the logic script runs */
+                $n = 0;
+                $inner = preg_replace('/\sstyle="/', ' style="display:none!important;', $inner, 1, $n);
+                if (!$n) { $extra .= ' style="display:none!important"'; }
+                $extra .= ' data-logic-hidden="1"';
+            }
+            return '<div' . $inner . $attrs . $extra . '>';
         }, $html, 1);
     }
 

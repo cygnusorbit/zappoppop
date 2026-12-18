@@ -41,6 +41,7 @@ class ZapPopPop_Module_Categories {
         'acc-aweber'                   => 'marketing',
         'acc-mailpoet'                 => 'marketing',
         'acc-fluentcrm'                => 'marketing',
+        'acc-googlesheets'             => 'marketing',
         'acc-woo-cart'                 => 'ecommerce',
         'acc-notifications'            => 'security',
         'acc-security'                 => 'security',
