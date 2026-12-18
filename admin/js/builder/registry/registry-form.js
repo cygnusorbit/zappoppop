@@ -213,8 +213,10 @@
             var uMax  = parseInt(el.maxFileSize, 10) || 5;
             var uAl   = el.textAlign || 'center';
             var uJ    = uAl === 'left' ? 'flex-start' : (uAl === 'right' ? 'flex-end' : 'center');
-            innerHtml = '<div style="position:relative;width:100%;height:100%;border:1.5px dashed #94a3b8;border-radius:0px;background:#f8fafc;display:flex;align-items:center;justify-content:' + uJ + ';gap:8px;padding:6px ' + padR + 'px 6px ' + padL + 'px;box-sizing:border-box;pointer-events:none;">' +
-                leftIconHtml +
+            var uStack = (uAl === 'center' && (parseInt(el.height, 10) || 0) >= 72 && !!iLeft); /* ZPP_UPLOAD_STACK */
+            var uLeftIcon = uStack ? formatIconTag(iLeft, 'font-size:26px;line-height:1;') : leftIconHtml;
+            innerHtml = '<div style="position:relative;width:100%;height:100%;border:1.5px dashed #94a3b8;border-radius:0px;background:#f8fafc;display:flex;align-items:center;justify-content:' + uJ + ';' + (uStack ? 'flex-direction:column;gap:4px;padding:8px 12px;' : 'gap:8px;padding:6px ' + padR + 'px 6px ' + padL + 'px;') + 'box-sizing:border-box;pointer-events:none;">' +
+                uLeftIcon +
                 '<div style="display:flex;flex-direction:column;line-height:1.2;min-width:0;text-align:' + uAl + ';">' +
                     '<span style="font-size:11px;font-weight:600;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + $('<div>').text(uPh).html() + reqStar + '</span>' +
                     '<span style="font-size:9px;color:#64748b;">' + $('<div>').text(uExts).html() + ' (Max ' + uMax + 'MB)</span>' +

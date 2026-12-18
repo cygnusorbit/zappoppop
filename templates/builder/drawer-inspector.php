@@ -150,7 +150,7 @@ if (!defined('ABSPATH')) exit;
             </div>
 <div id="zappoppop-element-specific-settings">
                 <?php
-                foreach (array('elem-01-shape.php', 'elem-02-image.php', 'elem-03-video.php', 'elem-04-label.php', 'elem-05-html.php', 'elem-06-close.php', 'elem-07-icon.php', 'elem-09-button.php', 'elem-10-text.php', 'elem-11-email.php', 'elem-12-number.php', 'elem-13-phone.php', 'elem-14-textarea.php', 'elem-15-select.php', 'elem-16-checkbox.php', 'elem-16b-checkboxgroup.php', 'elem-17-radio.php', 'elem-18-multiselect.php', 'elem-21-date.php', 'elem-22-time.php', 'elem-23-upload.php', 'elem-24-password.php', 'elem-26-submit.php') as $zappoppop_mod) {
+                foreach (array('elem-01-shape.php', 'elem-02-image.php', 'elem-03-video.php', 'elem-04-label.php', 'elem-05-html.php', 'elem-06-close.php', 'elem-07-icon.php', 'elem-08b-divider.php', 'elem-09-button.php', 'elem-10-text.php', 'elem-11-email.php', 'elem-12-number.php', 'elem-13-phone.php', 'elem-14-textarea.php', 'elem-15-select.php', 'elem-16-checkbox.php', 'elem-16b-checkboxgroup.php', 'elem-17-radio.php', 'elem-18-multiselect.php', 'elem-21-date.php', 'elem-22-time.php', 'elem-23-upload.php', 'elem-24-password.php', 'elem-26-submit.php') as $zappoppop_mod) {
                     $zappoppop_mod_file = __DIR__ . '/elements/' . $zappoppop_mod;
                     if (file_exists($zappoppop_mod_file)) {
                         include $zappoppop_mod_file;
@@ -269,48 +269,7 @@ if (!defined('ABSPATH')) exit;
 
                 <!-- CUSTOM HTML -->
 
-                <!-- DIVIDER ELEMENT -->
-                <div class="element-panel" id="panel-elem-divider" style="display:none;">
-                    <div style="font-size:11px;font-weight:800;color:#38bdf8;text-transform:uppercase;margin-bottom:8px;border-bottom:1px solid #334155;padding-bottom:4px;"><?php esc_html_e('Divider Settings', 'zappoppop'); ?></div>
-                    
-                    <div style="margin-bottom:10px;">
-                        <label for="prop-divider-style" style="display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;"><?php esc_html_e('Divider Type', 'zappoppop'); ?></label>
-                        <select id="prop-divider-style" class="widefat zappoppop-input" style="width:100%;height:32px;background:var(--zpp-builder-field-bg,#0f172a) !important;border:1px solid var(--zpp-builder-field-border,#334155) !important;color:var(--zpp-builder-field-text,#f8fafc) !important;font-size:12px;border-radius:4px;padding:4px 8px;">
-                            <option value="solid" selected><?php esc_html_e('Solid Line', 'zappoppop'); ?></option>
-                            <option value="dashed"><?php esc_html_e('Dashed Line', 'zappoppop'); ?></option>
-                            <option value="dotted"><?php esc_html_e('Dotted Line', 'zappoppop'); ?></option>
-                            <option value="double"><?php esc_html_e('Double Line', 'zappoppop'); ?></option>
-                            <option value="groove"><?php esc_html_e('Groove Line', 'zappoppop'); ?></option>
-                            <option value="ridge"><?php esc_html_e('Ridge Line', 'zappoppop'); ?></option>
-                        </select>
-                    </div>
-
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-                        <div>
-                            <label for="prop-divider-weight" style="display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;"><?php esc_html_e('Thickness (px)', 'zappoppop'); ?></label>
-                            <input type="number" id="prop-divider-weight" class="widefat zappoppop-input" min="1" max="30" value="2" style="width:100%;height:32px;background:var(--zpp-builder-field-bg,#0f172a) !important;border:1px solid var(--zpp-builder-field-border,#334155) !important;color:var(--zpp-builder-field-text,#f8fafc) !important;font-size:12px;border-radius:4px;padding:4px 8px;">
-                        </div>
-                        <div>
-                            <label for="prop-divider-color" style="display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;"><?php esc_html_e('Line Color', 'zappoppop'); ?></label>
-                            <input type="color" data-zpp-alpha="compact" id="prop-divider-color" class="widefat zappoppop-input" value="#94a3b8" style="width:100%;height:32px;background:var(--zpp-builder-field-bg,#0f172a) !important;border:1px solid var(--zpp-builder-field-border,#334155) !important;border-radius:4px;padding:2px;cursor:pointer;">
-                        </div>
-                    </div>
-
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-                        <div>
-                            <label for="prop-divider-width-pct" style="display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;"><?php esc_html_e('Width (%)', 'zappoppop'); ?></label>
-                            <input type="number" id="prop-divider-width-pct" class="widefat zappoppop-input" min="10" max="100" step="5" value="100" style="width:100%;height:32px;background:var(--zpp-builder-field-bg,#0f172a) !important;border:1px solid var(--zpp-builder-field-border,#334155) !important;color:var(--zpp-builder-field-text,#f8fafc) !important;font-size:12px;border-radius:4px;padding:4px 8px;">
-                        </div>
-                        <div>
-                            <label for="prop-divider-align" style="display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;"><?php esc_html_e('Alignment', 'zappoppop'); ?></label>
-                            <select id="prop-divider-align" class="widefat zappoppop-input" style="width:100%;height:32px;background:var(--zpp-builder-field-bg,#0f172a) !important;border:1px solid var(--zpp-builder-field-border,#334155) !important;color:var(--zpp-builder-field-text,#f8fafc) !important;font-size:12px;border-radius:4px;padding:4px 8px;">
-                                <option value="center" selected><?php esc_html_e('Center', 'zappoppop'); ?></option>
-                                <option value="left"><?php esc_html_e('Left', 'zappoppop'); ?></option>
-                                <option value="right"><?php esc_html_e('Right', 'zappoppop'); ?></option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
+                <?php /* ZPP_DIVIDER_ELEMENT: the Divider panel lives in elements/elem-08b-divider.php */ ?>
 
                 <!-- ICON ELEMENT -->
 

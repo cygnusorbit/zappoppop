@@ -62,6 +62,33 @@ if (!function_exists('zappoppop_subs_bulk_bar')) {
             $fields = [];
         }
         $fields = ZapPopPop_Module_Bridge::record_fields($fields, $s->popup_uid); /* ZAPPOPPOP_PROTECT_RECORD */
+        foreach (array_keys($fields) as $__pk) { /* ZPP_UPLOAD_SUBMIT: server file paths never reach the page */
+            if (ZapPopPop_Submission_Files::is_path_key($__pk)) { unset($fields[$__pk]); }
+        }
+        $__labels = []; /* ZPP_SUB_LABELS: saved key => popup layer name */
+        if (!empty($popup_field_order[$s->popup_uid])) { /* ZPP_SUB_ORDER: popup field order first, everything else after */
+            $__norm = function ($k) { return preg_replace('/^fields/', '', preg_replace('/[^a-z0-9]/', '', strtolower(ltrim((string) $k, '_')))); };
+            $__sorted = [];
+            $__rest = $fields;
+            foreach ($popup_field_order[$s->popup_uid] as $__ok) { /* ZPP_SUB_ORDER2: unanswered popup fields are listed too */
+                $__want = $__norm($__ok);
+                $__hit = false;
+                foreach ($__rest as $__fk => $__fv) {
+                    if ($__want !== '' && $__norm($__fk) === $__want) {
+                        $__sorted[$__fk] = $__fv;
+                        unset($__rest[$__fk]);
+                        $__hit = true;
+                        $__labels[$__fk] = isset($popup_field_maps[$s->popup_uid][$__ok]) ? (string) $popup_field_maps[$s->popup_uid][$__ok] : '';
+                        break;
+                    }
+                }
+                if (!$__hit && $__ok !== '' && $__ok !== 'signature' && !isset($__sorted[$__ok])) {
+                    $__sorted[$__ok] = '';
+                    $__labels[$__ok] = isset($popup_field_maps[$s->popup_uid][$__ok]) ? (string) $popup_field_maps[$s->popup_uid][$__ok] : '';
+                }
+            }
+            $fields = $__sorted + $__rest;
+        }
         $is_confirmed = ($s->status === 'confirmed');
         $is_unread    = empty($s->is_read);
         $dot_col      = in_array('popup', $active_cols, true) ? 'popup' : reset($active_cols);
@@ -80,7 +107,7 @@ if (!function_exists('zappoppop_subs_bulk_bar')) {
         }
         $view_attrs = 'data-id="' . esc_attr($s->id) . '" data-email="' . esc_attr($s->email) . '" data-popup="' . esc_attr($popup_title)
             . '" data-date="' . esc_attr($s->created_at) . '" data-country="' . esc_attr($country)
-            . "\" data-fields='" . esc_attr(wp_json_encode($fields)) . "'";
+            . "\" data-fields='" . esc_attr(wp_json_encode($fields)) . "' data-order='" . esc_attr(wp_json_encode(array_map('strval', array_keys($fields)))) . "' data-field-labels='" . esc_attr(wp_json_encode((object) $__labels)) . "'";
         ?>
         <tr class="zappoppop-sub-row <?php echo $is_confirmed ? 'is-confirmed' : 'is-pending'; ?><?php echo $is_unread ? ' is-unread' : ''; ?>"
             data-id="<?php echo esc_attr($s->id); ?>"

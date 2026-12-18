@@ -34,6 +34,7 @@
         'icon': '#panel-elem-icon',
         'fontawesome': '#panel-elem-icon',
         'progress': '#panel-elem-progress',
+        'divider': '#panel-elem-divider', /* ZPP_DIVIDER_ELEMENT */
         'button': '#panel-elem-button',
         'link': '#panel-elem-button',
         'link_btn': '#panel-elem-button',

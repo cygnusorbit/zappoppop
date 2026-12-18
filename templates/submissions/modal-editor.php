@@ -28,6 +28,12 @@ if (!defined('ABSPATH')) {
                 <div id="zappoppop-modal-fields-list" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
             </div>
 
+            <!-- ZPP_SUB_EXTRA: data that is not a field of the popup (name, IP, user agent ...) -->
+            <div id="zappoppop-modal-extra-wrap" style="display:none;margin-bottom:16px;border-top:1px dashed #cbd5e1;padding-top:16px;">
+                <h5 style="margin:0 0 10px 0;font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.5px;"><?php esc_html_e('Other Data', 'zappoppop'); ?></h5>
+                <div id="zappoppop-modal-extra-list" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
+            </div>
+
             <!-- Digital Signature Preview Container -->
             <div id="zappoppop-modal-sig-wrap" style="display:none;margin-top:16px;border-top:1px dashed #cbd5e1;padding-top:16px;">
                 <h5 style="margin:0 0 8px 0;font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;"><?php esc_html_e('Digital Signature', 'zappoppop'); ?></h5>
@@ -51,7 +57,7 @@ if (!defined('ABSPATH')) {
                     <option value="user"><?php esc_html_e('User', 'zappoppop'); ?></option>
                 </select>
                 <button type="button" class="button" id="zappoppop-sub-modal-resend" style="display:inline-flex;align-items:center;gap:4px;height:32px;min-height:32px;box-sizing:border-box;margin:0;padding:0 12px;line-height:1;vertical-align:middle;">
-                    <span class="dashicons dashicons-email-alt" style="font-size:16px;width:16px;height:16px;"></span> <?php esc_html_e('Resend Notification', 'zappoppop'); ?>
+                    <span class="dashicons dashicons-email-alt" style="font-size:16px;width:16px;height:16px;color:inherit;"></span><?php /* ZPP_RESEND_ICON */ ?> <?php esc_html_e('Resend Notification', 'zappoppop'); ?>
                 </button>
                 <span id="zappoppop-sub-resend-msg" role="status" aria-live="polite" style="font-size:12px;color:#64748b;"></span>
             </div>

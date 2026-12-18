@@ -161,26 +161,8 @@ class ZapPopPop_Front_Element_Media {
     }
 
     public static function render_divider(array $el, array $config = []) {
-        $style = !empty($el['dividerStyle']) ? esc_attr($el['dividerStyle']) : 'solid';
-        $color = !empty($el['dividerColor']) ? esc_attr($el['dividerColor']) : '#cbd5e1';
-        $thick = isset($el['dividerWeight']) ? intval($el['dividerWeight']) : (isset($el['dividerThickness']) ? intval($el['dividerThickness']) : 2);
-        $is_vert = (!empty($el['dividerOrientation']) && $el['dividerOrientation'] === 'vertical');
-
-        if ($is_vert) {
-            return sprintf(
-                '<div style="width:100%%;height:100%%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;"><div style="height:100%%;border-left:%1$dpx %2$s %3$s;"></div></div>',
-                $thick,
-                $style,
-                $color
-            );
-        }
-
-        return sprintf(
-            '<div style="width:100%%;height:100%%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;"><div style="width:100%%;border-top:%1$dpx %2$s %3$s;"></div></div>',
-            $thick,
-            $style,
-            $color
-        );
+        /* ZPP_DIVIDER_ELEMENT */
+        return ZapPopPop_Divider::markup($el);
     }
 
     public static function render_icon(array $el, array $config = []) {

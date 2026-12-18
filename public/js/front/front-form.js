@@ -39,7 +39,9 @@
             var hasEmail = false;
             var emailVal = '';
 
-            $canvas.find('input, select, textarea').each(function() {
+            /* ZPP_SUBMIT_ALL_STEPS: collect every step of the popup, not only the canvas that holds the Submit button */
+            var $zppScope = ($popup && $popup.length) ? $popup : $canvas;
+            $zppScope.find('input, select, textarea').each(function() {
                 var $input = $(this);
                 var name = $input.attr('name') || $input.data('field-name') || $input.attr('type');
                 if (name === '_zappoppop_hp_email') return;
@@ -48,6 +50,7 @@
                 if (!name || $input.attr('type') === 'submit') return;
 
                 var val = $input.val();
+                if ((val === '' || val === null || typeof val === 'undefined') && fields[name] !== undefined && fields[name] !== '') { return; } /* ZPP_SUBMIT_ALL_STEPS: empty never overwrites filled */
                 var zppT = String($input.attr('type') || '').toLowerCase();
                 if (zppT === 'file') return;
                 if ((zppT === 'checkbox' || zppT === 'radio') && !this.checked) return;
@@ -55,7 +58,7 @@
 
                 if ($input.attr('type') === 'email' || name.indexOf('email') !== -1) {
                     hasEmail = true;
-                    emailVal = val;
+                    emailVal = val || emailVal;
                 }
             });
 
@@ -95,10 +98,38 @@
                 recaptcha_token: recaptchaToken
             };
 
+            /* ZPP_UPLOAD_SUBMIT: chosen files travel as multipart so the server can store them */
+            var zppData = payload, zppMulti = false;
+            try {
+                var zppFiles = [];
+                (($popup && $popup.length) ? $popup : $canvas).find('input[type="file"]').each(function() {
+                    var inp = this, fl = inp.files;
+                    if (!fl || !fl.length) { return; }
+                    var k = String($(inp).attr('data-field-name') || '').replace(/[^A-Za-z0-9_\-]/g, '');
+                    if (!k) { var m = /^fields\[([^\]]+)\]/.exec(inp.name || ''); k = m ? m[1].replace(/[^A-Za-z0-9_\-]/g, '') : ''; }
+                    if (!k) { return; }
+                    for (var i = 0; i < fl.length; i++) { zppFiles.push({ key: i ? k + '_' + (i + 1) : k, file: fl[i] }); }
+                });
+                if (zppFiles.length && window.FormData) {
+                    var fd = new FormData();
+                    fd.append('action', payload.action);
+                    fd.append('nonce', payload.nonce);
+                    fd.append('popup_uid', payload.popup_uid);
+                    fd.append('recaptcha_token', payload.recaptcha_token || '');
+                    $.each(fields, function(k, v) {
+                        if ($.isArray(v)) { $.each(v, function(_i, x) { fd.append('fields[' + k + '][]', x); }); } else { fd.append('fields[' + k + ']', v); }
+                    });
+                    $.each(zppFiles, function(_i, f) { fd.append(f.key, f.file, f.file.name); });
+                    zppData = fd; zppMulti = true;
+                }
+            } catch (zppErr) { zppData = payload; zppMulti = false; }
+
             $.ajax({
                 url: vars.ajax_url,
                 type: 'POST',
-                data: payload,
+                data: zppData,
+                processData: !zppMulti,
+                contentType: zppMulti ? false : 'application/x-www-form-urlencoded; charset=UTF-8',
                 dataType: 'json',
                 success: function(res) {
                     $btn.prop('disabled', false).text(origText);
@@ -647,6 +678,7 @@
 /* === ZAPPOPPOP_UPLOAD_VALIDATE_START === */
 (function($) {
     'use strict';
+    var __ = (window.wp && wp.i18n && wp.i18n.__) ? wp.i18n.__ : function(t) { return t; }; /* ZPP_UPLOAD_PREVIEW: __ was undefined in this scope */
     function fmtSize(b) {
         if (b >= 1048576) return (b / 1048576).toFixed(1) + ' MB';
         if (b >= 1024) return Math.round(b / 1024) + ' KB';
@@ -670,11 +702,33 @@
         }
         var files = inp.files;
         if (!files || !files.length) return;
+        var zppR = 0; /* ZPP_UPLOAD_PREVIEW2: row corners follow the Upload layer's corner radius */
+        try { var zdz = $(inp).closest('.zappoppop-upload-wrap').find('.zappoppop-upload-dropzone')[0]; var zr = parseFloat(window.getComputedStyle(zdz).borderTopLeftRadius); if (isFinite(zr)) { zppR = Math.min(zr, 24); } } catch (e) { zppR = 0; }
         for (var i = 0; i < files.length; i++) {
             var $row = $('<div class="zappoppop-upload-item"></div>').css({
-                display: 'flex', alignItems: 'center', gap: '6px', background: '#ffffff', border: '1px solid #cbd5e1',
-                borderRadius: '0px', padding: '3px 6px', fontSize: '11px', color: '#334155', boxSizing: 'border-box'
+                display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(255,255,255,0.8)', border: '1px solid #cbd5e1',
+                borderRadius: zppR + 'px', padding: '3px 6px', fontSize: '11px', color: '#334155', boxSizing: 'border-box'
             });
+            /* ZPP_UPLOAD_PREVIEW: thumbnail for images, file-type tile for everything else */
+            (function(f) {
+                var box = { width: '44px', height: '44px', flexShrink: 0, boxSizing: 'border-box', border: '1px solid #e2e8f0', borderRadius: Math.max(zppR - 3, 0) + 'px', background: '#f1f5f9' };
+                var isImg = /^image\//i.test(f.type || '') || /\.(png|jpe?g|gif|webp|svg|avif|bmp)$/i.test(f.name || '');
+                var url = '';
+                try { if (isImg && window.URL && URL.createObjectURL) { url = URL.createObjectURL(f); } } catch (e) { url = ''; }
+                if (url) {
+                    var im = document.createElement('img');
+                    im.className = 'zappoppop-upload-thumb';
+                    im.alt = f.name || '';
+                    im.onload = function() { try { URL.revokeObjectURL(url); } catch (e) {} };
+                    im.src = url;
+                    $(im).css($.extend({ objectFit: 'cover', display: 'block' }, box)).appendTo($row);
+                } else {
+                    var ext = ((f.name || '').split('.').pop() || 'file').slice(0, 4).toUpperCase();
+                    $('<span class="zappoppop-upload-thumb zappoppop-upload-thumb-file"></span>').text(ext).css($.extend({
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 700, color: '#64748b'
+                    }, box)).appendTo($row);
+                }
+            })(files[i]);
             $('<span class="zappoppop-upload-item-name"></span>').text(files[i].name).css({ flex: '1 1 auto', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }).appendTo($row);
             $('<span></span>').text(fmtSize(files[i].size)).css({ fontSize: '9px', color: '#94a3b8', flexShrink: 0 }).appendTo($row);
             $('<button type="button" class="zappoppop-upload-remove"></button>').attr('aria-label', __('Remove file', 'zappoppop')).text('\u00d7').attr('data-idx', i).css({

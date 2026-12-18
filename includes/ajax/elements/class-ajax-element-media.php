@@ -93,17 +93,51 @@ class ZapPopPop_Ajax_Element_Media {
         if (isset($el['rotate']))             $clean['rotate']             = intval($el['rotate']);
         if (isset($el['bgColor']))            $clean['bgColor']            = ZapPopPop_Color::sanitize($el['bgColor'], sanitize_text_field($el['bgColor']));
         if (isset($el['transparentFill']))    $clean['transparentFill']    = !empty($el['transparentFill']) && $el['transparentFill'] !== 'false';
-        if (isset($el['dividerStyle']))       $clean['dividerStyle']       = sanitize_text_field($el['dividerStyle']);
-        if (isset($el['dividerColor']))       $clean['dividerColor']       = ZapPopPop_Color::sanitize($el['dividerColor'], sanitize_text_field($el['dividerColor']));
-        if (isset($el['dividerThickness']))   $clean['dividerThickness']   = intval($el['dividerThickness']);
-        if (isset($el['dividerOrientation'])) $clean['dividerOrientation'] = sanitize_text_field($el['dividerOrientation']);
+        $clean = self::sanitize_divider($el, $clean); /* ZPP_DIVIDER_ELEMENT */
         if (isset($el['iconGlyph']))          $clean['iconGlyph']          = sanitize_text_field($el['iconGlyph']);
         if (isset($el['iconSize']))           $clean['iconSize']           = intval($el['iconSize']);
         if (isset($el['iconColor']))          $clean['iconColor']          = ZapPopPop_Color::sanitize($el['iconColor'], sanitize_text_field($el['iconColor']));
-        if (isset($el['dividerWeight']))      $clean['dividerWeight']      = max(1, intval($el['dividerWeight']));
-        if (isset($el['dividerWidthPct']))    $clean['dividerWidthPct']    = min(100, max(1, intval($el['dividerWidthPct'])));
-        if (isset($el['dividerAlign']))       $clean['dividerAlign']       = in_array($el['dividerAlign'], array('left','center','right'), true) ? $el['dividerAlign'] : 'center';
         if (isset($el['iconClass']))          $clean['iconClass']          = sanitize_text_field($el['iconClass']);
+        return $clean;
+    }
+
+    /** Divider element: enums whitelisted, numbers clamped, colours checked, text plain (same limits as ZapPopPop_Divider::props). */
+    protected static function sanitize_divider(array $el, array $clean) {
+        $num = function ($v, $min, $max) {
+            return (int) max($min, min($max, round((float) $v)));
+        };
+        if (isset($el['dividerStyle']) && !is_array($el['dividerStyle'])) {
+            $clean['dividerStyle'] = isset(ZapPopPop_Divider::styles()[(string) $el['dividerStyle']]) ? (string) $el['dividerStyle'] : 'solid';
+        }
+        if (isset($el['dividerOrnament']) && !is_array($el['dividerOrnament'])) {
+            $clean['dividerOrnament'] = isset(ZapPopPop_Divider::ornaments()[(string) $el['dividerOrnament']]) ? (string) $el['dividerOrnament'] : 'diamond';
+        }
+        if (isset($el['dividerOrientation']) && !is_array($el['dividerOrientation'])) {
+            $clean['dividerOrientation'] = ((string) $el['dividerOrientation'] === 'vertical') ? 'vertical' : 'horizontal';
+        }
+        if (isset($el['dividerAlign']) && !is_array($el['dividerAlign'])) {
+            $clean['dividerAlign'] = in_array((string) $el['dividerAlign'], array('left', 'center', 'right'), true) ? (string) $el['dividerAlign'] : 'center';
+        }
+        foreach (array('dividerColor', 'dividerColor2', 'dividerAccent') as $k) {
+            if (isset($el[$k]) && !is_array($el[$k])) {
+                $c = ZapPopPop_Sanitizer::css_color((string) $el[$k]);
+                if ($c !== '') {
+                    $clean[$k] = $c;
+                }
+            }
+        }
+        $ranges = array('dividerWeight' => array(1, 30), 'dividerThickness' => array(1, 30), 'dividerWidthPct' => array(10, 100), 'dividerGap' => array(0, 60), 'dividerOrnamentSize' => array(8, 64), 'dividerTextSize' => array(8, 48));
+        foreach ($ranges as $k => $r) {
+            if (isset($el[$k]) && !is_array($el[$k]) && is_numeric($el[$k])) {
+                $clean[$k] = $num($el[$k], $r[0], $r[1]);
+            }
+        }
+        if (isset($el['dividerRound']) && !is_array($el['dividerRound'])) {
+            $clean['dividerRound'] = !empty($el['dividerRound']) && $el['dividerRound'] !== 'false' && $el['dividerRound'] !== '0';
+        }
+        if (isset($el['dividerText']) && !is_array($el['dividerText'])) {
+            $clean['dividerText'] = mb_substr(sanitize_text_field((string) $el['dividerText']), 0, 60);
+        }
         return $clean;
     }
 }

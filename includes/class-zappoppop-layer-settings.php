@@ -34,6 +34,7 @@ class ZapPopPop_Layer_Settings {
             'close'       => __('Close Icon', 'zappoppop'),
             'icon'        => __('Font Awesome Icon', 'zappoppop'),
             'button'      => __('Button / Link', 'zappoppop'),
+            'divider'     => __('Divider', 'zappoppop'), /* ZPP_DIVIDER_ELEMENT */
             'text'        => __('Text Input', 'zappoppop'),
             'email'       => __('Email Address', 'zappoppop'),
             'number'      => __('Number Input', 'zappoppop'),
@@ -165,6 +166,7 @@ class ZapPopPop_Layer_Settings {
             'html'          => 'bg padding border shadow',
             'close'         => 'bg border hover',
             'icon'          => 'opacity bg border',
+            'divider'       => 'opacity', /* ZPP_DIVIDER_ELEMENT */
             'button'        => 'bg typo padding border shadow hover',
             'submit'        => 'formModule iconsCard bg typo shadow hover css',
             'text'          => $form_base,

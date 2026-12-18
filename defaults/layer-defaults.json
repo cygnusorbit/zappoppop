@@ -173,6 +173,30 @@
         "content": "fas fa-star"
       }
     },
+    "divider": {
+      "basic": {
+        "dividerStyle": "solid",
+        "dividerColor": "#94a3b8",
+        "dividerColor2": "#3b82f6",
+        "dividerAccent": "#64748b",
+        "dividerWeight": 2,
+        "dividerOrientation": "horizontal",
+        "dividerWidthPct": 100,
+        "dividerAlign": "center",
+        "dividerRound": false,
+        "dividerGap": 12,
+        "dividerOrnament": "diamond",
+        "dividerOrnamentSize": 16,
+        "dividerText": "OR",
+        "dividerTextSize": 12
+      },
+      "style": {
+        "width": 240,
+        "height": 24,
+        "bgColor": "transparent",
+        "transparentFill": true
+      }
+    },
     "submit": {
       "style": {
         "textAlign": "center"

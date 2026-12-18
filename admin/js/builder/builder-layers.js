@@ -288,6 +288,7 @@
                 case 'scratch':     return 'dashicons-tickets-alt';
                 case 'countdown':   return 'dashicons-clock';
                 case 'progress':    return 'dashicons-performance';
+                case 'divider':     return 'dashicons-minus'; /* ZPP_DIVIDER_ELEMENT */
                 case 'file':        return 'dashicons-upload';
 
                 // Action Buttons & Triggers

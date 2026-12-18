@@ -331,7 +331,7 @@
         };
         var canonical = aliasMap[rawType] || rawType;
 
-        var mediaFamily = ['shape', 'image', 'video', 'label', 'html', 'close', 'icon', 'progress', 'button', 'submit'];
+        var mediaFamily = ['shape', 'image', 'video', 'label', 'html', 'close', 'icon', 'progress', 'divider', 'button', 'submit']; /* ZPP_DIVIDER_ELEMENT */
         var formFamily  = ['text', 'email', 'number', 'tel', 'textarea', 'select', 'checkbox', 'radio', 'multiselect', 'imageselect', 'tile', 'date', 'time', 'upload', 'password', 'rating'];
         var isForm = formFamily.indexOf(canonical) !== -1;
 
@@ -2604,7 +2604,7 @@
         'image', 'video',
         'label', 'title', 'paragraph',
         'html', 'close', 'close_icon',
-        'icon', 'fontawesome', 'progress',
+        'icon', 'fontawesome', 'progress', 'divider',
         'button', 'link', 'link_btn', 'step_btn',
         'submit'
     ];
@@ -4037,6 +4037,7 @@
         'icon': '#panel-elem-icon',
         'fontawesome': '#panel-elem-icon',
         'progress': '#panel-elem-progress',
+        'divider': '#panel-elem-divider',
         'button': '#panel-elem-button',
         'link': '#panel-elem-button',
         'link_btn': '#panel-elem-button',

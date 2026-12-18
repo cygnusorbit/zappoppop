@@ -580,16 +580,23 @@ class ZapPopPop_Front_Decomposed_26 {
                 }
                 $up_pl = ($up_icons['left']['cls'] !== '') ? ($up_icons['left']['off'] + 22) : 10;
                 $up_pr = ($up_icons['right']['cls'] !== '') ? ($up_icons['right']['off'] + 22) : 10;
-                $up_ico = function ($side) use ($up_icons) {
+                $up_h = isset($el['height']) ? intval($el['height']) : (isset($el['h']) ? intval($el['h']) : 0);
+                $up_stack = ($up_al === 'center' && $up_h >= 72 && $up_icons['left']['cls'] !== ''); /* ZPP_UPLOAD_STACK: icon above the label in a tall box */
+                $up_hint = implode(', ', $up_list) . ' (Max ' . $up_max . 'MB)';
+                $up_ico = function ($side) use ($up_icons, $up_stack) {
                     if ($up_icons[$side]['cls'] === '') { return ''; }
+                    if ($up_stack && $side === 'left') {
+                        return '<i class="' . esc_attr($up_icons[$side]['cls']) . '" aria-hidden="true" style="color:#64748b;font-size:26px;line-height:1;pointer-events:none;"></i>';
+                    }
                     return '<i class="' . esc_attr($up_icons[$side]['cls']) . '" aria-hidden="true" style="position:absolute;' . $side . ':' . intval($up_icons[$side]['off']) . 'px;top:50%;transform:translateY(-50%);color:#64748b;font-size:14px;line-height:1;pointer-events:none;z-index:2;"></i>';
                 };
                 $prompt = $placeholder ?: __('Choose file or drag here...', 'zappoppop');
                 $up_data = preg_replace('/\s(data-input-mask|data-filters|maxlength|minlength|autocomplete|readonly="readonly"|data-readonly="true")(="[^"]*")?/', '', $data_attrs);
                 return $up_css . '<div class="zappoppop-upload-wrap" style="position:relative;width:100%;height:100%;pointer-events:auto;">'
-                     . '<label class="zappoppop-upload-dropzone" style="position:relative;width:100%;height:100%;border:1px dashed #94a3b8;border-radius:inherit;display:flex;align-items:center;justify-content:' . $up_j . ';gap:6px;font-size:12px;color:#475569;background:#f8fafc;cursor:pointer;box-sizing:border-box;padding:0 ' . $up_pr . 'px 0 ' . $up_pl . 'px;">'
+                     . '<label class="zappoppop-upload-dropzone" style="position:relative;width:100%;height:100%;border:1px dashed #94a3b8;border-radius:inherit;display:flex;align-items:center;justify-content:' . $up_j . ';' . ($up_stack ? 'flex-direction:column;gap:4px;padding:8px 12px;' : 'gap:6px;padding:0 ' . $up_pr . 'px 0 ' . $up_pl . 'px;') . 'font-size:12px;color:#475569;background:#f8fafc;cursor:pointer;box-sizing:border-box;">'
                      . $up_ico('left')
                      . '<span class="zappoppop-upload-label-text" data-default-label="' . esc_attr($prompt) . '" style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' . esc_html($prompt) . '</span>'
+                     . ($up_stack ? '<span class="zappoppop-upload-hint" style="font-size:10px;color:#94a3b8;">' . esc_html($up_hint) . '</span>' : '')
                      . '<input type="file" id="' . $field_id . '" name="fields[' . esc_attr($field_name) . ']' . ($up_multi ? '[]' : '') . '" data-field-name="' . esc_attr($field_name) . '" accept="' . $exts . '" data-max-size="' . $up_max . '" data-max-files="' . $up_maxfiles . '" data-size-msg="' . esc_attr($up_errmsg) . '"' . $multi_attr . $up_data . ' style="display:none;" />'
                      . $up_ico('right')
                      . '</label>'

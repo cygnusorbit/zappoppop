@@ -5,7 +5,7 @@ Tags: popup, modal, popup builder, optin, lead generation
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.19
+Stable tag: 1.0.20
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,15 @@ ZapPopPop makes no outgoing request on its own and loads no scripts from a CDN. 
 * Inter, Roboto, Montserrat, Poppins, Open Sans, Lato, Nunito, Raleway, DM Sans, Work Sans, Source Sans 3, Oswald, Playfair Display and Merriweather - SIL Open Font License 1.1, latin and latin-ext subsets packaged from Fontsource (bundled in `assets/vendor/fonts/`, one licence file per family in `assets/vendor/fonts/LICENSES/`).
 
 == Changelog ==
+
+= 1.0.20 =
+* New: Divider element for the builder, with line style, thickness, colour, width and spacing options.
+* New: A file chosen in an Upload field now shows a preview (image thumbnail or file-type tile) and is saved with the lead.
+* New: Uploaded images show as thumbnails in the lead details window, and clicking one opens it full size.
+* Fix: Multi-step popups now save the answers from every step, not only the last one.
+* Tweak: The lead details window lists every popup field in popup order, uses the layer name as the label and shows unanswered fields with a dash.
+* Tweak: Data that is not a popup field (IP address, browser) is listed under Other Data, and the form values read top to bottom.
+* Tweak: Cleaner layout for the Upload field, and the Resend Notification icon follows the button colour.
 
 = 1.0.19 =
 * Fix: With Anonymise IP Addresses on, the new-lead notification email now shows the anonymised IP too, not only the stored copy.

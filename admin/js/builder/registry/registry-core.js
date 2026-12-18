@@ -12,7 +12,7 @@
 
     var MEDIA_FAMILY = [
         'shape', 'image', 'video', 'label', 'html',
-        'close', 'icon', 'progress', 'button', 'submit',
+        'close', 'icon', 'progress', 'divider', 'button', 'submit', /* ZPP_DIVIDER_ELEMENT */
         'title', 'paragraph', 'close_icon', 'link', 'link_btn', 'step_btn'
     ];
 
@@ -35,6 +35,7 @@
         'close_icon': '#panel-elem-close',
         'icon': '#panel-elem-icon',
         'progress': '#panel-elem-progress',
+        'divider': '#panel-elem-divider',
         'button': '#panel-elem-button, #panel-elem-link_btn, #panel-elem-link',
         'link': '#panel-elem-link, #panel-elem-button, #panel-elem-link_btn',
         'link_btn': '#panel-elem-link_btn, #panel-elem-button',

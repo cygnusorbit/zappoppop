@@ -120,10 +120,14 @@ if ($sel_uid !== '') {
 
 // ---- Per-popup field maps (uid => [key => label]) used to resolve cells across popups ----
 $popup_field_maps = [];
+$popup_field_order = []; /* ZPP_SUB_ORDER: uid => field keys in popup order */
+$__last_order = [];
 $__ftypes = ['text', 'textfield', 'email', 'number', 'phone', 'textarea', 'select', 'dropdown', 'checkbox', 'checkboxes',
     'radio', 'radios', 'checkboxgroup', 'multiselect', 'imageselect', 'tile', 'date', 'time', 'upload', 'file', 'password', 'rating', 'slider', 'signature'];
-$__extract = function ($cfg) use ($__ftypes) {
+$__extract = function ($cfg) use ($__ftypes, &$__last_order) {
     $out = [];
+    $__ord = [];
+    $__last_order = [];
     if (!is_array($cfg)) {
         return $out;
     }
@@ -134,7 +138,7 @@ $__extract = function ($cfg) use ($__ftypes) {
     if (!is_array($cvs)) {
         return $out;
     }
-    foreach ($cvs as $cv) {
+    foreach ($cvs as $__ci => $cv) {
         $els = (is_array($cv) && isset($cv['elements']) && is_array($cv['elements'])) ? $cv['elements'] : $cv;
         if (!is_array($els)) {
             continue;
@@ -178,13 +182,22 @@ $__extract = function ($cfg) use ($__ftypes) {
                 $l = ucwords(str_replace(['_', '-'], ' ', $k));
             }
             $out[$k] = mb_substr($l, 0, 60);
+            $__ord[] = [(int) $__ci, (float) (isset($el['top']) ? $el['top'] : 0), (float) (isset($el['left']) ? $el['left'] : 0), count($__ord), $k];
         }
     }
+    usort($__ord, function ($a, $b) {
+        foreach ([0, 1, 2, 3] as $i) {
+            if ($a[$i] != $b[$i]) { return ($a[$i] < $b[$i]) ? -1 : 1; }
+        }
+        return 0;
+    });
+    $__last_order = array_column($__ord, 4);
     return $out;
 };
 $__item_rows = $wpdb->get_results("SELECT uid, data FROM {$wpdb->prefix}zappoppop_items");
 foreach ((array) $__item_rows as $__ir) {
     $popup_field_maps[$__ir->uid] = $__extract($__ir->data ? json_decode($__ir->data, true) : null);
+    $popup_field_order[$__ir->uid] = $__last_order;
 }
 
 // "All popups": one column per field LABEL, unioned across every popup.

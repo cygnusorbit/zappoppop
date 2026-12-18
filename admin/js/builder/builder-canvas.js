@@ -868,6 +868,7 @@
                     return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font:inherit;color:inherit;letter-spacing:inherit;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 12px;box-sizing:border-box;">' + String(btLabel).replace(/</g, '&lt;') + '</div>';
 
                 case 'divider':
+                    if (window.ZapPopPopDivider) { return window.ZapPopPopDivider.html(el); } /* ZPP_DIVIDER_ELEMENT */
                     var dStyle = el.dividerStyle || 'solid';
                     var dWeight = parseInt(el.dividerWeight || 2, 10);
                     if (dStyle === 'double' && dWeight < 3) dWeight = 4;
