@@ -114,6 +114,7 @@ if (!$zappoppop_addons) {
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>
+        <p class="zpp-ext-empty zpp-ext-addon-nomatch" hidden><?php esc_html_e('No add-ons match your search.', 'zappoppop'); ?></p> <!-- ZAPPOPPOP_EXT_ADDON_SEARCH -->
         <?php if (!$zappoppop_shown) : ?>
             <p class="zpp-ext-help"><?php esc_html_e('All add-ons are installed. To deactivate or delete an add-on, use Plugins > Installed Plugins.', 'zappoppop'); ?></p>
         <?php endif; ?>

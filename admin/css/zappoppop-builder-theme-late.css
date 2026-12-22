@@ -1382,3 +1382,12 @@ html body #zappoppop-ribbon .zppz-select,
 html body #zappoppop-ribbon .zppz-select:focus { background-color: var(--zpp-builder-field-bg) !important; color: var(--zpp-builder-text-color, #e2e8f0) !important; }
 html body #zappoppop-ribbon .zppz-select:hover { background-color: var(--zpp-builder-field-bg) !important; filter: brightness(1.25); }
 html body #zappoppop-ribbon .zppz-select option { background-color: #0f172a; color: #e2e8f0; }
+
+/* ZPP_SW_SHARED: any label.zpp-sw in the Inspector is a slide toggle, with no per-panel CSS needed */
+html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw{display:flex !important;align-items:center !important;gap:10px !important;cursor:pointer;position:relative}
+html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw input[type="checkbox"]{position:absolute !important;opacity:0 !important;width:1px !important;height:1px !important;min-width:0 !important;min-height:0 !important;margin:0 !important;padding:0 !important;border:0 !important}
+html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw input[type="checkbox"]::before{display:none !important;content:none !important}
+html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw .zpp-sw-track{background:var(--zpp-builder-toggle-off-bg,#475569) !important}
+html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw .zpp-sw-track::after{background:#fff !important}
+html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw input:checked + .zpp-sw-track{background:var(--zpp-builder-accent-color,#10b981) !important}
+html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw input:focus-visible + .zpp-sw-track{box-shadow:0 0 0 2px var(--zpp-builder-accent-color,#38bdf8) !important}

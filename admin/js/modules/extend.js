@@ -282,8 +282,23 @@
             renderCats();
         }
 
+        /* ZAPPOPPOP_EXT_ADDON_SEARCH: the same search box also filters the Add-ons cards (rendered by PHP) */
+        function filterAddons() {
+            var $cards = $('.zpp-ext-addon-grid .zpp-ext-item[data-addon]');
+            var shown = 0;
+            $cards.each(function () {
+                var $c = $(this);
+                var pills = $c.find('.zpp-mod-pill').map(function () { return $(this).text(); }).get().join(' ');
+                var hay = ($c.attr('data-addon') + ' ' + $c.find('.zpp-ext-item-name').text() + ' ' + $c.find('.zpp-ext-item-desc').text() + ' ' + pills).toLowerCase();
+                var ok = !query || hay.indexOf(query) !== -1;
+                $c.prop('hidden', !ok);
+                if (ok) { shown++; }
+            });
+            $('.zpp-ext-addon-nomatch').prop('hidden', !($cards.length && query && !shown));
+        }
+
         /* search + pagination */
-        $search.on('input', function () { query = String($search.val() || '').replace(/^\s+|\s+$/g, '').toLowerCase(); page = 1; render(); });
+        $search.on('input', function () { query = String($search.val() || '').replace(/^\s+|\s+$/g, '').toLowerCase(); page = 1; render(); filterAddons(); });
         $pager.on('click', '.zpp-ext-pg-btn', function () {
             var a = String($(this).attr('data-pg'));
             if (a === 'first') { page = 1; } else if (a === 'prev') { page--; } else if (a === 'next') { page++; } else { page = 999999; }

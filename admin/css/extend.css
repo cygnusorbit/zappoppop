@@ -72,6 +72,8 @@ body.wp-admin #wpcontent .zappoppop-extend-wrap .zappoppop-dash-bar { box-sizing
 .zpp-ext-edit-err { margin: -4px 0 12px; font-size: var(--zpp-fs-small, 12px); color: var(--zpp-c-danger, #b32d2e); }
 .zpp-ext-edit-err[hidden] { display: none; }
 .zpp-ext-item-note { font-size: var(--zpp-fs-small, 12px); color: var(--zpp-c-muted, #787c82); }
+/* ZAPPOPPOP_EXT_ADDON_SEARCH */
+.zpp-ext-addon-grid .zpp-ext-item[hidden], .zpp-ext-addon-nomatch[hidden] { display: none !important; }
 .zpp-ext-empty { grid-column: 1 / -1; margin: 0; padding: 20px; text-align: center; color: var(--zpp-c-muted, #646970); background: var(--zpp-c-bg-card, #fff); border: var(--zpp-bw, 1px) dashed var(--zpp-c-border, #dcdcde); border-radius: var(--zpp-r-card, 3px); }
 
 @media (max-width: 782px) {

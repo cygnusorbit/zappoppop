@@ -5,7 +5,7 @@ Tags: popup, modal, popup builder, optin, lead generation
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.21
+Stable tag: 1.0.23
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,15 @@ ZapPopPop makes no outgoing request on its own and loads no scripts from a CDN. 
 * Inter, Roboto, Montserrat, Poppins, Open Sans, Lato, Nunito, Raleway, DM Sans, Work Sans, Source Sans 3, Oswald, Playfair Display and Merriweather - SIL Open Font License 1.1, latin and latin-ext subsets packaged from Fontsource (bundled in `assets/vendor/fonts/`, one licence file per family in `assets/vendor/fonts/LICENSES/`).
 
 == Changelog ==
+
+= 1.0.23 =
+* Fix: Error messages did not appear when a popup form was submitted with a required field left empty.
+* Fix: A required Upload field is now checked, and its error message shows under the upload box.
+* Fix: The Upload field in Live Preview and on the site now looks the same as in Edit Mode.
+* Fix: The Rounded Ends setting of the Divider element shows only a toggle switch.
+
+= 1.0.22 =
+* Fix: The search box on the Extend page now filters the Add-ons cards too, and shows a message when no add-on matches.
 
 = 1.0.21 =
 * New: Divider element for the builder, with line style, thickness, colour, width and spacing options.

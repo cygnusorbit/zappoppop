@@ -465,6 +465,8 @@
     'use strict';
     if (window.__zppAdvRuntime) return;
     window.__zppAdvRuntime = true;
+    var __ = (window.wp && wp.i18n && wp.i18n.__) ? wp.i18n.__ : function (t) { return t; };
+    var sprintf = (window.wp && wp.i18n && wp.i18n.sprintf) ? wp.i18n.sprintf : function (t, a) { return String(t).replace(/%(1\$)?[sd]/, a); };
 
     function slot(c) { return c === '9' || c === 'a' || c === '*'; }
     function slotOk(m, ch) {
@@ -545,7 +547,9 @@
         var $all = $p.find('input, textarea, select');
         $all.each(function() {
             var t = this, $f = $(t);
-            if (t.type === 'hidden' || t.type === 'button' || t.type === 'submit' || !$f.is(':visible')) return;
+            /* ZPP_UPLOAD_REQ_MSG: the file input is hidden by design, so judge visibility (and point the message) by its dropzone */
+            var $seen = (t.type === 'file' && $f.closest('.zappoppop-upload-dropzone').length) ? $f.closest('.zappoppop-upload-dropzone') : $f;
+            if (t.type === 'hidden' || t.type === 'button' || t.type === 'submit' || !$seen.is(':visible')) return;
             var csv = t.getAttribute('data-filters');
             if (csv && typeof t.value === 'string') {
                 var nv = applyFilters(t.value, csv, false);
@@ -556,7 +560,7 @@
             var v = $f.is(':checkbox') ? (($p.find('input[type="checkbox"][name="' + t.name + '"]:checked').length) ? '1' : '') /* ZAPPOPPOP_CBGROUP_REQ */ : ((t.type === 'radio') ? ($p.find('input[type="radio"][name="' + t.name + '"]:checked').length ? '1' : '') : $f.val()); /* ZAPPOPPOP_RADIO_REQ */
             v = Array.isArray(v) ? v.join(',') : String(v == null ? '' : v);
             var custom = t.getAttribute('data-invalid-msg');
-            function fail(m) { bad = $f; msg = m; return false; }
+            function fail(m) { bad = $seen; msg = m; return false; }
             if (!v) {
                 if (req) return fail(t.getAttribute('data-error-msg') || custom || __('This field is required.', 'zappoppop'));
                 return;
@@ -830,6 +834,8 @@
     'use strict';
     if (window.__zppBlockEmptySubmit) return;
     window.__zppBlockEmptySubmit = true;
+    var __ = (window.wp && wp.i18n && wp.i18n.__) ? wp.i18n.__ : function (t) { return t; };
+    var sprintf = (window.wp && wp.i18n && wp.i18n.sprintf) ? wp.i18n.sprintf : function (t, a) { return String(t).replace(/%(1\$)?[sd]/, a); };
     var SKIP_TYPES = { hidden: 1, button: 1, submit: 1, reset: 1, image: 1, checkbox: 1, radio: 1, file: 1, range: 1, color: 1 };
 
     function isBlank($f) {
