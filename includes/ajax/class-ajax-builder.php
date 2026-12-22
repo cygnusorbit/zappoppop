@@ -95,6 +95,11 @@ class ZapPopPop_Ajax_Builder {
             $zappoppop_bgc = isset($zappoppop_obj->settings->close_on_backdrop) ? $zappoppop_obj->settings->close_on_backdrop : false;
             $zappoppop_obj->settings->close_on_backdrop = in_array($zappoppop_bgc, array(true, 1, '1', 'true'), true);
         }
+        /* ZAPPOPPOP_INLINE_ONLY: strict boolean */
+        if (is_object($zappoppop_obj) && isset($zappoppop_obj->settings) && is_object($zappoppop_obj->settings)) {
+            $zappoppop_ilo = isset($zappoppop_obj->settings->inline_only) ? $zappoppop_obj->settings->inline_only : false;
+            $zappoppop_obj->settings->inline_only = in_array($zappoppop_ilo, array(true, 1, '1', 'true'), true);
+        }
         /* Popup Settings module order is global (Settings > Module); never stored per popup */
         if (is_object($zappoppop_obj) && isset($zappoppop_obj->settings) && is_object($zappoppop_obj->settings)) {
             unset($zappoppop_obj->settings->module_order);
@@ -638,6 +643,7 @@ class ZapPopPop_Ajax_Builder {
         if (isset($el['readOnly'])) $clean['readOnly'] = !empty($el['readOnly']);
         if (isset($el['saveToDb'])) $clean['saveToDb'] = !empty($el['saveToDb']);
         if (isset($el['fieldId'])) $clean['fieldId'] = sanitize_html_class($el['fieldId']);
+        if (isset($el['fieldAliases']) && is_array($el['fieldAliases'])) { $clean['fieldAliases'] = array_slice(array_values(array_filter(array_map('sanitize_key', array_filter($el['fieldAliases'], 'is_string')))), -20); } /* ZPP_FIELD_ID_NAME */
         if (isset($el['inputMask'])) $clean['inputMask'] = sanitize_text_field($el['inputMask']);
         if (isset($el['customAttrs'])) $clean['customAttrs'] = sanitize_text_field($el['customAttrs']);
         if (isset($el['filters']) && is_array($el['filters'])) {

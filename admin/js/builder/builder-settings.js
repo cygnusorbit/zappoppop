@@ -869,3 +869,27 @@
         if (core && typeof core.pushHistory === 'function') core.pushHistory();
     });
 })(jQuery);
+
+/* ZAPPOPPOP_INLINE_ONLY: popup-level "Show Inline Only (No Popup)" (default false) */
+(function($) {
+    'use strict';
+    var S = window.ZapPopPopBuilderSettings;
+    if (!S || S._inlineOnlyWrapped) return;
+    S._inlineOnlyWrapped = true;
+    function truthy(v) { return v === true || v === 1 || v === '1' || v === 'true'; }
+    var origGet = S.getSettings, origSet = S.setSettings;
+    S.getSettings = function() {
+        var out = origGet.apply(this, arguments) || {};
+        out.inline_only = $('#set-canvas-inline-only').is(':checked');
+        return out;
+    };
+    S.setSettings = function(settings) {
+        var r = origSet.apply(this, arguments);
+        $('#set-canvas-inline-only').prop('checked', !!settings && truthy(settings.inline_only));
+        return r;
+    };
+    $(document).off('change.zappoppop_inlineonly', '#set-canvas-inline-only').on('change.zappoppop_inlineonly', '#set-canvas-inline-only', function() {
+        var core = window.ZapPopPopBuilderCore;
+        if (core && typeof core.pushHistory === 'function') core.pushHistory();
+    });
+})(jQuery);

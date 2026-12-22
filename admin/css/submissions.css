@@ -25,3 +25,10 @@
 .zappoppop-sub-status { display: inline-block; padding: 2px 8px; border-radius: var(--zpp-r-badge, 12px); font-size: var(--zpp-fs-badge, 11px); font-weight: 700; line-height: 1.5; letter-spacing: .3px; text-transform: uppercase; white-space: nowrap; color: #fff; background: var(--zpp-c-warning, #d97706); }
 .zappoppop-sub-status.is-pending { background: var(--zpp-c-warning, #d97706); }
 .zappoppop-sub-status.is-confirmed { background: var(--zpp-c-success, #16a34a); }
+
+/* ZPP_SUB_CB_ALIGN: the Date cell keeps space for its row actions, so rows align to the top. */
+@media screen and (min-width: 783px) {
+    body.zappoppop-admin-themed #wpbody-content #zappoppop-submissions-table > tbody > tr > td, body.zappoppop-admin-themed #wpbody-content #zappoppop-submissions-table > tbody > tr > th.check-column { vertical-align: top; }
+    body.zappoppop-admin-themed #wpbody-content #zappoppop-submissions-table > tbody > tr > th.check-column { padding-top: 11px; }
+    body.zappoppop-admin-themed #wpbody-content #zappoppop-submissions-table > tbody > tr > th.check-column input { margin-top: 0; vertical-align: top; }
+}

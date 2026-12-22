@@ -402,7 +402,8 @@ class ZapPopPop_Ajax_Submissions {
         $config = json_decode($item['data'], true);
         $config = is_array($config) ? $config : [];
         $fields = json_decode($sub['fields_data'], true);
-        $fields = is_array($fields) ? $fields : [];
+        require_once ZAPPOPPOP_PATH . 'includes/class-zappoppop-field-aliases.php'; /* ZPP_FIELD_ID_NAME */
+        $fields = ZapPopPop_Field_Aliases::apply(is_array($fields) ? $fields : [], $sub['popup_uid']);
         $email  = (string) $sub['email'];
         $country = (string) $sub['country_code'];
         $anon   = (strpos($email, 'anonymized_') === 0);

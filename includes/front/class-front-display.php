@@ -155,6 +155,11 @@ class ZapPopPop_Front_Display {
             if (ZapPopPop_Front_Shortcode::is_inline_rendered($popup->uid)) {
                 continue;
             }
+            /* ZAPPOPPOP_INLINE_ONLY: never printed as a footer (modal) popup */
+            $zappoppop_il_cfg = !empty($popup->data) ? json_decode($popup->data, true) : null;
+            if (isset($zappoppop_il_cfg['settings']['inline_only']) && in_array($zappoppop_il_cfg['settings']['inline_only'], array(true, 1, '1', 'true'), true)) {
+                continue;
+            }
             if (class_exists('ZapPopPop_Front_Ab') && ZapPopPop_Front_Ab::is_ab_member($popup->uid)
                 && !ZapPopPop_Front_Shortcode::is_button_requested($popup->uid)
                 && !ZapPopPop_Front_Shortcode::is_onload_requested($popup->uid)) {

@@ -5,7 +5,7 @@ Tags: popup, modal, popup builder, optin, lead generation
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.23
+Stable tag: 1.0.24
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,7 +52,7 @@ Only in `wp-content/uploads/` (resolved with `wp_upload_dir()`): imported templa
 Extension modules ship with ZapPopPop or with companion plugins. Open ZapPopPop > Modules and click Install on a module to turn it on. ZapPopPop does not accept uploaded JavaScript, CSS, HTML or PHP files: a module only runs code that is part of a plugin you installed through WordPress.
 
 = What are add-ons? =
-Add-ons are separate plugins listed under ZapPopPop > Modules > Add-ons. The Install button runs WordPress's own plugin installer (the same one as Plugins > Add New) and Activate, Deactivate and Delete are WordPress's own Plugins screen, so WordPress itself downloads, verifies, activates and updates the add-on. ZapPopPop never activates, deactivates or deletes another plugin. ZapPopPop does not download or run anything on its own and sends no data to any server for this.
+Add-ons are separate plugins listed under ZapPopPop > Modules > Add-ons. The Install & Activate button runs WordPress's own plugin installer (the same one as Plugins > Add New) and then WordPress's own activate link, so WordPress itself downloads, verifies, activates and updates the add-on. Nothing is activated unless you click it. Deactivate and Delete are done on WordPress's Plugins screen. ZapPopPop does not download or run anything on its own and sends no data to any server for this.
 
 = Is there a Pro version? =
 ZapPopPop is complete and fully functional on its own. Every feature in this plugin works without a license, with no trial period, usage limits or locked options.
@@ -76,6 +76,12 @@ ZapPopPop makes no outgoing request on its own and loads no scripts from a CDN. 
 * Inter, Roboto, Montserrat, Poppins, Open Sans, Lato, Nunito, Raleway, DM Sans, Work Sans, Source Sans 3, Oswald, Playfair Display and Merriweather - SIL Open Font License 1.1, latin and latin-ext subsets packaged from Fontsource (bundled in `assets/vendor/fonts/`, one licence file per family in `assets/vendor/fonts/LICENSES/`).
 
 == Changelog ==
+
+= 1.0.24 =
+* New: "Show Inline Only (No Popup)" switch in Popup Settings, so an inline popup never opens as a modal on the front end.
+* Tweak: A form field's ID now follows its layer name, with two extra characters only when that ID is already taken. Earlier IDs are remembered so older submissions stay in their column.
+* Tweak: Installing an add-on from the Extend page now activates it in the same click.
+* Fix: The checkboxes on the Submissions screen are aligned with their rows.
 
 = 1.0.23 =
 * Fix: Error messages did not appear when a popup form was submitted with a required field left empty.

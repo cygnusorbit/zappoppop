@@ -112,6 +112,12 @@ class ZapPopPop_Front_Shortcode {
             }
         }
 
+        /* ZAPPOPPOP_INLINE_ONLY: button / on-load / "all the time" embeds become a plain inline embed */
+        $zappoppop_il_cfg = json_decode($row['data'], true);
+        if (isset($zappoppop_il_cfg['settings']['inline_only']) && in_array($zappoppop_il_cfg['settings']['inline_only'], array(true, 1, '1', 'true'), true)) {
+            $atts['mode'] = 'inline';
+        }
+
         if ($atts['mode'] === 'onload') {
             /* ZAPPOPPOP_SC_ONLOAD: footer renderer prints the popup once and forces the load trigger */
             self::register_onload($uid, max(0, (int) $atts['delay']));

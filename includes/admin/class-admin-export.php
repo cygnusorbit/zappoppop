@@ -143,6 +143,14 @@ class ZapPopPop_Admin_Export {
                 return $canon[$uid][$c];
             }
         }
+        /* ZPP_FIELD_ID_FOLLOW: match a renamed field by its 6-character ending */
+        if (preg_match('/-([a-z0-9]{6})$/', $nk, $m) && !empty($canon[$uid])) {
+            foreach ($canon[$uid] as $key => $canonical) {
+                if (substr((string) $key, -7) === '-' . $m[1]) {
+                    return $canonical;
+                }
+            }
+        }
         return null;
     }
 
@@ -245,7 +253,8 @@ class ZapPopPop_Admin_Export {
         $extras     = [];
         $skip       = ['signature', 'quiz_score', '_name', '_phone', '_ip', '_ua'];
         foreach ((array) $rows as $i => $row) {
-            $f = json_decode($row->fields_data, true);
+            require_once ZAPPOPPOP_PATH . 'includes/class-zappoppop-field-aliases.php'; /* ZPP_FIELD_ID_NAME */
+            $f = ZapPopPop_Field_Aliases::apply(json_decode($row->fields_data, true), isset($row->popup_uid) ? $row->popup_uid : $popup_uid);
             $norm = [];
             if (is_array($f)) {
                 foreach ($f as $k => $v) {

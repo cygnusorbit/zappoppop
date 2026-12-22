@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ZapPopPop 1.0.23\n"
+"Project-Id-Version: ZapPopPop 1.0.24\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/zappoppop\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T14:46:43+00:00\n"
+"POT-Creation-Date: 2026-12-22T17:31:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: scripts/make-pot.py\n"
 "X-Domain: zappoppop\n"
@@ -39,54 +39,54 @@ msgstr ""
 msgid "https://profiles.wordpress.org/wppoppop/"
 msgstr ""
 
-#: .patch-backups/_to_delete_addons-lint-tmp.php:14 templates/extend/addons.php:14
+#: .patch-backups/_to_delete_addons-lint-tmp.php:14 .patch-backups/bak-addon-active-green/templates/extend/addons.php:14 .patch-backups/bak-addon-one-click/templates/extend/addons.php:14 templates/extend/addons.php:14
 msgid "Add-ons"
 msgstr ""
 
-#: .patch-backups/_to_delete_addons-lint-tmp.php:16 templates/extend/addons.php:16
+#: .patch-backups/_to_delete_addons-lint-tmp.php:16 .patch-backups/bak-addon-active-green/templates/extend/addons.php:16 .patch-backups/bak-addon-one-click/templates/extend/addons.php:16 templates/extend/addons.php:16
 msgid "Add-ons are separate plugins. WordPress installs and updates them, so ZapPopPop never accepts uploaded code. Modules from an active add-on appear in the list above."
 msgstr ""
 
-#: .patch-backups/_to_delete_addons-lint-tmp.php:19 templates/extend/addons.php:19
+#: .patch-backups/_to_delete_addons-lint-tmp.php:19 .patch-backups/bak-addon-active-green/templates/extend/addons.php:19 .patch-backups/bak-addon-one-click/templates/extend/addons.php:19 templates/extend/addons.php:19
 msgid "Once an add-on is activated, its module appears in the builder under Popup Settings."
 msgstr ""
 
-#: .patch-backups/_to_delete_addons-lint-tmp.php:51 .patch-backups/bak-addon-driven/templates__settings__tab-module.php:46 .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:543 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:563 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:536 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:37 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:47 .patch-backups/bak-toggle-unify/templates__settings__tab-module.php:46 includes/admin/class-admin-assets.php:564 includes/admin/class-zappoppop-list-table.php:31 includes/admin/class-zappoppop-list-table.php:113 includes/admin/class-zappoppop-list-table.php:396 templates/ai-view.php:37 templates/ai-view.php:47 templates/extend/addons.php:51 templates/theme/preview.php:23 templates/theme/preview.php:28
+#: .patch-backups/_to_delete_addons-lint-tmp.php:51 .patch-backups/bak-addon-active-green/templates/extend/addons.php:51 .patch-backups/bak-addon-driven/templates__settings__tab-module.php:46 .patch-backups/bak-addon-one-click/templates/extend/addons.php:48 .patch-backups/bak-addon-one-click/templates/extend/addons.php:99 .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:543 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:563 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:536 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:37 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:47 .patch-backups/bak-toggle-unify/templates__settings__tab-module.php:46 includes/admin/class-admin-assets.php:564 includes/admin/class-zappoppop-list-table.php:31 includes/admin/class-zappoppop-list-table.php:113 includes/admin/class-zappoppop-list-table.php:396 templates/ai-view.php:37 templates/ai-view.php:47 templates/extend/addons.php:51 templates/theme/preview.php:23 templates/theme/preview.php:28
 msgid "Active"
 msgstr ""
 
-#: .patch-backups/_to_delete_addons-lint-tmp.php:53 .patch-backups/bak-addon-driven/templates__settings__tab-module.php:47 .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:544 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:564 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:537 .patch-backups/bak-toggle-unify/templates__settings__tab-module.php:47 includes/admin/class-admin-assets.php:565 includes/admin/class-zappoppop-list-table.php:114 includes/admin/class-zappoppop-list-table.php:396 templates/extend/addons.php:53
+#: .patch-backups/_to_delete_addons-lint-tmp.php:53 .patch-backups/bak-addon-active-green/templates/extend/addons.php:53 .patch-backups/bak-addon-driven/templates__settings__tab-module.php:47 .patch-backups/bak-addon-one-click/templates/extend/addons.php:50 .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:544 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:564 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:537 .patch-backups/bak-toggle-unify/templates__settings__tab-module.php:47 includes/admin/class-admin-assets.php:565 includes/admin/class-zappoppop-list-table.php:114 includes/admin/class-zappoppop-list-table.php:396 templates/extend/addons.php:53
 msgid "Inactive"
 msgstr ""
 
-#: .patch-backups/_to_delete_addons-lint-tmp.php:55 templates/extend/addons.php:55
+#: .patch-backups/_to_delete_addons-lint-tmp.php:55 .patch-backups/bak-addon-active-green/templates/extend/addons.php:55 .patch-backups/bak-addon-one-click/templates/extend/addons.php:52 templates/extend/addons.php:55
 msgid "Not installed"
 msgstr ""
 
 #. translators: %s: add-on version number
-#: .patch-backups/_to_delete_addons-lint-tmp.php:86 .patch-backups/_to_delete_addons-lint-tmp.php:106 templates/extend/addons.php:86 templates/extend/addons.php:106
+#: .patch-backups/_to_delete_addons-lint-tmp.php:86 .patch-backups/_to_delete_addons-lint-tmp.php:106 .patch-backups/bak-addon-active-green/templates/extend/addons.php:86 .patch-backups/bak-addon-active-green/templates/extend/addons.php:106 .patch-backups/bak-addon-one-click/templates/extend/addons.php:83 .patch-backups/bak-addon-one-click/templates/extend/addons.php:112 templates/extend/addons.php:86 templates/extend/addons.php:106
 msgid "Version: %s"
 msgstr ""
 
-#: .patch-backups/_to_delete_addons-lint-tmp.php:92 templates/extend/addons.php:92
+#: .patch-backups/_to_delete_addons-lint-tmp.php:92 .patch-backups/bak-addon-active-green/templates/extend/addons.php:92 .patch-backups/bak-addon-one-click/templates/extend/addons.php:89 templates/extend/addons.php:92
 msgid "(opens in a new tab)"
 msgstr ""
 
 #. translators: %d: number of deleted templates
 #. translators: %d: number of hidden templates
-#: .patch-backups/_to_delete_addons-lint-tmp.php:111 .patch-backups/bak-lib03/templates/library-view.php:82 .patch-backups/bak-lib04/templates/library-view.php:122 .patch-backups/bak-lib06/templates__library-view.php:122 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library-view.php:122 .patch-backups/bak-lib24/templates__library-view.php:127 includes/admin/class-zappoppop-list-table.php:52 includes/admin/class-zappoppop-list-table.php:244 templates/library-view.php:128 templates/extend/addons.php:111
+#: .patch-backups/_to_delete_addons-lint-tmp.php:111 .patch-backups/bak-addon-active-green/templates/extend/addons.php:111 .patch-backups/bak-addon-one-click/templates/extend/addons.php:97 .patch-backups/bak-lib03/templates/library-view.php:82 .patch-backups/bak-lib04/templates/library-view.php:122 .patch-backups/bak-lib06/templates__library-view.php:122 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library-view.php:122 .patch-backups/bak-lib24/templates__library-view.php:127 includes/admin/class-zappoppop-list-table.php:52 includes/admin/class-zappoppop-list-table.php:244 templates/library-view.php:128 templates/extend/addons.php:111
 msgid "Restore"
 msgstr ""
 
-#: .patch-backups/_to_delete_addons-lint-tmp.php:111 .patch-backups/bak-addon-driven/includes__class-zappoppop-modules-installer.php:358 .patch-backups/bak-extend-switch/includes__class-zappoppop-modules-installer.php:352 includes/class-zappoppop-modules-installer.php:355 includes/addons/class-addon-catalog.php:203 templates/extend/addons.php:111
+#: .patch-backups/_to_delete_addons-lint-tmp.php:111 .patch-backups/bak-addon-active-green/templates/extend/addons.php:111 .patch-backups/bak-addon-driven/includes__class-zappoppop-modules-installer.php:358 .patch-backups/bak-addon-one-click/includes/addons/class-addon-catalog.php:203 .patch-backups/bak-addon-one-click/templates/extend/addons.php:97 .patch-backups/bak-extend-switch/includes__class-zappoppop-modules-installer.php:352 includes/class-zappoppop-modules-installer.php:355 includes/addons/class-addon-catalog.php:204 templates/extend/addons.php:111
 msgid "Install"
 msgstr ""
 
-#: .patch-backups/_to_delete_addons-lint-tmp.php:117 templates/extend/addons.php:117
+#: .patch-backups/_to_delete_addons-lint-tmp.php:117 .patch-backups/bak-addon-active-green/templates/extend/addons.php:117 .patch-backups/bak-addon-one-click/templates/extend/addons.php:120 templates/extend/addons.php:117
 msgid "No add-ons match your search."
 msgstr ""
 
-#: .patch-backups/_to_delete_addons-lint-tmp.php:119 templates/extend/addons.php:119
+#: .patch-backups/_to_delete_addons-lint-tmp.php:119 .patch-backups/bak-addon-active-green/templates/extend/addons.php:119 .patch-backups/bak-addon-one-click/templates/extend/addons.php:122 templates/extend/addons.php:119
 msgid "All add-ons are installed. To deactivate or delete an add-on, use Plugins > Installed Plugins."
 msgstr ""
 
@@ -118,11 +118,11 @@ msgstr ""
 msgid "Some custom font lines were not saved. Use one font per line, like: Font Name: url(https://example.com/font.woff2) (https links to .woff2, .woff, .ttf or .otf files only)."
 msgstr ""
 
-#: .patch-backups/bak-addon-driven/includes__ajax__class-ajax-modules.php:24 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:27 .patch-backups/bak-extend-switch/includes__ajax__class-ajax-modules.php:24 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:31 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:20 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:31 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:31 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:20 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:32 .patch-backups/new-display-scope/class-ajax-display-targets.php:18 _to_delete/class-ajax-addons.php:21 includes/class-zappoppop-ai-providers.php:207 includes/admin/class-admin-ai.php:311 includes/admin/class-admin-library-promo.php:49 includes/ajax/class-ajax-builder.php:27 includes/ajax/class-ajax-dash-layout.php:83 includes/ajax/class-ajax-display-targets.php:18 includes/ajax/class-ajax-modules.php:24 includes/ajax/class-ajax-saved-defaults.php:21 includes/ajax/class-ajax-submissions.php:304 includes/ajax/class-ajax-submissions.php:320 includes/ajax/class-ajax-submissions.php:349 includes/ajax/class-ajax-submissions.php:371 includes/ajax/class-ajax-submissions.php:386 includes/ajax/class-ajax-template-bundle.php:20 includes/ajax/class-ajax-templates.php:32 includes/ajax/class-ajax-tools.php:30 includes/ajax/class-ajax-tools.php:283 includes/front/class-front-preview.php:32
+#: .patch-backups/bak-addon-driven/includes__ajax__class-ajax-modules.php:24 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:27 .patch-backups/bak-extend-switch/includes__ajax__class-ajax-modules.php:24 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:27 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:304 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:320 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:349 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:371 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:386 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:27 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:31 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:20 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:31 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:31 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:20 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:32 .patch-backups/new-display-scope/class-ajax-display-targets.php:18 _to_delete/class-ajax-addons.php:21 includes/class-zappoppop-ai-providers.php:207 includes/admin/class-admin-ai.php:311 includes/admin/class-admin-library-promo.php:49 includes/ajax/class-ajax-builder.php:27 includes/ajax/class-ajax-dash-layout.php:83 includes/ajax/class-ajax-display-targets.php:18 includes/ajax/class-ajax-modules.php:24 includes/ajax/class-ajax-saved-defaults.php:21 includes/ajax/class-ajax-submissions.php:304 includes/ajax/class-ajax-submissions.php:320 includes/ajax/class-ajax-submissions.php:349 includes/ajax/class-ajax-submissions.php:371 includes/ajax/class-ajax-submissions.php:386 includes/ajax/class-ajax-template-bundle.php:20 includes/ajax/class-ajax-templates.php:32 includes/ajax/class-ajax-tools.php:30 includes/ajax/class-ajax-tools.php:283 includes/front/class-front-preview.php:32
 msgid "Unauthorized action."
 msgstr ""
 
-#: .patch-backups/bak-addon-driven/includes__ajax__class-ajax-modules.php:32 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:31 .patch-backups/bak-extend-switch/includes__ajax__class-ajax-modules.php:32 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:35 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:24 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:35 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:35 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:24 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:36 .patch-backups/new-display-scope/class-ajax-display-targets.php:26 _to_delete/class-ajax-addons.php:25 includes/admin/class-admin-ai.php:314 includes/admin/class-admin-library-promo.php:52 includes/ajax/class-ajax-builder.php:31 includes/ajax/class-ajax-dash-layout.php:87 includes/ajax/class-ajax-dashboard.php:20 includes/ajax/class-ajax-display-targets.php:26 includes/ajax/class-ajax-modules.php:32 includes/ajax/class-ajax-saved-defaults.php:25 includes/ajax/class-ajax-template-bundle.php:24 includes/ajax/class-ajax-templates.php:36 includes/ajax/class-ajax-tools.php:34 includes/front/class-front-preview.php:36
+#: .patch-backups/bak-addon-driven/includes__ajax__class-ajax-modules.php:32 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:31 .patch-backups/bak-extend-switch/includes__ajax__class-ajax-modules.php:32 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:31 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:31 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:35 .patch-backups/bak-lib20/includes__ajax__class-ajax-template-bundle.php:24 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:35 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:35 .patch-backups/bak-lib24/includes__ajax__class-ajax-template-bundle.php:24 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:36 .patch-backups/new-display-scope/class-ajax-display-targets.php:26 _to_delete/class-ajax-addons.php:25 includes/admin/class-admin-ai.php:314 includes/admin/class-admin-library-promo.php:52 includes/ajax/class-ajax-builder.php:31 includes/ajax/class-ajax-dash-layout.php:87 includes/ajax/class-ajax-dashboard.php:20 includes/ajax/class-ajax-display-targets.php:26 includes/ajax/class-ajax-modules.php:32 includes/ajax/class-ajax-saved-defaults.php:25 includes/ajax/class-ajax-template-bundle.php:24 includes/ajax/class-ajax-templates.php:36 includes/ajax/class-ajax-tools.php:34 includes/front/class-front-preview.php:36
 msgid "Security check failed. Please refresh the page."
 msgstr ""
 
@@ -179,7 +179,7 @@ msgstr ""
 msgid "Uninstall"
 msgstr ""
 
-#: .patch-backups/bak-addon-driven/includes__class-zappoppop-modules-installer.php:361 .patch-backups/bak-addon-driven/templates__settings__tab-module.php:81 .patch-backups/bak-extend-switch/includes__class-zappoppop-modules-installer.php:355 .patch-backups/bak-sub-labels/templates__submissions__table.php:17 .patch-backups/bak-sub-labels/templates__submissions__table.php:184 .patch-backups/bak-sub-order/templates__submissions__table.php:17 .patch-backups/bak-sub-order/templates__submissions__table.php:163 .patch-backups/bak-sub-order2/templates__submissions__table.php:17 .patch-backups/bak-sub-order2/templates__submissions__table.php:179 .patch-backups/bak-toggle-unify/templates__settings__tab-module.php:81 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:17 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:187 admin/js/zappoppop-i18n-catalog.js:154 includes/class-zappoppop-modules-installer.php:358 templates/settings/tab-module.php:80 templates/submissions/table.php:17 templates/submissions/table.php:190
+#: .patch-backups/bak-addon-driven/includes__class-zappoppop-modules-installer.php:361 .patch-backups/bak-addon-driven/templates__settings__tab-module.php:81 .patch-backups/bak-extend-switch/includes__class-zappoppop-modules-installer.php:355 .patch-backups/bak-field-id-follow/templates/submissions/table.php:17 .patch-backups/bak-field-id-follow/templates/submissions/table.php:190 .patch-backups/bak-field-id-name/templates/submissions/table.php:17 .patch-backups/bak-field-id-name/templates/submissions/table.php:196 .patch-backups/bak-sub-labels/templates__submissions__table.php:17 .patch-backups/bak-sub-labels/templates__submissions__table.php:184 .patch-backups/bak-sub-order/templates__submissions__table.php:17 .patch-backups/bak-sub-order/templates__submissions__table.php:163 .patch-backups/bak-sub-order2/templates__submissions__table.php:17 .patch-backups/bak-sub-order2/templates__submissions__table.php:179 .patch-backups/bak-toggle-unify/templates__settings__tab-module.php:81 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:17 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:187 admin/js/zappoppop-i18n-catalog.js:154 includes/class-zappoppop-modules-installer.php:358 templates/settings/tab-module.php:80 templates/submissions/table.php:17 templates/submissions/table.php:198
 msgid "Delete"
 msgstr ""
 
@@ -494,224 +494,236 @@ msgstr ""
 msgid "No modules found."
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:9 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:9 includes/class-zappoppop-builder-theme.php:1278 includes/class-zappoppop-module-strings.php:17 templates/builder/settings/acc-01-canvas-styling.php:9
+#: .patch-backups/bak-addon-one-click/includes/addons/class-addon-catalog.php:191 .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:542 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:562 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:535 admin/js/zappoppop-i18n-catalog.js:21 includes/addons/class-addon-catalog.php:191 includes/admin/class-admin-assets.php:563
+msgid "Activate"
+msgstr ""
+
+#: .patch-backups/bak-addon-one-click/includes/addons/class-addon-catalog.php:198 includes/addons/class-addon-catalog.php:198
+msgid "Get add-on"
+msgstr ""
+
+#: .patch-backups/bak-addon-one-click/includes/addons/class-addon-catalog.php:209 includes/addons/class-addon-catalog.php:210
+msgid "View on WordPress.org"
+msgstr ""
+
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:9 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:9 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:9 includes/class-zappoppop-builder-theme.php:1278 includes/class-zappoppop-module-strings.php:17 templates/builder/settings/acc-01-canvas-styling.php:9
 msgid "Canvas Settings"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:15 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:15 templates/builder/settings/acc-01-canvas-styling.php:15
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:15 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:15 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:15 templates/builder/settings/acc-01-canvas-styling.php:15
 msgid "Select Canvas to Configure"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:23 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:23 includes/class-zappoppop-builder-theme.php:1287 templates/builder/settings/acc-01-canvas-styling.php:23
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:23 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:23 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:23 includes/class-zappoppop-builder-theme.php:1287 templates/builder/settings/acc-01-canvas-styling.php:23
 msgid "General & Color"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:24 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:24 includes/class-zappoppop-builder-theme.php:1288 templates/builder/settings/acc-01-canvas-styling.php:24
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:24 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:24 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:24 includes/class-zappoppop-builder-theme.php:1288 templates/builder/settings/acc-01-canvas-styling.php:24
 msgid "Canvas Logic"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:30 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:30 templates/builder/settings/acc-01-canvas-styling.php:30
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:30 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:30 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:30 templates/builder/settings/acc-01-canvas-styling.php:30
 msgid "Canvas Name"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:31 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:31 templates/builder/settings/acc-01-canvas-styling.php:31
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:31 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:31 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:31 templates/builder/settings/acc-01-canvas-styling.php:31
 msgid "e.g. Lead Opt-in, Thank You..."
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:35 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:35 templates/builder/settings/acc-01-canvas-styling.php:35
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:35 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:35 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:35 templates/builder/settings/acc-01-canvas-styling.php:35
 msgid "Canvas Size (Width × Height px)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:38 .patch-backups/bak-divider/templates__builder__drawer-inspector.php:386 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:38 includes/class-zappoppop-builder-theme.php:1404 templates/builder/drawer-inspector.php:345 templates/builder/panel-properties.php:30 templates/builder/elements/elem-01-shape.php:28 templates/builder/elements/elem-03-video.php:11 templates/builder/elements/tab-style-full.php:488 templates/builder/settings/acc-01-canvas-styling.php:38
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:38 .patch-backups/bak-divider/templates__builder__drawer-inspector.php:386 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:38 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:38 includes/class-zappoppop-builder-theme.php:1404 templates/builder/drawer-inspector.php:345 templates/builder/panel-properties.php:30 templates/builder/elements/elem-01-shape.php:28 templates/builder/elements/elem-03-video.php:11 templates/builder/elements/tab-style-full.php:488 templates/builder/settings/acc-01-canvas-styling.php:38
 msgid "Width (px)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:42 .patch-backups/bak-divider/templates__builder__drawer-inspector.php:390 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:42 includes/class-zappoppop-builder-theme.php:1404 templates/builder/drawer-inspector.php:349 templates/builder/panel-properties.php:31 templates/builder/elements/elem-01-shape.php:32 templates/builder/elements/elem-03-video.php:15 templates/builder/settings/acc-01-canvas-styling.php:42
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:42 .patch-backups/bak-divider/templates__builder__drawer-inspector.php:390 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:42 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:42 includes/class-zappoppop-builder-theme.php:1404 templates/builder/drawer-inspector.php:349 templates/builder/panel-properties.php:31 templates/builder/elements/elem-01-shape.php:32 templates/builder/elements/elem-03-video.php:15 templates/builder/settings/acc-01-canvas-styling.php:42
 msgid "Height (px)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:50 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:50 templates/builder/settings/acc-01-canvas-styling.php:50
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:50 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:50 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:50 templates/builder/settings/acc-01-canvas-styling.php:50
 msgid "Element Overflow (Edit & Pre)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:52 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:52 templates/builder/settings/acc-01-canvas-styling.php:52
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:52 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:52 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:52 templates/builder/settings/acc-01-canvas-styling.php:52
 msgid "Allow canvas element overflow in the editor and the live preview"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:61 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:61 templates/builder/settings/acc-01-canvas-styling.php:61
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:61 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:61 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:61 templates/builder/settings/acc-01-canvas-styling.php:61
 msgid "Element Overflow (Edit Only)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:63 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:63 templates/builder/settings/acc-01-canvas-styling.php:63
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:63 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:63 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:63 templates/builder/settings/acc-01-canvas-styling.php:63
 msgid "Allow canvas element overflow in the editor only"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:72 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:72 templates/builder/settings/acc-01-canvas-styling.php:72
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:72 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:72 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:72 templates/builder/settings/acc-01-canvas-styling.php:72
 msgid "Show Default Close Button"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:74 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:74 templates/builder/settings/acc-01-canvas-styling.php:74
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:74 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:74 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:74 templates/builder/settings/acc-01-canvas-styling.php:74
 msgid "Show the default close button on this canvas"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:83 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:83 templates/builder/settings/acc-01-canvas-styling.php:83
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:83 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:83 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:83 templates/builder/settings/acc-01-canvas-styling.php:83
 msgid "Click Background to Close"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:85 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:85 templates/builder/settings/acc-01-canvas-styling.php:85
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:85 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:85 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:85 templates/builder/settings/acc-01-canvas-styling.php:85
 msgid "Close the popup when the background outside it is clicked"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:93 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:93 templates/builder/settings/acc-01-canvas-styling.php:93
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:93 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:93 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:93 templates/builder/settings/acc-01-canvas-styling.php:105
 msgid "AUTO-CLOSE Countdown (Seconds)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:96 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:96 templates/builder/settings/acc-01-canvas-styling.php:96
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:96 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:96 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:96 templates/builder/settings/acc-01-canvas-styling.php:108
 msgid "sec (0 = disabled)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:98 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:98 templates/builder/settings/acc-01-canvas-styling.php:98
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:98 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:98 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:98 templates/builder/settings/acc-01-canvas-styling.php:110
 msgid "Automatically dismisses the popup after specified duration."
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:105 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:105 templates/builder/settings/acc-01-canvas-styling.php:105
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:105 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:105 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:105 templates/builder/settings/acc-01-canvas-styling.php:117
 msgid "Canvas Color"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:106 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:106 templates/builder/settings/acc-01-canvas-styling.php:106
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:106 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:106 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:106 templates/builder/settings/acc-01-canvas-styling.php:118
 msgid "Toggle Transparent Background (Click to Enable / Disable)"
 msgstr ""
 
 #. translators: 1: Font Awesome icon class, 2: Dashicons icon class
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:106 .patch-backups/bak-divider/templates__builder__ribbon.php:55 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:106 templates/builder/layers-panel.php:16 templates/builder/ribbon.php:56 templates/builder/elements/elem-07-icon.php:8 templates/builder/elements/tab-style-full.php:27 templates/builder/elements/tab-style-full.php:28 templates/builder/elements/tab-style-full.php:36 templates/builder/elements/tab-style-full.php:42 templates/builder/elements/tab-style-full.php:43 templates/builder/elements/tab-style-full.php:51 templates/builder/settings/acc-01-canvas-styling.php:106
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:106 .patch-backups/bak-divider/templates__builder__ribbon.php:55 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:106 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:106 templates/builder/layers-panel.php:16 templates/builder/ribbon.php:56 templates/builder/elements/elem-07-icon.php:8 templates/builder/elements/tab-style-full.php:27 templates/builder/elements/tab-style-full.php:28 templates/builder/elements/tab-style-full.php:36 templates/builder/elements/tab-style-full.php:42 templates/builder/elements/tab-style-full.php:43 templates/builder/elements/tab-style-full.php:51 templates/builder/settings/acc-01-canvas-styling.php:118
 msgid "\" aria-label=\""
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:106 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:106 templates/builder/settings/acc-01-canvas-styling.php:106
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:106 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:106 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:106 templates/builder/settings/acc-01-canvas-styling.php:118
 msgid "Toggle Transparent Background"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:109 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:109 includes/class-zappoppop-builder-theme.php:1304 templates/builder/settings/acc-01-canvas-styling.php:109
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:109 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:109 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:109 includes/class-zappoppop-builder-theme.php:1304 templates/builder/settings/acc-01-canvas-styling.php:121
 msgid "Solid Background Color"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:110 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:110 templates/builder/elements/tab-style-full.php:157 templates/builder/settings/acc-01-canvas-styling.php:110
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:110 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:110 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:110 templates/builder/elements/tab-style-full.php:157 templates/builder/settings/acc-01-canvas-styling.php:122
 msgid "Linear Gradient"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:120 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:120 templates/builder/settings/acc-01-canvas-styling.php:129
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:120 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:120 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:129 templates/builder/settings/acc-01-canvas-styling.php:141
 msgid "Color 1"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:124 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:124 templates/builder/settings/acc-01-canvas-styling.php:133
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:124 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:124 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:133 templates/builder/settings/acc-01-canvas-styling.php:145
 msgid "Color 2"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:128 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:128 templates/builder/settings/acc-01-canvas-styling.php:137
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:128 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:128 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:137 templates/builder/settings/acc-01-canvas-styling.php:149
 msgid "Gradient Angle (0-360°)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:134 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:134 templates/builder/elements/elem-01-shape.php:66 templates/builder/elements/tab-style-full.php:506 templates/builder/settings/acc-01-canvas-styling.php:120
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:134 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:134 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:120 templates/builder/elements/elem-01-shape.php:66 templates/builder/elements/tab-style-full.php:506 templates/builder/settings/acc-01-canvas-styling.php:132
 msgid "Radius (px)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:136 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:136 templates/builder/settings/acc-01-canvas-styling.php:122
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:136 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:136 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:122 templates/builder/settings/acc-01-canvas-styling.php:134
 msgid "Canvas corner radius in pixels"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:143 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:143 templates/builder/settings/acc-01-canvas-styling.php:144
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:143 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:143 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:144 templates/builder/settings/acc-01-canvas-styling.php:156
 msgid "Snap to Object"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:145 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:145 templates/builder/settings/acc-01-canvas-styling.php:146
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:145 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:145 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:146 templates/builder/settings/acc-01-canvas-styling.php:158
 msgid "Snap to other objects while dragging (hold Alt to bypass)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:149 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:149 templates/builder/settings/acc-01-canvas-styling.php:150
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:149 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:149 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:150 templates/builder/settings/acc-01-canvas-styling.php:162
 msgid "Snap to the edges and centers of other objects while dragging (hold Alt to bypass)."
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:158 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:158 templates/builder/settings/acc-01-canvas-styling.php:159
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:158 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:158 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:159 templates/builder/settings/acc-01-canvas-styling.php:171
 msgid "Canvas Elements:"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:159 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:159 templates/builder/settings/acc-01-canvas-styling.php:160
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:159 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:159 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:160 templates/builder/settings/acc-01-canvas-styling.php:172
 msgid "0 Elements"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:166 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:166 templates/builder/settings/acc-01-canvas-styling.php:167
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:166 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:166 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:167 templates/builder/settings/acc-01-canvas-styling.php:179
 msgid "Conditional Logic Locked:"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:166 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:166 templates/builder/settings/acc-01-canvas-styling.php:167
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:166 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:166 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:167 templates/builder/settings/acc-01-canvas-styling.php:179
 msgid "Add at least one element to this canvas to enable conditional triggers or sequential rules."
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:173 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:173 templates/builder/elements/tab-logic-conditional.php:8 templates/builder/settings/acc-01-canvas-styling.php:174
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:173 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:173 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:174 templates/builder/elements/tab-logic-conditional.php:8 templates/builder/settings/acc-01-canvas-styling.php:186
 msgid "Enable Conditional Logic"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:175 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:175 templates/builder/settings/acc-01-canvas-styling.php:176
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:175 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:175 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:176 templates/builder/settings/acc-01-canvas-styling.php:188
 msgid "Enable conditional logic for this canvas"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:180 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:180 templates/builder/settings/acc-01-canvas-styling.php:181
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:180 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:180 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:181 templates/builder/settings/acc-01-canvas-styling.php:193
 msgid "Control whether this canvas is displayed or skipped based on user input from prior steps."
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:186 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:186 templates/builder/settings/acc-01-canvas-styling.php:187
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:186 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:186 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:187 templates/builder/settings/acc-01-canvas-styling.php:199
 msgid "Condition: Trigger Field"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:191 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:191 templates/builder/settings/acc-01-canvas-styling.php:192
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:191 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:191 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:192 templates/builder/settings/acc-01-canvas-styling.php:204
 msgid "Operator"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:193 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:193 templates/builder/settings/acc-01-canvas-styling.php:194
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:193 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:193 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:194 templates/builder/settings/acc-01-canvas-styling.php:206
 msgid "Equals (Exact Match)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:194 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:194 templates/builder/settings/acc-01-canvas-styling.php:195
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:194 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:194 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:195 templates/builder/settings/acc-01-canvas-styling.php:207
 msgid "Does Not Equal"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:195 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:195 templates/builder/settings/acc-01-canvas-styling.php:196
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:195 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:195 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:196 templates/builder/settings/acc-01-canvas-styling.php:208
 msgid "Contains Value"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:196 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:196 templates/builder/settings/acc-01-canvas-styling.php:197
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:196 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:196 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:197 templates/builder/settings/acc-01-canvas-styling.php:209
 msgid "Greater Than (>)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:197 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:197 templates/builder/settings/acc-01-canvas-styling.php:198
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:197 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:197 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:198 templates/builder/settings/acc-01-canvas-styling.php:210
 msgid "Less Than (<)"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:198 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:198 templates/builder/settings/acc-01-canvas-styling.php:199
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:198 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:198 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:199 templates/builder/settings/acc-01-canvas-styling.php:211
 msgid "Is Filled / Not Empty"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:202 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:202 templates/builder/settings/acc-01-canvas-styling.php:203
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:202 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:202 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:203 templates/builder/settings/acc-01-canvas-styling.php:215
 msgid "Expected Value"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:203 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:203 templates/builder/settings/acc-01-canvas-styling.php:204
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:203 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:203 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:204 templates/builder/settings/acc-01-canvas-styling.php:216
 msgid "e.g. Yes, 100, promo"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:206 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:206 templates/builder/settings/acc-01-canvas-styling.php:207
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:206 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:206 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:207 templates/builder/settings/acc-01-canvas-styling.php:219
 msgid "Action If True"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:208 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:208 templates/builder/settings/acc-01-canvas-styling.php:209
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:208 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:208 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:209 templates/builder/settings/acc-01-canvas-styling.php:221
 msgid "Display This Canvas"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:209 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:209 templates/builder/settings/acc-01-canvas-styling.php:210
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:209 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:209 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:210 templates/builder/settings/acc-01-canvas-styling.php:222
 msgid "Skip to Next Canvas"
 msgstr ""
 
-#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:210 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:210 templates/builder/settings/acc-01-canvas-styling.php:211
+#: .patch-backups/bak-color-pair/acc-01-canvas-styling.php:210 .patch-backups/bak-gradient-fullwidth/acc-01-canvas-styling.php:210 .patch-backups/bak-inline-only/templates/builder/settings/acc-01-canvas-styling.php:211 templates/builder/settings/acc-01-canvas-styling.php:223
 msgid "Redirect Visitor"
 msgstr ""
 
@@ -854,10 +866,6 @@ msgstr ""
 msgid "Activating…"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:542 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:562 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:535 admin/js/zappoppop-i18n-catalog.js:21 includes/addons/class-addon-catalog.php:191 includes/admin/class-admin-assets.php:563
-msgid "Activate"
-msgstr ""
-
 #: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:545 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:565 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:538 admin/js/zappoppop-i18n-catalog.js:29 includes/admin/class-admin-assets.php:566
 msgid "Add-on installed. Click Activate to turn it on."
 msgstr ""
@@ -890,74 +898,74 @@ msgstr ""
 msgid "Add-on deactivated. Reloading…"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:51 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:300 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:335 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:381 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:408 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:448 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:486 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:814 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:816 .patch-backups/bak-display-scope/includes__class-zappoppop-settings-reset.php:55 .patch-backups/bak-legacy-global/includes__class-zappoppop-settings-reset.php:55 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:63 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:168 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:229 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:291 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:475 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:536 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:63 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:168 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:229 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:291 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:475 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:536 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:63 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:168 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:229 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:291 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:475 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:536 .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:55 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:64 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:169 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:230 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:292 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:476 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:537 includes/class-zappoppop-builder-theme.php:708 includes/class-zappoppop-builder-theme.php:710 includes/class-zappoppop-settings-reset.php:55 includes/ajax/class-ajax-builder.php:51 includes/ajax/class-ajax-builder.php:310 includes/ajax/class-ajax-builder.php:345 includes/ajax/class-ajax-builder.php:391 includes/ajax/class-ajax-builder.php:418 includes/ajax/class-ajax-builder.php:458 includes/ajax/class-ajax-builder.php:496 includes/ajax/class-ajax-builder.php:824 includes/ajax/class-ajax-builder.php:826 includes/ajax/class-ajax-dashboard.php:47 includes/ajax/class-ajax-dashboard.php:128 includes/ajax/class-ajax-dashboard.php:169 includes/ajax/class-ajax-settings.php:24 includes/ajax/class-ajax-settings.php:78 includes/ajax/class-ajax-templates.php:64 includes/ajax/class-ajax-templates.php:169 includes/ajax/class-ajax-templates.php:230 includes/ajax/class-ajax-templates.php:292 includes/ajax/class-ajax-templates.php:476 includes/ajax/class-ajax-templates.php:537 includes/ajax/class-ajax-tools.php:298 includes/ajax/class-ajax-tools.php:342 includes/ajax/class-ajax-tools.php:367 includes/ajax/class-ajax-tools.php:391 includes/ajax/class-ajax-tools.php:420 includes/ajax/class-ajax-tools.php:455
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:51 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:300 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:335 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:381 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:408 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:448 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:486 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:814 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:816 .patch-backups/bak-display-scope/includes__class-zappoppop-settings-reset.php:55 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:51 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:315 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:350 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:396 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:423 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:463 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:501 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:829 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:831 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:51 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:310 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:345 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:391 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:418 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:458 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:496 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:824 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:826 .patch-backups/bak-legacy-global/includes__class-zappoppop-settings-reset.php:55 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:63 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:168 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:229 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:291 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:475 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:536 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:63 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:168 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:229 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:291 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:475 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:536 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:63 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:168 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:229 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:291 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:475 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:536 .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:55 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:64 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:169 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:230 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:292 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:476 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:537 includes/class-zappoppop-builder-theme.php:708 includes/class-zappoppop-builder-theme.php:710 includes/class-zappoppop-settings-reset.php:55 includes/ajax/class-ajax-builder.php:51 includes/ajax/class-ajax-builder.php:315 includes/ajax/class-ajax-builder.php:350 includes/ajax/class-ajax-builder.php:396 includes/ajax/class-ajax-builder.php:423 includes/ajax/class-ajax-builder.php:463 includes/ajax/class-ajax-builder.php:501 includes/ajax/class-ajax-builder.php:830 includes/ajax/class-ajax-builder.php:832 includes/ajax/class-ajax-dashboard.php:47 includes/ajax/class-ajax-dashboard.php:128 includes/ajax/class-ajax-dashboard.php:169 includes/ajax/class-ajax-settings.php:24 includes/ajax/class-ajax-settings.php:78 includes/ajax/class-ajax-templates.php:64 includes/ajax/class-ajax-templates.php:169 includes/ajax/class-ajax-templates.php:230 includes/ajax/class-ajax-templates.php:292 includes/ajax/class-ajax-templates.php:476 includes/ajax/class-ajax-templates.php:537 includes/ajax/class-ajax-tools.php:298 includes/ajax/class-ajax-tools.php:342 includes/ajax/class-ajax-tools.php:367 includes/ajax/class-ajax-tools.php:391 includes/ajax/class-ajax-tools.php:420 includes/ajax/class-ajax-tools.php:455
 msgid "Unauthorized user capability."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:62 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:311 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:346 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:392 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:419 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:459 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:497 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:829 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:831 .patch-backups/bak-display-scope/includes__class-zappoppop-settings-reset.php:66 .patch-backups/bak-legacy-global/includes__class-zappoppop-settings-reset.php:66 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:74 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:179 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:240 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:302 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:486 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:547 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:74 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:179 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:240 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:302 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:486 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:547 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:74 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:179 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:240 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:302 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:486 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:547 .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:66 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:75 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:180 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:241 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:303 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:487 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:548 includes/class-zappoppop-builder-theme.php:723 includes/class-zappoppop-builder-theme.php:725 includes/class-zappoppop-settings-reset.php:66 includes/ajax/class-ajax-builder.php:62 includes/ajax/class-ajax-builder.php:321 includes/ajax/class-ajax-builder.php:356 includes/ajax/class-ajax-builder.php:402 includes/ajax/class-ajax-builder.php:429 includes/ajax/class-ajax-builder.php:469 includes/ajax/class-ajax-builder.php:507 includes/ajax/class-ajax-builder.php:839 includes/ajax/class-ajax-builder.php:841 includes/ajax/class-ajax-dashboard.php:58 includes/ajax/class-ajax-dashboard.php:139 includes/ajax/class-ajax-dashboard.php:180 includes/ajax/class-ajax-settings.php:35 includes/ajax/class-ajax-settings.php:89 includes/ajax/class-ajax-submissions.php:32 includes/ajax/class-ajax-submissions.php:102 includes/ajax/class-ajax-submissions.php:208 includes/ajax/class-ajax-submissions.php:210 includes/ajax/class-ajax-submissions.php:343 includes/ajax/class-ajax-submissions.php:365 includes/ajax/class-ajax-templates.php:75 includes/ajax/class-ajax-templates.php:180 includes/ajax/class-ajax-templates.php:241 includes/ajax/class-ajax-templates.php:303 includes/ajax/class-ajax-templates.php:487 includes/ajax/class-ajax-templates.php:548 includes/ajax/class-ajax-tools.php:309 includes/ajax/class-ajax-tools.php:353 includes/ajax/class-ajax-tools.php:378 includes/ajax/class-ajax-tools.php:402 includes/ajax/class-ajax-tools.php:431 includes/ajax/class-ajax-tools.php:466
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:62 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:311 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:346 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:392 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:419 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:459 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:497 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:829 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:831 .patch-backups/bak-display-scope/includes__class-zappoppop-settings-reset.php:66 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:62 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:326 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:361 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:407 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:434 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:474 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:512 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:844 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:846 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:32 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:102 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:208 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:210 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:343 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:365 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:62 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:321 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:356 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:402 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:429 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:469 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:507 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:839 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:841 .patch-backups/bak-legacy-global/includes__class-zappoppop-settings-reset.php:66 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:74 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:179 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:240 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:302 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:486 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:547 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:74 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:179 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:240 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:302 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:486 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:547 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:74 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:179 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:240 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:302 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:486 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:547 .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:66 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:75 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:180 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:241 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:303 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:487 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:548 includes/class-zappoppop-builder-theme.php:723 includes/class-zappoppop-builder-theme.php:725 includes/class-zappoppop-settings-reset.php:66 includes/ajax/class-ajax-builder.php:62 includes/ajax/class-ajax-builder.php:326 includes/ajax/class-ajax-builder.php:361 includes/ajax/class-ajax-builder.php:407 includes/ajax/class-ajax-builder.php:434 includes/ajax/class-ajax-builder.php:474 includes/ajax/class-ajax-builder.php:512 includes/ajax/class-ajax-builder.php:845 includes/ajax/class-ajax-builder.php:847 includes/ajax/class-ajax-dashboard.php:58 includes/ajax/class-ajax-dashboard.php:139 includes/ajax/class-ajax-dashboard.php:180 includes/ajax/class-ajax-settings.php:35 includes/ajax/class-ajax-settings.php:89 includes/ajax/class-ajax-submissions.php:32 includes/ajax/class-ajax-submissions.php:102 includes/ajax/class-ajax-submissions.php:208 includes/ajax/class-ajax-submissions.php:210 includes/ajax/class-ajax-submissions.php:343 includes/ajax/class-ajax-submissions.php:365 includes/ajax/class-ajax-templates.php:75 includes/ajax/class-ajax-templates.php:180 includes/ajax/class-ajax-templates.php:241 includes/ajax/class-ajax-templates.php:303 includes/ajax/class-ajax-templates.php:487 includes/ajax/class-ajax-templates.php:548 includes/ajax/class-ajax-tools.php:309 includes/ajax/class-ajax-tools.php:353 includes/ajax/class-ajax-tools.php:378 includes/ajax/class-ajax-tools.php:402 includes/ajax/class-ajax-tools.php:431 includes/ajax/class-ajax-tools.php:466
 msgid "Invalid security token."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:71 .patch-backups/bak-sub-labels/templates__submissions__table.php:93 .patch-backups/bak-sub-order/templates__submissions__table.php:72 .patch-backups/bak-sub-order2/templates__submissions__table.php:88 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:96 admin/js/zappoppop-i18n-catalog.js:543 includes/ajax/class-ajax-builder.php:71 templates/dashboard-overview.php:82 templates/builder/header.php:24 templates/payments/table.php:40 templates/submissions/table.php:99
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:71 .patch-backups/bak-field-id-follow/templates/submissions/table.php:99 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:71 .patch-backups/bak-field-id-name/templates/submissions/table.php:99 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:71 .patch-backups/bak-sub-labels/templates__submissions__table.php:93 .patch-backups/bak-sub-order/templates__submissions__table.php:72 .patch-backups/bak-sub-order2/templates__submissions__table.php:88 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:96 admin/js/zappoppop-i18n-catalog.js:543 includes/ajax/class-ajax-builder.php:71 templates/dashboard-overview.php:82 templates/builder/header.php:24 templates/payments/table.php:40 templates/submissions/table.php:101
 msgid "Untitled Popup"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:84 includes/ajax/class-ajax-builder.php:84
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:84 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:84 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:84 includes/ajax/class-ajax-builder.php:84
 msgid "Malformed JSON definition."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:202 includes/ajax/class-ajax-builder.php:212
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:202 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:217 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:212 includes/ajax/class-ajax-builder.php:217
 msgid "Popup configuration saved successfully!"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:320 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:400 includes/ajax/class-ajax-builder.php:330 includes/ajax/class-ajax-builder.php:410
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:320 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:400 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:335 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:415 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:330 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:410 includes/ajax/class-ajax-builder.php:335 includes/ajax/class-ajax-builder.php:415
 msgid "Missing campaign UID."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:325 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:467 includes/ajax/class-ajax-builder.php:335 includes/ajax/class-ajax-builder.php:477
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:325 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:467 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:340 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:482 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:335 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:477 includes/ajax/class-ajax-builder.php:340 includes/ajax/class-ajax-builder.php:482
 msgid "Popup not found."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:354 includes/ajax/class-ajax-builder.php:364
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:354 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:369 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:364 includes/ajax/class-ajax-builder.php:369
 msgid "Source popup not found."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:375 includes/ajax/class-ajax-builder.php:385
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:375 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:390 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:385 includes/ajax/class-ajax-builder.php:390
 msgid "Popup duplicated successfully!"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:403 includes/ajax/class-ajax-builder.php:413
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:403 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:418 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:413 includes/ajax/class-ajax-builder.php:418
 msgid "Popup removed successfully."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:426 includes/ajax/class-ajax-builder.php:436
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:426 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:441 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:436 includes/ajax/class-ajax-builder.php:441
 msgid "No popups were selected for deletion."
 msgstr ""
 
 #. translators: %d: number of popup campaigns removed.
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:439 includes/ajax/class-ajax-builder.php:449
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:439 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:454 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:449 includes/ajax/class-ajax-builder.php:454
 msgid "Successfully removed %d popup campaign."
 msgid_plural "Successfully removed %d popup campaigns."
 msgstr[0] ""
 msgstr[1] ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:543 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:571 includes/ajax/class-ajax-builder.php:553 includes/ajax/class-ajax-builder.php:581
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:543 .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:571 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:558 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:586 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:553 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:581 includes/ajax/class-ajax-builder.php:558 includes/ajax/class-ajax-builder.php:586
 msgid "Invalid JSON definition."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:558 includes/ajax/class-ajax-builder.php:568
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:558 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:573 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:568 includes/ajax/class-ajax-builder.php:573
 msgid "Imported Popup"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:583 includes/ajax/class-ajax-builder.php:593
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:583 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:598 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:593 includes/ajax/class-ajax-builder.php:598
 msgid "Database error: could not import popup. Try Tools > Repair Tables."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:585 includes/ajax/class-ajax-builder.php:595
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:585 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:600 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:595 includes/ajax/class-ajax-builder.php:600
 msgid "Popup imported successfully!"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__class-zappoppop-settings-reset.php:45 .patch-backups/bak-legacy-global/includes__class-zappoppop-settings-reset.php:45 .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:45 includes/class-zappoppop-settings-reset.php:45 includes/admin/class-admin-export.php:210 includes/ajax/class-ajax-frontend.php:246 includes/ajax/class-ajax-frontend.php:283 includes/ajax/class-ajax-guide.php:13 includes/ajax/class-ajax-settings.php:14
+#: .patch-backups/bak-display-scope/includes__class-zappoppop-settings-reset.php:45 .patch-backups/bak-field-id-follow/includes/admin/class-admin-export.php:210 .patch-backups/bak-field-id-name/includes/admin/class-admin-export.php:218 .patch-backups/bak-legacy-global/includes__class-zappoppop-settings-reset.php:45 .patch-backups/bak-lib21/includes__class-zappoppop-settings-reset.php:45 includes/class-zappoppop-settings-reset.php:45 includes/admin/class-admin-export.php:218 includes/ajax/class-ajax-frontend.php:246 includes/ajax/class-ajax-frontend.php:283 includes/ajax/class-ajax-guide.php:13 includes/ajax/class-ajax-settings.php:14
 msgid "Unauthorized capability."
 msgstr ""
 
@@ -1842,6 +1850,147 @@ msgstr ""
 msgid "Hide Elements Ribbon"
 msgstr ""
 
+#: .patch-backups/bak-field-id-follow/includes/admin/class-admin-export.php:152 .patch-backups/bak-field-id-name/includes/admin/class-admin-export.php:160 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:38 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:108 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:215 includes/admin/class-admin-export.php:160 includes/ajax/class-ajax-submissions.php:38 includes/ajax/class-ajax-submissions.php:108 includes/ajax/class-ajax-submissions.php:215
+msgid "Unauthorized"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/includes/admin/class-admin-export.php:158 .patch-backups/bak-field-id-follow/includes/admin/class-admin-export.php:217 .patch-backups/bak-field-id-name/includes/admin/class-admin-export.php:166 .patch-backups/bak-field-id-name/includes/admin/class-admin-export.php:225 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:259 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:301 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:317 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:383 includes/admin/class-admin-export.php:166 includes/admin/class-admin-export.php:225 includes/ajax/class-ajax-frontend.php:250 includes/ajax/class-ajax-frontend.php:287 includes/ajax/class-ajax-submissions.php:259 includes/ajax/class-ajax-submissions.php:301 includes/ajax/class-ajax-submissions.php:317 includes/ajax/class-ajax-submissions.php:383
+msgid "Security verification failed."
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/includes/admin/class-admin-export.php:174 .patch-backups/bak-field-id-name/includes/admin/class-admin-export.php:182 admin/js/builder/registry/registry-label.js:10 includes/admin/class-admin-export.php:182 includes/ajax/class-ajax-frontend.php:197
+msgid "IP Address"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:16 .patch-backups/bak-field-id-name/templates/submissions/table.php:16 .patch-backups/bak-sub-labels/templates__submissions__table.php:16 .patch-backups/bak-sub-order/templates__submissions__table.php:16 .patch-backups/bak-sub-order2/templates__submissions__table.php:16 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:16 templates/submissions/table.php:16
+msgid "Bulk actions"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:18 .patch-backups/bak-field-id-name/templates/submissions/table.php:18 .patch-backups/bak-sub-labels/templates__submissions__table.php:18 .patch-backups/bak-sub-order/templates__submissions__table.php:18 .patch-backups/bak-sub-order2/templates__submissions__table.php:18 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:18 templates/submissions/table.php:18
+msgid "Anonymize (GDPR)"
+msgstr ""
+
+#. translators: %s: label name
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:20 .patch-backups/bak-field-id-name/templates/submissions/table.php:20 .patch-backups/bak-sub-labels/templates__submissions__table.php:20 .patch-backups/bak-sub-order/templates__submissions__table.php:20 .patch-backups/bak-sub-order2/templates__submissions__table.php:20 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:20 templates/submissions/table.php:20
+msgid "Add label: %s"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:22 .patch-backups/bak-field-id-name/templates/submissions/table.php:22 .patch-backups/bak-sub-labels/templates__submissions__table.php:22 .patch-backups/bak-sub-order/templates__submissions__table.php:22 .patch-backups/bak-sub-order2/templates__submissions__table.php:22 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:22 templates/submissions/table.php:22
+msgid "Remove all labels"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:24 .patch-backups/bak-field-id-name/templates/submissions/table.php:24 .patch-backups/bak-sub-labels/templates__submissions__table.php:24 .patch-backups/bak-sub-order/templates__submissions__table.php:24 .patch-backups/bak-sub-order2/templates__submissions__table.php:24 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:24 templates/builder/elements/elem-04-label.php:28 templates/submissions/table.php:24
+msgid "Apply"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:56 .patch-backups/bak-field-id-name/templates/submissions/table.php:56 .patch-backups/bak-sub-labels/templates__submissions__table.php:56 .patch-backups/bak-sub-order/templates__submissions__table.php:56 .patch-backups/bak-sub-order2/templates__submissions__table.php:56 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:56 templates/submissions/table.php:56
+msgid "No leads captured yet. Published popups with form elements will log submission records here."
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:95 .patch-backups/bak-field-id-name/templates/submissions/table.php:95 .patch-backups/bak-sub-labels/templates__submissions__table.php:89 .patch-backups/bak-sub-order/templates__submissions__table.php:68 .patch-backups/bak-sub-order2/templates__submissions__table.php:84 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:92 templates/partials/dash-bar.php:87 templates/submissions/header.php:83 templates/submissions/table.php:97
+msgid "Unread"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:175 .patch-backups/bak-field-id-follow/templates/submissions/table.php:219 .patch-backups/bak-field-id-name/templates/submissions/table.php:181 .patch-backups/bak-field-id-name/templates/submissions/table.php:225 .patch-backups/bak-sub-labels/templates__submissions__table.php:169 .patch-backups/bak-sub-labels/templates__submissions__table.php:213 .patch-backups/bak-sub-order/templates__submissions__table.php:148 .patch-backups/bak-sub-order/templates__submissions__table.php:192 .patch-backups/bak-sub-order2/templates__submissions__table.php:164 .patch-backups/bak-sub-order2/templates__submissions__table.php:208 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:172 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:216 templates/submissions/modal-table-options.php:19 templates/submissions/table.php:183 templates/submissions/table.php:227
+msgid "Labels"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:186 .patch-backups/bak-field-id-name/templates/submissions/table.php:192 .patch-backups/bak-lib13/templates__library__pager.php:11 .patch-backups/bak-sub-labels/templates__submissions__table.php:180 .patch-backups/bak-sub-order/templates__submissions__table.php:159 .patch-backups/bak-sub-order2/templates__submissions__table.php:175 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:183 admin/js/zappoppop-i18n-catalog.js:570 admin/js/builder/builder-shortcuts.js:36 templates/library/pager.php:14 templates/submissions/table.php:194
+msgid "View"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:187 .patch-backups/bak-field-id-name/templates/submissions/table.php:193 .patch-backups/bak-sub-labels/templates__submissions__table.php:181 .patch-backups/bak-sub-order/templates__submissions__table.php:160 .patch-backups/bak-sub-order2/templates__submissions__table.php:176 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:184 templates/submissions/table.php:195
+msgid "Mark as unread"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:188 .patch-backups/bak-field-id-name/templates/submissions/table.php:194 .patch-backups/bak-sub-labels/templates__submissions__table.php:182 .patch-backups/bak-sub-order/templates__submissions__table.php:161 .patch-backups/bak-sub-order2/templates__submissions__table.php:177 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:185 templates/submissions/table.php:196
+msgid "Mark as read"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:189 .patch-backups/bak-field-id-name/templates/submissions/table.php:195 .patch-backups/bak-sub-labels/templates__submissions__table.php:183 .patch-backups/bak-sub-order/templates__submissions__table.php:162 .patch-backups/bak-sub-order2/templates__submissions__table.php:178 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:186 templates/submissions/table.php:197
+msgid "Anonymize PII (GDPR)"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:189 .patch-backups/bak-field-id-name/templates/submissions/table.php:195 .patch-backups/bak-sub-labels/templates__submissions__table.php:183 .patch-backups/bak-sub-order/templates__submissions__table.php:162 .patch-backups/bak-sub-order2/templates__submissions__table.php:178 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:186 templates/submissions/table.php:197
+msgid "Anonymize"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:195 .patch-backups/bak-field-id-name/templates/submissions/table.php:201 .patch-backups/bak-sub-labels/templates__submissions__table.php:189 .patch-backups/bak-sub-order/templates__submissions__table.php:168 .patch-backups/bak-sub-order2/templates__submissions__table.php:184 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:192 templates/submissions/header.php:85 templates/submissions/table.php:203
+msgid "Confirmed"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:195 .patch-backups/bak-field-id-name/templates/submissions/table.php:201 .patch-backups/bak-sub-labels/templates__submissions__table.php:189 .patch-backups/bak-sub-order/templates__submissions__table.php:168 .patch-backups/bak-sub-order2/templates__submissions__table.php:184 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:192 templates/submissions/header.php:84 templates/submissions/table.php:203
+msgid "Pending"
+msgstr ""
+
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:223 .patch-backups/bak-field-id-name/templates/submissions/table.php:229 .patch-backups/bak-sub-labels/templates__submissions__table.php:217 .patch-backups/bak-sub-order/templates__submissions__table.php:196 .patch-backups/bak-sub-order2/templates__submissions__table.php:212 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:220 templates/submissions/table.php:231
+msgid "No labels yet. Add some in Table options."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:45 includes/ajax/class-ajax-submissions.php:45
+msgid "Invalid payload."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:226 includes/ajax/class-ajax-submissions.php:226
+msgid "Nothing to update."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:276 includes/admin/class-admin-theme.php:134 includes/ajax/class-ajax-submissions.php:276
+msgid "Form Fields"
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:324 includes/ajax/class-ajax-submissions.php:324
+msgid "Invalid submission."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:329 includes/ajax/class-ajax-dashboard.php:110 includes/ajax/class-ajax-dashboard.php:161 includes/ajax/class-ajax-submissions.php:329
+msgid "Database error while saving."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:353 includes/ajax/class-ajax-submissions.php:353
+msgid "Record permanently deleted."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:376 includes/ajax/class-ajax-submissions.php:376
+msgid "PII anonymized."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:396 includes/ajax/class-ajax-submissions.php:396
+msgid "Submission not found."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:400 includes/ajax/class-ajax-submissions.php:400
+msgid "The popup of this submission no longer exists."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:425 includes/ajax/class-ajax-submissions.php:426
+msgid "No user email is set up for this popup (enable Autoresponder or Double opt-in), or the address is unavailable."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:427 includes/ajax/class-ajax-submissions.php:428
+msgid "Nothing was sent. Check that the popup has an enabled notification whose conditions match."
+msgstr ""
+
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:428 includes/ajax/class-ajax-submissions.php:429
+msgid "Nothing was sent because the Notifications module is turned off in Settings > Modules."
+msgstr ""
+
+#. translators: 1: admin emails sent, 2: user emails sent
+#: .patch-backups/bak-field-id-name/includes/ajax/class-ajax-submissions.php:432 includes/ajax/class-ajax-submissions.php:433
+msgid "Notification resent (admin: %1$d, user: %2$d)."
+msgstr ""
+
+#. translators: %s: number of elements on the canvas
+#: .patch-backups/bak-inline-only/admin/js/builder/builder-settings.js:230 admin/js/builder/builder-settings.js:230
+msgid "%s Element"
+msgid_plural "%s Elements"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .patch-backups/bak-inline-only/includes/front/class-front-shortcode.php:73 admin/js/zappoppop-i18n-catalog.js:365 includes/front/class-front-shortcode.php:73 includes/widget/class-widget-form.php:11 includes/widget/class-widget-form.php:102 includes/widget/class-widget-render.php:10
+msgid "Open Popup"
+msgstr ""
+
 #: .patch-backups/bak-lib03/templates/library-view.php:19 .patch-backups/bak-lib04/templates/library-view.php:19 .patch-backups/bak-lib06/templates__library-view.php:19 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library-view.php:19 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:401 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:433 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:467 .patch-backups/bak-lib24/templates__library-view.php:22 admin/js/zappoppop-i18n-catalog.js:330 includes/ajax/class-ajax-templates.php:401 includes/ajax/class-ajax-templates.php:433 includes/ajax/class-ajax-templates.php:467 templates/library-view.php:22
 msgid "My Templates"
 msgstr ""
@@ -1916,10 +2065,6 @@ msgstr ""
 
 #: .patch-backups/bak-lib13/templates__library__pager.php:10 templates/library/pager.php:13
 msgid "Cards per page"
-msgstr ""
-
-#: .patch-backups/bak-lib13/templates__library__pager.php:11 .patch-backups/bak-sub-labels/templates__submissions__table.php:180 .patch-backups/bak-sub-order/templates__submissions__table.php:159 .patch-backups/bak-sub-order2/templates__submissions__table.php:175 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:183 admin/js/zappoppop-i18n-catalog.js:570 admin/js/builder/builder-shortcuts.js:36 templates/library/pager.php:14 templates/submissions/table.php:186
-msgid "View"
 msgstr ""
 
 #: .patch-backups/bak-lib13/templates__library__pager.php:17 templates/library/pager.php:20
@@ -2638,67 +2783,6 @@ msgstr ""
 
 #: .patch-backups/bak-sub-extra-title/templates__submissions__modal-editor.php:33
 msgid "Other Data (not in popup)"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:16 .patch-backups/bak-sub-order/templates__submissions__table.php:16 .patch-backups/bak-sub-order2/templates__submissions__table.php:16 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:16 templates/submissions/table.php:16
-msgid "Bulk actions"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:18 .patch-backups/bak-sub-order/templates__submissions__table.php:18 .patch-backups/bak-sub-order2/templates__submissions__table.php:18 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:18 templates/submissions/table.php:18
-msgid "Anonymize (GDPR)"
-msgstr ""
-
-#. translators: %s: label name
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:20 .patch-backups/bak-sub-order/templates__submissions__table.php:20 .patch-backups/bak-sub-order2/templates__submissions__table.php:20 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:20 templates/submissions/table.php:20
-msgid "Add label: %s"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:22 .patch-backups/bak-sub-order/templates__submissions__table.php:22 .patch-backups/bak-sub-order2/templates__submissions__table.php:22 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:22 templates/submissions/table.php:22
-msgid "Remove all labels"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:24 .patch-backups/bak-sub-order/templates__submissions__table.php:24 .patch-backups/bak-sub-order2/templates__submissions__table.php:24 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:24 templates/builder/elements/elem-04-label.php:28 templates/submissions/table.php:24
-msgid "Apply"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:56 .patch-backups/bak-sub-order/templates__submissions__table.php:56 .patch-backups/bak-sub-order2/templates__submissions__table.php:56 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:56 templates/submissions/table.php:56
-msgid "No leads captured yet. Published popups with form elements will log submission records here."
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:89 .patch-backups/bak-sub-order/templates__submissions__table.php:68 .patch-backups/bak-sub-order2/templates__submissions__table.php:84 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:92 templates/partials/dash-bar.php:87 templates/submissions/header.php:83 templates/submissions/table.php:95
-msgid "Unread"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:169 .patch-backups/bak-sub-labels/templates__submissions__table.php:213 .patch-backups/bak-sub-order/templates__submissions__table.php:148 .patch-backups/bak-sub-order/templates__submissions__table.php:192 .patch-backups/bak-sub-order2/templates__submissions__table.php:164 .patch-backups/bak-sub-order2/templates__submissions__table.php:208 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:172 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:216 templates/submissions/modal-table-options.php:19 templates/submissions/table.php:175 templates/submissions/table.php:219
-msgid "Labels"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:181 .patch-backups/bak-sub-order/templates__submissions__table.php:160 .patch-backups/bak-sub-order2/templates__submissions__table.php:176 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:184 templates/submissions/table.php:187
-msgid "Mark as unread"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:182 .patch-backups/bak-sub-order/templates__submissions__table.php:161 .patch-backups/bak-sub-order2/templates__submissions__table.php:177 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:185 templates/submissions/table.php:188
-msgid "Mark as read"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:183 .patch-backups/bak-sub-order/templates__submissions__table.php:162 .patch-backups/bak-sub-order2/templates__submissions__table.php:178 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:186 templates/submissions/table.php:189
-msgid "Anonymize PII (GDPR)"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:183 .patch-backups/bak-sub-order/templates__submissions__table.php:162 .patch-backups/bak-sub-order2/templates__submissions__table.php:178 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:186 templates/submissions/table.php:189
-msgid "Anonymize"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:189 .patch-backups/bak-sub-order/templates__submissions__table.php:168 .patch-backups/bak-sub-order2/templates__submissions__table.php:184 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:192 templates/submissions/header.php:85 templates/submissions/table.php:195
-msgid "Confirmed"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:189 .patch-backups/bak-sub-order/templates__submissions__table.php:168 .patch-backups/bak-sub-order2/templates__submissions__table.php:184 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:192 templates/submissions/header.php:84 templates/submissions/table.php:195
-msgid "Pending"
-msgstr ""
-
-#: .patch-backups/bak-sub-labels/templates__submissions__table.php:217 .patch-backups/bak-sub-order/templates__submissions__table.php:196 .patch-backups/bak-sub-order2/templates__submissions__table.php:212 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:220 templates/submissions/table.php:223
-msgid "No labels yet. Add some in Table options."
 msgstr ""
 
 #: .patch-backups/bak-sub-order/templates__submissions__context.php:51 admin/js/zappoppop-i18n-catalog.js:196 templates/submissions/context.php:51
@@ -4491,10 +4575,6 @@ msgstr ""
 msgid "On a Mac: Ctrl is ⌘ (Command), Alt is ⌥ (Option)."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:365 includes/front/class-front-shortcode.php:73 includes/widget/class-widget-form.php:11 includes/widget/class-widget-form.php:102 includes/widget/class-widget-render.php:10
-msgid "Open Popup"
-msgstr ""
-
 #: admin/js/zappoppop-i18n-catalog.js:366
 msgid "Orientation"
 msgstr ""
@@ -5229,13 +5309,6 @@ msgstr ""
 msgid "Server error while preparing preview."
 msgstr ""
 
-#. translators: %s: number of elements on the canvas
-#: admin/js/builder/builder-settings.js:230
-msgid "%s Element"
-msgid_plural "%s Elements"
-msgstr[0] ""
-msgstr[1] ""
-
 #: admin/js/builder/builder-shortcuts.js:21
 msgid "Copy layer(s)"
 msgstr ""
@@ -5338,10 +5411,6 @@ msgstr ""
 
 #: admin/js/builder/elements/video-inspector.js:91
 msgid "Thumbnail image URL:"
-msgstr ""
-
-#: admin/js/builder/registry/registry-label.js:10 includes/admin/class-admin-export.php:174 includes/ajax/class-ajax-frontend.php:197
-msgid "IP Address"
 msgstr ""
 
 #: admin/js/builder/registry/registry-media.js:310
@@ -6331,12 +6400,8 @@ msgstr ""
 msgid "Display an embedded popup campaign or click trigger button in any sidebar or widget area."
 msgstr ""
 
-#: includes/addons/class-addon-catalog.php:198
-msgid "Get add-on"
-msgstr ""
-
-#: includes/addons/class-addon-catalog.php:209
-msgid "View on WordPress.org"
+#: includes/addons/class-addon-catalog.php:204
+msgid "Install & Activate"
 msgstr ""
 
 #: includes/addons/class-addon-optin.php:23 includes/addons/class-addon-optin.php:37
@@ -6694,14 +6759,6 @@ msgstr ""
 
 #: includes/admin/class-admin-ai.php:371
 msgid "That does not look like a valid API key."
-msgstr ""
-
-#: includes/admin/class-admin-export.php:152 includes/ajax/class-ajax-submissions.php:38 includes/ajax/class-ajax-submissions.php:108 includes/ajax/class-ajax-submissions.php:215
-msgid "Unauthorized"
-msgstr ""
-
-#: includes/admin/class-admin-export.php:158 includes/admin/class-admin-export.php:217 includes/ajax/class-ajax-frontend.php:250 includes/ajax/class-ajax-frontend.php:287 includes/ajax/class-ajax-submissions.php:259 includes/ajax/class-ajax-submissions.php:301 includes/ajax/class-ajax-submissions.php:317 includes/ajax/class-ajax-submissions.php:383
-msgid "Security verification failed."
 msgstr ""
 
 #: includes/admin/class-admin-guide.php:96
@@ -7157,10 +7214,6 @@ msgstr ""
 msgid "Button height"
 msgstr ""
 
-#: includes/admin/class-admin-theme.php:134 includes/ajax/class-ajax-submissions.php:276
-msgid "Form Fields"
-msgstr ""
-
 #: includes/admin/class-admin-theme.php:135
 msgid "Input background"
 msgstr ""
@@ -7579,10 +7632,6 @@ msgstr ""
 msgid "You do not have permission to change campaign status."
 msgstr ""
 
-#: includes/ajax/class-ajax-dashboard.php:110 includes/ajax/class-ajax-dashboard.php:161 includes/ajax/class-ajax-submissions.php:329
-msgid "Database error while saving."
-msgstr ""
-
 #: includes/ajax/class-ajax-dashboard.php:186
 msgid "You do not have permission to export campaigns."
 msgstr ""
@@ -7666,51 +7715,6 @@ msgstr ""
 
 #: includes/ajax/class-ajax-settings.php:106
 msgid "Cookie epoch reset successfully! All visitor popups will re-trigger."
-msgstr ""
-
-#: includes/ajax/class-ajax-submissions.php:45
-msgid "Invalid payload."
-msgstr ""
-
-#: includes/ajax/class-ajax-submissions.php:226
-msgid "Nothing to update."
-msgstr ""
-
-#: includes/ajax/class-ajax-submissions.php:324
-msgid "Invalid submission."
-msgstr ""
-
-#: includes/ajax/class-ajax-submissions.php:353
-msgid "Record permanently deleted."
-msgstr ""
-
-#: includes/ajax/class-ajax-submissions.php:376
-msgid "PII anonymized."
-msgstr ""
-
-#: includes/ajax/class-ajax-submissions.php:396
-msgid "Submission not found."
-msgstr ""
-
-#: includes/ajax/class-ajax-submissions.php:400
-msgid "The popup of this submission no longer exists."
-msgstr ""
-
-#: includes/ajax/class-ajax-submissions.php:425
-msgid "No user email is set up for this popup (enable Autoresponder or Double opt-in), or the address is unavailable."
-msgstr ""
-
-#: includes/ajax/class-ajax-submissions.php:427
-msgid "Nothing was sent. Check that the popup has an enabled notification whose conditions match."
-msgstr ""
-
-#: includes/ajax/class-ajax-submissions.php:428
-msgid "Nothing was sent because the Notifications module is turned off in Settings > Modules."
-msgstr ""
-
-#. translators: 1: admin emails sent, 2: user emails sent
-#: includes/ajax/class-ajax-submissions.php:432
-msgid "Notification resent (admin: %1$d, user: %2$d)."
 msgstr ""
 
 #: includes/ajax/class-ajax-tools.php:43
@@ -10503,6 +10507,18 @@ msgstr ""
 
 #: templates/builder/elements/tab-style-media.php:36
 msgid "Hover Glyph Color"
+msgstr ""
+
+#: templates/builder/settings/acc-01-canvas-styling.php:94
+msgid "Show Inline Only (No Popup)"
+msgstr ""
+
+#: templates/builder/settings/acc-01-canvas-styling.php:96
+msgid "Show only where it is embedded and never open as a popup"
+msgstr ""
+
+#: templates/builder/settings/acc-01-canvas-styling.php:100
+msgid "Place it with the shortcode or the ZapPopPop block."
 msgstr ""
 
 #: templates/dashboard/kpi-cards.php:22

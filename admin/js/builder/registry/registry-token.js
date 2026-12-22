@@ -74,8 +74,7 @@
 
     Reg.generateUniqueToken = function(el) {
         var base = slug(el.name || el.label || el.type), tok, guard = 0;
-        do { tok = base + '-' + rand6(); guard++; } while (isTaken(tok, el) && guard < 50);
-        return tok;
+        return freeToken(base, el); /* ZPP_FIELD_ID_NAME */
     };
 
     /* Ensure one element has a valid, non-duplicate token. */
@@ -87,12 +86,85 @@
         if (isTaken(cur, el)) {
             var b = m ? m[1] : cur;
             var t, g = 0;
-            do { t = b + '-' + rand6(); g++; } while (isTaken(t, el) && g < 50);
+            do { t = b + '-' + rand6().slice(0, 2); g++; } while (isUsed(t, el) && g < 100);
             apply(el, t);
         } else if (el.fieldName !== cur || el.fieldId !== cur || el.token !== cur) {
             apply(el, cur);
         }
     };
+
+    /* ZPP_FIELD_ID_NAME: the Field ID is the layer name; "-xx" is added only when that ID is taken.
+       Applied when the name is committed (not per keystroke). Old IDs are kept in el.fieldAliases. */
+    var RESERVED = ['date', 'time', 'url', 'page-title', 'record-id', 'ip', 'user-agent', 'wp-user-login',
+        'wp-user-email', 'form-name', 'form-data', 'global-from-email', 'global-from-name'];
+    var renames = []; /* [old, new] pairs made in this session */
+
+    function isUsed(tok, self) {
+        if (RESERVED.indexOf(tok) !== -1 || isTaken(tok, self)) return true;
+        return allElements().some(function(o) {
+            return o !== self && $.isArray(o.fieldAliases) && o.fieldAliases.indexOf(tok) !== -1;
+        });
+    }
+
+    function freeToken(base, self) {
+        var tok = base, guard = 0;
+        while (isUsed(tok, self) && guard++ < 100) tok = base + '-' + rand6().slice(0, 2);
+        return tok;
+    }
+
+    function remember(el, old, next) {
+        var list = $.isArray(el.fieldAliases) ? el.fieldAliases.slice() : [];
+        var low = String(old).toLowerCase();
+        if (low && list.indexOf(low) === -1) list.push(low);
+        el.fieldAliases = list.filter(function(a) { return a !== next; }).slice(-20);
+    }
+
+    /* Only real references: {id}, {{id}} and a logic rule's "field" */
+    function swapRefs(node, pairs, key) {
+        if (key === 'fieldAliases') return node;
+        if (typeof node === 'string') {
+            pairs.forEach(function(p) {
+                if (key === 'field' && node === p[0]) node = p[1];
+                node = node.split('{' + p[0] + '}').join('{' + p[1] + '}');
+            });
+            return node;
+        }
+        if (node && typeof node === 'object') {
+            for (var k in node) {
+                if (Object.prototype.hasOwnProperty.call(node, k)) node[k] = swapRefs(node[k], pairs, k);
+            }
+        }
+        return node;
+    }
+
+    function refsRenamed(old, next) {
+        var core = window.ZapPopPopBuilderCore;
+        renames.push([old, next]);
+        if (core && core.state) swapRefs(core.state.canvases, [[old, next]]);
+    }
+
+    function followName(el) {
+        if (!el || !isFormEl(el)) return;
+        var cur = currentToken(el), base = slug(el.name || el.label || el.type), next;
+        if (!cur) { ensureCore(el); return; }
+        /* already "<name>" or "<name>-xx": leave it */
+        if (cur === base || (cur.indexOf(base + '-') === 0 && /^[a-z0-9]{2}$/.test(cur.slice(base.length + 1)) && isUsed(base, el))) return;
+        next = freeToken(base, el);
+        remember(el, cur, next);
+        apply(el, next);
+        refsRenamed(cur, next);
+    }
+
+    function wrapSettings() {
+        var S = window.ZapPopPopBuilderSettings;
+        if (!S || S._fieldIdFollow || typeof S.getSettings !== 'function') return;
+        S._fieldIdFollow = true;
+        var orig = S.getSettings;
+        S.getSettings = function() {
+            var out = orig.apply(this, arguments) || {};
+            return renames.length ? swapRefs($.extend(true, {}, out), renames) : out;
+        };
+    }
 
     Reg.ensureElementToken = function(el) { ensureCore(el, false); };
 
@@ -109,7 +181,30 @@
                 var el = Reg.resolveElement ? Reg.resolveElement() : null;
                 if (!el) return;
                 el.name = $(this).val();
-                Reg.ensureElementToken(el, false);
+            });
+
+        var editing = null, typedFrom = '';
+        $(document).off('focusin.wpTokName', '#prop-layer-name, #prop-element-name')
+            .on('focusin.wpTokName', '#prop-layer-name, #prop-element-name', function() {
+                editing = Reg.resolveElement ? Reg.resolveElement() : null;
+            });
+        $(document).off('change.wpTokName', '#prop-layer-name, #prop-element-name')
+            .on('change.wpTokName', '#prop-layer-name, #prop-element-name', function() {
+                var el = editing || (Reg.resolveElement ? Reg.resolveElement() : null);
+                if (!el) return;
+                el.name = $(this).val();
+                followName(el);
+            });
+        $(document).off('focusin.wpTokName', '#prop-field-name')
+            .on('focusin.wpTokName', '#prop-field-name', function() { typedFrom = $(this).val(); });
+        $(document).off('change.wpTokName', '#prop-field-name')
+            .on('change.wpTokName', '#prop-field-name', function() {
+                var el = Reg.resolveElement ? Reg.resolveElement() : null;
+                if (el && typedFrom && currentToken(el) !== typedFrom) {
+                    remember(el, typedFrom, currentToken(el));
+                    refsRenamed(typedFrom, currentToken(el));
+                }
+                typedFrom = currentToken(el || {});
             });
 
         /* Manual edits: sanitize + duplicate check on commit */
@@ -126,9 +221,17 @@
         $(document).off('blur.wpTok keydown.wpTok', '.zappoppop-layer-rename-input')
             .on('blur.wpTok', '.zappoppop-layer-rename-input', function() {
                 setTimeout(function() {
-                    var el = Reg.resolveElement ? Reg.resolveElement() : null;
-                    if (el) Reg.ensureElementToken(el, false);
+                    allElements().forEach(function(el) {
+                        if (el.id in namesBefore && el.name !== namesBefore[el.id]) followName(el);
+                    });
                 }, 30);
+            });
+
+        var namesBefore = {};
+        $(document).off('focusin.wpTok', '.zappoppop-layer-rename-input')
+            .on('focusin.wpTok', '.zappoppop-layer-rename-input', function() {
+                namesBefore = {};
+                allElements().forEach(function(el) { namesBefore[el.id] = el.name; });
             });
 
         /* Pre-save: capture phase so it runs before the save handlers */
@@ -153,5 +256,5 @@
             });
     }
 
-    $(function() { bind(); });
+    $(function() { bind(); setTimeout(wrapSettings, 0); });
 })(window, jQuery);

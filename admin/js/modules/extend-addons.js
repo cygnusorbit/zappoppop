@@ -1,7 +1,7 @@
 /**
  * ZapPopPop Extend page: install add-ons without leaving the page. ZAPPOPPOP_ADDONS_INPLACE
  * Install = WordPress's own installer (wp.updates.installPlugin, the same code as Plugins > Add New).
- * Activate / Deactivate are plain WordPress links to the Plugins screen: ZapPopPop never activates, deactivates or deletes another plugin.
+ * After an install the user asked for, the activate link returned by WordPress is followed. Deactivate / Delete stay on the Plugins screen.
  * Progressive enhancement: if anything is missing or fails, the button's normal WordPress link still works.
  * ES5 only (Chrome, Safari, Firefox, Edge).
  */
@@ -49,10 +49,18 @@
             busy($b, true, t('installing', 'Installing…'));
             window.wp.updates.installPlugin({
                 slug: String($c.data('addon')),
-                success: function () { /* installed only: after the reload the card shows WordPress's own Activate link */
+                success: function (r) { /* ZPP_ADDON_ONE_CLICK */
+                    function reload() { window.setTimeout(function () { window.location.reload(); }, 900); }
                     pill($c, t('inactive', 'Inactive'), 'is-warn');
-                    M.notice($notice, 'success', t('installed', 'Add-on installed. Click Activate to turn it on.'));
-                    window.setTimeout(function () { window.location.reload(); }, 900);
+                    if (!r || !r.activateUrl) { /* not allowed to activate: the card shows WordPress's own Activate link */
+                        M.notice($notice, 'success', t('installed', 'Add-on installed. Click Activate to turn it on.'));
+                        reload();
+                        return;
+                    }
+                    $b.text(t('activating', 'Activating…'));
+                    $.get(r.activateUrl) /* WordPress's own activate request, with its nonce */
+                        .done(function () { M.notice($notice, 'success', t('activated', 'Add-on activated. Reloading to load its modules…')); })
+                        .always(reload); /* if activation failed, the reloaded card still offers Activate */
                 },
                 error: function (r) { fail($b, r && r.errorMessage ? r.errorMessage : ''); }
             });

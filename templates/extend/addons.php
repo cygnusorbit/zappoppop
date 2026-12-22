@@ -19,7 +19,7 @@ if (!$zappoppop_addons) {
         <span><?php esc_html_e('Once an add-on is activated, its module appears in the builder under Popup Settings.', 'zappoppop'); ?></span>
     </div>
     <div class="zpp-ext-grid zpp-ext-addon-grid">
-        <?php $zappoppop_shown = 0; ?>
+        <?php $zappoppop_shown = 0; /* ZPP_ADDON_ONE_CLICK */ ?>
         <?php foreach ($zappoppop_addons as $zappoppop_it) :
             $zappoppop_status = ZapPopPop_Addon_Catalog::status($zappoppop_it);
             $zappoppop_act    = ZapPopPop_Addon_Catalog::action($zappoppop_it, $zappoppop_status);

@@ -61,6 +61,8 @@ if (!function_exists('zappoppop_subs_bulk_bar')) {
         if (!is_array($fields)) {
             $fields = [];
         }
+        require_once ZAPPOPPOP_PATH . 'includes/class-zappoppop-field-aliases.php'; /* ZPP_FIELD_ID_NAME */
+        $fields = ZapPopPop_Field_Aliases::apply($fields, $s->popup_uid);
         $fields = ZapPopPop_Module_Bridge::record_fields($fields, $s->popup_uid); /* ZAPPOPPOP_PROTECT_RECORD */
         foreach (array_keys($fields) as $__pk) { /* ZPP_UPLOAD_SUBMIT: server file paths never reach the page */
             if (ZapPopPop_Submission_Files::is_path_key($__pk)) { unset($fields[$__pk]); }
@@ -136,6 +138,12 @@ if (!function_exists('zappoppop_subs_bulk_bar')) {
                         foreach ($fields as $__fk2 => $__fv2) {
                             $__have = preg_replace('/^fields/', '', preg_replace('/[^a-z0-9]/', '', strtolower((string) $__fk2)));
                             if ($__want !== '' && $__have === $__want) { $val = $__fv2; break; }
+                        }
+                    }
+                    /* ZPP_FIELD_ID_FOLLOW: a renamed field keeps its 6-character ending, so older submissions still line up */
+                    if (($val === '' || $val === null) && preg_match('/-([a-z0-9]{6})$/', $fk, $__end)) {
+                        foreach ($fields as $__fk4 => $__fv4) {
+                            if (substr((string) $__fk4, -7) === '-' . $__end[1] && $__fv4 !== '') { $val = $__fv4; break; }
                         }
                     }
                     // Cross-popup fallback: match by field label inside this row's own popup.
