@@ -215,6 +215,10 @@
         'Flippers': __('Flippers', 'zappoppop'),
         'Form fields': __('Form fields', 'zappoppop'),
         'Form values': __('Form values', 'zappoppop'),
+        /* ZPP_ADMIN_TAGS */
+        'Admin': __('Admin', 'zappoppop'),
+        'Admin name': __('Admin name', 'zappoppop'),
+        'Admin email': __('Admin email', 'zappoppop'),
         'Format': __('Format', 'zappoppop'),
         'From': __('From', 'zappoppop'),
         'GRID COLUMNS': __('GRID COLUMNS', 'zappoppop'),

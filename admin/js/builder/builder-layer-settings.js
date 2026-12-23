@@ -12,12 +12,9 @@
     var cfg = window.zappoppop_vars && window.zappoppop_vars.layer_settings;
     if (!cfg || !cfg.overrides || !cfg.selectors || !cfg.tabs) { return; }
 
+    /* ZPP_LS_ALWAYS_TAG: the drawer must get data-zpp-ls-type even with no saved overrides / order,
+       because builder-layer-order.js needs it to apply the default order shown on the Settings page. */
     var overrides = cfg.overrides;
-    var hasOverrides = false;
-    var k;
-    for (k in overrides) { if (Object.prototype.hasOwnProperty.call(overrides, k)) { hasOverrides = true; break; } }
-    var hasOrder = !!(cfg.order && Object.keys(cfg.order).length);
-    if (!hasOverrides && !hasOrder) { return; }
 
     var ATTR = 'data-zpp-ls-type';
     var STYLE_ID = 'zappoppop-layer-settings-css';

@@ -132,6 +132,16 @@ class ZapPopPop_Notifications {
         );
     }
 
+    /* ZPP_ADMIN_TAGS: {{admin-name}} / {{admin-email}}. Email = Settings > Lead Notification Email, else the site admin email. */
+    public static function admin_identity() {
+        $g     = get_option('zappoppop_settings', array());
+        $email = (is_array($g) && !empty($g['admin_email'])) ? $g['admin_email'] : get_option('admin_email');
+        $user  = get_user_by('email', $email);
+        if (!$user) { $user = get_user_by('email', get_option('admin_email')); }
+        $name  = ($user && $user->display_name !== '') ? $user->display_name : get_bloginfo('name');
+        return array((string) $name, (string) $email);
+    }
+
     private static function rule_ok($rule, $flat) {
         $key = sanitize_key(isset($rule['field']) ? $rule['field'] : '');
         $val = isset($flat[$key]) ? trim((string) $flat[$key]) : '';
@@ -202,7 +212,10 @@ class ZapPopPop_Notifications {
         }
         $form_data = $rows !== '' ? '<table style="border-collapse:collapse;">' . $rows . '</table>' : '';
 
+        $zappoppop_admin = self::admin_identity(); /* ZPP_ADMIN_TAGS */
         $plain = array_merge($flat, array(
+            'admin-name'        => $zappoppop_admin[0],
+            'admin-email'       => $zappoppop_admin[1],
             'email'             => (string) $email,
             'form-name'         => (string) $title,
             'site-name'         => get_bloginfo('name'),

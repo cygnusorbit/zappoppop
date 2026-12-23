@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ZapPopPop 1.0.24\n"
+"Project-Id-Version: ZapPopPop 1.0.26\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/zappoppop\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T17:31:22+00:00\n"
+"POT-Creation-Date: 2026-12-23T05:11:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: scripts/make-pot.py\n"
 "X-Domain: zappoppop\n"
@@ -191,7 +191,7 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
-#: .patch-backups/bak-addon-driven/includes__class-zappoppop-modules-installer.php:364 .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:549 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:569 .patch-backups/bak-extend-switch/includes__class-zappoppop-modules-installer.php:358 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:540 admin/js/zappoppop-i18n-catalog.js:496 includes/class-zappoppop-modules-installer.php:361 includes/admin/class-admin-ai.php:295 includes/admin/class-admin-assets.php:570
+#: .patch-backups/bak-addon-driven/includes__class-zappoppop-modules-installer.php:364 .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:549 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:569 .patch-backups/bak-extend-switch/includes__class-zappoppop-modules-installer.php:358 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:540 admin/js/zappoppop-i18n-catalog.js:500 includes/class-zappoppop-modules-installer.php:361 includes/admin/class-admin-ai.php:295 includes/admin/class-admin-assets.php:570
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -389,7 +389,7 @@ msgstr ""
 msgid "Enter a valid image URL or path."
 msgstr ""
 
-#: .patch-backups/bak-addon-driven/includes__class-zappoppop-modules-installer.php:422 .patch-backups/bak-extend-switch/includes__class-zappoppop-modules-installer.php:416 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:125 admin/js/zappoppop-i18n-catalog.js:453 admin/js/builder/builder-shortcuts.js:20 includes/class-zappoppop-builder-theme.php:1248 includes/class-zappoppop-modules-installer.php:422 templates/ai-view.php:125 templates/builder/header.php:76 templates/submissions/modal-table-options.php:55
+#: .patch-backups/bak-addon-driven/includes__class-zappoppop-modules-installer.php:422 .patch-backups/bak-extend-switch/includes__class-zappoppop-modules-installer.php:416 .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:125 admin/js/zappoppop-i18n-catalog.js:457 admin/js/builder/builder-shortcuts.js:20 includes/class-zappoppop-builder-theme.php:1248 includes/class-zappoppop-modules-installer.php:422 templates/ai-view.php:125 templates/builder/header.php:76 templates/submissions/modal-table-options.php:55
 msgid "Save"
 msgstr ""
 
@@ -727,7 +727,7 @@ msgstr ""
 msgid "Redirect Visitor"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:126 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:144 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:126 admin/js/zappoppop-i18n-catalog.js:386 includes/admin/class-admin-assets.php:144 includes/admin/class-admin-theme.php:469
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:126 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:144 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:126 admin/js/zappoppop-i18n-catalog.js:390 includes/admin/class-admin-assets.php:144 includes/admin/class-admin-theme.php:469
 msgid "Pick colour"
 msgstr ""
 
@@ -735,7 +735,7 @@ msgstr ""
 msgid "Colour value"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:128 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:146 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:128 admin/js/zappoppop-i18n-catalog.js:452 includes/admin/class-admin-assets.php:146 includes/admin/class-admin-theme.php:471
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:128 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:146 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:128 admin/js/zappoppop-i18n-catalog.js:456 includes/admin/class-admin-assets.php:146 includes/admin/class-admin-theme.php:471
 msgid "Saturation and brightness"
 msgstr ""
 
@@ -743,19 +743,19 @@ msgstr ""
 msgid "Hue"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:130 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:148 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:130 admin/js/zappoppop-i18n-catalog.js:364 includes/class-zappoppop-builder-theme.php:1027 includes/class-zappoppop-builder-theme.php:1193 includes/admin/class-admin-assets.php:148 includes/admin/class-admin-theme.php:473 templates/builder/elements/tab-style-full.php:79 templates/builder/elements/tab-style-full.php:89
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:130 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:148 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:130 admin/js/zappoppop-i18n-catalog.js:368 includes/class-zappoppop-builder-theme.php:1027 includes/class-zappoppop-builder-theme.php:1193 includes/admin/class-admin-assets.php:148 includes/admin/class-admin-theme.php:473 templates/builder/elements/tab-style-full.php:79 templates/builder/elements/tab-style-full.php:89
 msgid "Opacity"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:131 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:149 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:131 admin/js/zappoppop-i18n-catalog.js:537 includes/admin/class-admin-assets.php:149 includes/admin/class-admin-theme.php:474 templates/builder/elements/elem-01-shape.php:43 templates/builder/elements/tab-style-full.php:153
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:131 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:149 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:131 admin/js/zappoppop-i18n-catalog.js:541 includes/admin/class-admin-assets.php:149 includes/admin/class-admin-theme.php:474 templates/builder/elements/elem-01-shape.php:43 templates/builder/elements/tab-style-full.php:153
 msgid "Transparent"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:132 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:150 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:132 admin/js/zappoppop-i18n-catalog.js:435 includes/admin/class-admin-assets.php:150 templates/theme/bar-actions.php:7
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:132 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:150 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:132 admin/js/zappoppop-i18n-catalog.js:439 includes/admin/class-admin-assets.php:150 templates/theme/bar-actions.php:7
 msgid "Revert"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:133 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:151 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:133 admin/js/zappoppop-i18n-catalog.js:387 includes/admin/class-admin-assets.php:151
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:133 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:151 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:133 admin/js/zappoppop-i18n-catalog.js:391 includes/admin/class-admin-assets.php:151
 msgid "Pick colour from screen"
 msgstr ""
 
@@ -785,15 +785,15 @@ msgid "Showing %1$s-%2$s of %3$s"
 msgstr ""
 
 #. translators: 1: first item number, 2: last item number, 3: total number of items.
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:408 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:428 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:401 admin/js/zappoppop-i18n-catalog.js:401 includes/admin/class-admin-assets.php:429 templates/extend-view.php:37
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:408 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:428 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:401 admin/js/zappoppop-i18n-catalog.js:405 includes/admin/class-admin-assets.php:429 templates/extend-view.php:37
 msgid "Previous page"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:409 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:429 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:402 admin/js/zappoppop-i18n-catalog.js:337 includes/admin/class-admin-assets.php:430 templates/extend-view.php:38
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:409 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:429 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:402 admin/js/zappoppop-i18n-catalog.js:341 includes/admin/class-admin-assets.php:430 templates/extend-view.php:38
 msgid "Next page"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:420 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:440 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:413 admin/js/zappoppop-i18n-catalog.js:400 includes/admin/class-admin-assets.php:441
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:420 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:440 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:413 admin/js/zappoppop-i18n-catalog.js:404 includes/admin/class-admin-assets.php:441
 msgid "Preview template"
 msgstr ""
 
@@ -805,7 +805,7 @@ msgstr ""
 msgid "Reading template..."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:423 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:443 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:416 admin/js/zappoppop-i18n-catalog.js:531 includes/admin/class-admin-assets.php:444
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:423 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:443 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:416 admin/js/zappoppop-i18n-catalog.js:535 includes/admin/class-admin-assets.php:444
 msgid "This file could not be read."
 msgstr ""
 
@@ -817,11 +817,11 @@ msgstr ""
 msgid "images"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:426 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:62 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:446 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:419 admin/js/zappoppop-i18n-catalog.js:416 includes/class-zappoppop-builder-theme.php:1024 includes/admin/class-admin-assets.php:62 includes/admin/class-admin-assets.php:447 templates/builder/modals.php:144 templates/builder/elements/tab-style-full.php:76 templates/library/modal-template-edit.php:21 templates/theme/sections.php:42
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:426 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:62 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:446 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:419 admin/js/zappoppop-i18n-catalog.js:420 includes/class-zappoppop-builder-theme.php:1024 includes/admin/class-admin-assets.php:62 includes/admin/class-admin-assets.php:447 templates/builder/modals.php:144 templates/builder/elements/tab-style-full.php:76 templates/library/modal-template-edit.php:21 templates/theme/sections.php:42
 msgid "Remove"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:428 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:448 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:421 admin/js/zappoppop-i18n-catalog.js:275 includes/admin/class-admin-assets.php:449
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:428 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:448 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:421 admin/js/zappoppop-i18n-catalog.js:279 includes/admin/class-admin-assets.php:449
 msgid "Import"
 msgstr ""
 
@@ -850,7 +850,7 @@ msgstr ""
 msgid "Importing..."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:445 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:465 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:438 admin/js/zappoppop-i18n-catalog.js:277 includes/admin/class-admin-assets.php:466
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:445 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:465 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:438 admin/js/zappoppop-i18n-catalog.js:281 includes/admin/class-admin-assets.php:466
 msgid "Imported"
 msgstr ""
 
@@ -858,7 +858,7 @@ msgstr ""
 msgid "Import failed."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:540 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:560 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:533 admin/js/zappoppop-i18n-catalog.js:286 includes/admin/class-admin-assets.php:561
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:540 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:560 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:533 admin/js/zappoppop-i18n-catalog.js:290 includes/admin/class-admin-assets.php:561
 msgid "Installing…"
 msgstr ""
 
@@ -882,7 +882,7 @@ msgstr ""
 msgid "Add-on activated. Reloading to load its modules…"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:550 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:570 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:541 admin/js/zappoppop-i18n-catalog.js:553 includes/admin/class-admin-assets.php:571
+#: .patch-backups/bak-display-scope/includes__admin__class-admin-assets.php:550 .patch-backups/bak-divider/includes__admin__class-admin-assets.php:570 .patch-backups/bak-lib21/includes__admin__class-admin-assets.php:541 admin/js/zappoppop-i18n-catalog.js:557 includes/admin/class-admin-assets.php:571
 msgid "Use the WordPress Plugins screen"
 msgstr ""
 
@@ -906,7 +906,7 @@ msgstr ""
 msgid "Invalid security token."
 msgstr ""
 
-#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:71 .patch-backups/bak-field-id-follow/templates/submissions/table.php:99 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:71 .patch-backups/bak-field-id-name/templates/submissions/table.php:99 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:71 .patch-backups/bak-sub-labels/templates__submissions__table.php:93 .patch-backups/bak-sub-order/templates__submissions__table.php:72 .patch-backups/bak-sub-order2/templates__submissions__table.php:88 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:96 admin/js/zappoppop-i18n-catalog.js:543 includes/ajax/class-ajax-builder.php:71 templates/dashboard-overview.php:82 templates/builder/header.php:24 templates/payments/table.php:40 templates/submissions/table.php:101
+#: .patch-backups/bak-display-scope/includes__ajax__class-ajax-builder.php:71 .patch-backups/bak-field-id-follow/templates/submissions/table.php:99 .patch-backups/bak-field-id-name/includes/ajax/class-ajax-builder.php:71 .patch-backups/bak-field-id-name/templates/submissions/table.php:99 .patch-backups/bak-inline-only/includes/ajax/class-ajax-builder.php:71 .patch-backups/bak-sub-labels/templates__submissions__table.php:93 .patch-backups/bak-sub-order/templates__submissions__table.php:72 .patch-backups/bak-sub-order2/templates__submissions__table.php:88 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:96 admin/js/zappoppop-i18n-catalog.js:547 includes/ajax/class-ajax-builder.php:71 templates/dashboard-overview.php:82 templates/builder/header.php:24 templates/payments/table.php:40 templates/submissions/table.php:101
 msgid "Untitled Popup"
 msgstr ""
 
@@ -993,11 +993,11 @@ msgstr ""
 msgid "Default Embed Type"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/templates__settings__tab-performance.php:25 .patch-backups/bak-legacy-global/templates__settings__tab-performance.php:22 .patch-backups/bak-toggle-rows/core__templates__settings__tab-performance.php:25 admin/js/zappoppop-i18n-catalog.js:280 admin/js/widget/widget-block.js:22 admin/js/widget/widget-block.js:70 templates/settings/tab-performance.php:28
+#: .patch-backups/bak-display-scope/templates__settings__tab-performance.php:25 .patch-backups/bak-legacy-global/templates__settings__tab-performance.php:22 .patch-backups/bak-toggle-rows/core__templates__settings__tab-performance.php:25 admin/js/zappoppop-i18n-catalog.js:284 admin/js/widget/widget-block.js:22 admin/js/widget/widget-block.js:70 templates/settings/tab-performance.php:28
 msgid "Inline Popup"
 msgstr ""
 
-#: .patch-backups/bak-display-scope/templates__settings__tab-performance.php:26 .patch-backups/bak-legacy-global/templates__settings__tab-performance.php:23 .patch-backups/bak-toggle-rows/core__templates__settings__tab-performance.php:26 admin/js/zappoppop-i18n-catalog.js:363 admin/js/widget/widget-block.js:23 admin/js/widget/widget-block.js:70 templates/settings/tab-performance.php:29
+#: .patch-backups/bak-display-scope/templates__settings__tab-performance.php:26 .patch-backups/bak-legacy-global/templates__settings__tab-performance.php:23 .patch-backups/bak-toggle-rows/core__templates__settings__tab-performance.php:26 admin/js/zappoppop-i18n-catalog.js:367 admin/js/widget/widget-block.js:23 admin/js/widget/widget-block.js:70 templates/settings/tab-performance.php:29
 msgid "Onload Popup"
 msgstr ""
 
@@ -1093,11 +1093,11 @@ msgstr ""
 msgid "Content"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:20 .patch-backups/bak-divider/templates__builder__drawer-inspector.php:17 .patch-backups/bak-toggle-rows/core__templates__settings__tab-libraries.php:81 admin/js/zappoppop-i18n-catalog.js:506 includes/class-zappoppop-builder-theme.php:1393 includes/class-zappoppop-layer-settings.php:20 templates/builder/drawer-inspector.php:17 templates/builder/panel-properties.php:13 templates/builder/elements/tab-style-full.php:495 templates/settings/tab-libraries.php:81
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:20 .patch-backups/bak-divider/templates__builder__drawer-inspector.php:17 .patch-backups/bak-toggle-rows/core__templates__settings__tab-libraries.php:81 admin/js/zappoppop-i18n-catalog.js:510 includes/class-zappoppop-builder-theme.php:1393 includes/class-zappoppop-layer-settings.php:20 templates/builder/drawer-inspector.php:17 templates/builder/panel-properties.php:13 templates/builder/elements/tab-style-full.php:495 templates/settings/tab-libraries.php:81
 msgid "Style"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:21 .patch-backups/bak-divider/templates__builder__drawer-inspector.php:18 admin/js/zappoppop-i18n-catalog.js:320 includes/class-zappoppop-builder-theme.php:1394 includes/class-zappoppop-layer-settings.php:21 templates/builder/drawer-inspector.php:18 templates/builder/panel-properties.php:14
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:21 .patch-backups/bak-divider/templates__builder__drawer-inspector.php:18 admin/js/zappoppop-i18n-catalog.js:324 includes/class-zappoppop-builder-theme.php:1394 includes/class-zappoppop-layer-settings.php:21 templates/builder/drawer-inspector.php:18 templates/builder/panel-properties.php:14
 msgid "Logic"
 msgstr ""
 
@@ -1113,15 +1113,15 @@ msgstr ""
 msgid "Rectangle / Shape"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:30 .patch-backups/bak-divider/templates__builder__ribbon.php:8 admin/js/zappoppop-i18n-catalog.js:271 includes/class-zappoppop-layer-settings.php:30 templates/builder/ribbon.php:8 templates/builder/elements/tab-style-full.php:156 templates/builder/elements/tab-style-full.php:163
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:30 .patch-backups/bak-divider/templates__builder__ribbon.php:8 admin/js/zappoppop-i18n-catalog.js:275 includes/class-zappoppop-layer-settings.php:30 templates/builder/ribbon.php:8 templates/builder/elements/tab-style-full.php:156 templates/builder/elements/tab-style-full.php:163
 msgid "Image"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:31 admin/js/zappoppop-i18n-catalog.js:566 includes/class-zappoppop-layer-settings.php:31
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:31 admin/js/zappoppop-i18n-catalog.js:570 includes/class-zappoppop-layer-settings.php:31
 msgid "Video Embed"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:32 .patch-backups/bak-divider/templates__builder__ribbon.php:10 admin/js/zappoppop-i18n-catalog.js:230 includes/class-zappoppop-layer-settings.php:32 templates/builder/ribbon.php:10
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:32 .patch-backups/bak-divider/templates__builder__ribbon.php:10 admin/js/zappoppop-i18n-catalog.js:234 includes/class-zappoppop-layer-settings.php:32 templates/builder/ribbon.php:10
 msgid "Header"
 msgstr ""
 
@@ -1157,7 +1157,7 @@ msgstr ""
 msgid "Phone / Tel"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:41 .patch-backups/bak-divider/templates__builder__ribbon.php:21 admin/js/zappoppop-i18n-catalog.js:528 includes/class-zappoppop-layer-settings.php:42 templates/builder/ribbon.php:22
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:41 .patch-backups/bak-divider/templates__builder__ribbon.php:21 admin/js/zappoppop-i18n-catalog.js:532 includes/class-zappoppop-layer-settings.php:42 templates/builder/ribbon.php:22
 msgid "Textarea"
 msgstr ""
 
@@ -1177,7 +1177,7 @@ msgstr ""
 msgid "Radio Button"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:46 admin/js/zappoppop-i18n-catalog.js:328 includes/class-zappoppop-layer-settings.php:47
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:46 admin/js/zappoppop-i18n-catalog.js:332 includes/class-zappoppop-layer-settings.php:47
 msgid "Multiselect"
 msgstr ""
 
@@ -1193,11 +1193,11 @@ msgstr ""
 msgid "File Upload"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:50 .patch-backups/bak-divider/templates__builder__ribbon.php:29 admin/js/zappoppop-i18n-catalog.js:377 includes/class-zappoppop-layer-settings.php:51 templates/builder/ribbon.php:30
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:50 .patch-backups/bak-divider/templates__builder__ribbon.php:29 admin/js/zappoppop-i18n-catalog.js:381 includes/class-zappoppop-layer-settings.php:51 templates/builder/ribbon.php:30
 msgid "Password"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:51 admin/js/zappoppop-i18n-catalog.js:511 includes/class-zappoppop-layer-settings.php:52
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:51 admin/js/zappoppop-i18n-catalog.js:515 includes/class-zappoppop-layer-settings.php:52
 msgid "Submit Button"
 msgstr ""
 
@@ -1297,11 +1297,11 @@ msgstr ""
 msgid "URL Parameter / Cookie Name"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:259 admin/js/zappoppop-i18n-catalog.js:410 includes/class-zappoppop-layer-settings.php:261 templates/builder/elements/tab-data-form.php:20
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:259 admin/js/zappoppop-i18n-catalog.js:414 includes/class-zappoppop-layer-settings.php:261 templates/builder/elements/tab-data-form.php:20
 msgid "Read Only Field"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:260 admin/js/zappoppop-i18n-catalog.js:460 includes/class-zappoppop-layer-settings.php:262 templates/builder/elements/setting-form-data-adv.php:39 templates/builder/elements/tab-data-form.php:24
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:260 admin/js/zappoppop-i18n-catalog.js:464 includes/class-zappoppop-layer-settings.php:262 templates/builder/elements/setting-form-data-adv.php:39 templates/builder/elements/tab-data-form.php:24
 msgid "Save to Database"
 msgstr ""
 
@@ -1313,7 +1313,7 @@ msgstr ""
 msgid "ID / Merge Token Name"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:267 admin/js/zappoppop-i18n-catalog.js:281 includes/class-zappoppop-layer-settings.php:269 templates/builder/elements/tab-advanced-form.php:14
+#: .patch-backups/bak-divider/includes__class-zappoppop-layer-settings.php:267 admin/js/zappoppop-i18n-catalog.js:285 includes/class-zappoppop-layer-settings.php:269 templates/builder/elements/tab-advanced-form.php:14
 msgid "Input Mask"
 msgstr ""
 
@@ -1378,7 +1378,7 @@ msgstr ""
 msgid "Click Here"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__front__class-front-renderer.php:1078 .patch-backups/bak-legacy-global/includes__front__class-front-renderer.php:1075 .patch-backups/bak-trigger-none/includes/front/class-front-renderer.php:1073 admin/js/zappoppop-i18n-catalog.js:513 includes/front/class-front-renderer.php:1080 templates/builder/panel-properties.php:44
+#: .patch-backups/bak-divider/includes__front__class-front-renderer.php:1078 .patch-backups/bak-legacy-global/includes__front__class-front-renderer.php:1075 .patch-backups/bak-trigger-none/includes/front/class-front-renderer.php:1073 admin/js/zappoppop-i18n-catalog.js:517 includes/front/class-front-renderer.php:1080 templates/builder/panel-properties.php:44
 msgid "Submit Form"
 msgstr ""
 
@@ -1386,7 +1386,7 @@ msgstr ""
 msgid "Pay Now"
 msgstr ""
 
-#: .patch-backups/bak-divider/includes__front__elements__class-front-element-media.php:102 admin/js/zappoppop-i18n-catalog.js:390 includes/front/elements/class-front-element-media.php:102
+#: .patch-backups/bak-divider/includes__front__elements__class-front-element-media.php:102 admin/js/zappoppop-i18n-catalog.js:394 includes/front/elements/class-front-element-media.php:102
 msgid "Play video"
 msgstr ""
 
@@ -1406,7 +1406,7 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:40 admin/js/zappoppop-i18n-catalog.js:348 includes/class-zappoppop-builder-theme.php:1417 includes/admin/class-admin-theme.php:68 templates/builder/drawer-inspector.php:40 templates/builder/panel-properties.php:42 templates/builder/panel-properties.php:71 templates/builder/elements/tab-basic-footer.php:14 templates/builder/elements/tab-style-full.php:254 templates/builder/elements/tab-style-full.php:260 templates/builder/elements/tab-style-full.php:501
+#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:40 admin/js/zappoppop-i18n-catalog.js:352 includes/class-zappoppop-builder-theme.php:1417 includes/admin/class-admin-theme.php:68 templates/builder/drawer-inspector.php:40 templates/builder/panel-properties.php:42 templates/builder/panel-properties.php:71 templates/builder/elements/tab-basic-footer.php:14 templates/builder/elements/tab-style-full.php:254 templates/builder/elements/tab-style-full.php:260 templates/builder/elements/tab-style-full.php:501
 msgid "None"
 msgstr ""
 
@@ -1498,7 +1498,7 @@ msgstr ""
 msgid "Max"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:180 admin/js/zappoppop-i18n-catalog.js:502 templates/builder/drawer-inspector.php:180 templates/builder/elements/elem-12-number.php:27
+#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:180 admin/js/zappoppop-i18n-catalog.js:506 templates/builder/drawer-inspector.php:180 templates/builder/elements/elem-12-number.php:27
 msgid "Step"
 msgstr ""
 
@@ -1558,7 +1558,7 @@ msgstr ""
 msgid "GBP (£)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:263 admin/js/zappoppop-i18n-catalog.js:382 templates/builder/drawer-inspector.php:263
+#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:263 admin/js/zappoppop-i18n-catalog.js:386 templates/builder/drawer-inspector.php:263
 msgid "Payment Gateway"
 msgstr ""
 
@@ -1598,7 +1598,7 @@ msgstr ""
 msgid "Thickness (px)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:294 admin/js/zappoppop-i18n-catalog.js:312 templates/builder/elements/elem-08b-divider.php:35
+#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:294 admin/js/zappoppop-i18n-catalog.js:316 templates/builder/elements/elem-08b-divider.php:35
 msgid "Line Color"
 msgstr ""
 
@@ -1614,11 +1614,11 @@ msgstr ""
 msgid "Center"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:308 .patch-backups/bak-toggle-rows/core__templates__settings__tab-libraries.php:70 admin/js/zappoppop-i18n-catalog.js:309 templates/builder/canvas.php:44 templates/builder/elements/tab-style-full.php:248 templates/builder/elements/tab-style-full.php:397 templates/builder/elements/tab-style-full.php:448 templates/settings/tab-libraries.php:70
+#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:308 .patch-backups/bak-toggle-rows/core__templates__settings__tab-libraries.php:70 admin/js/zappoppop-i18n-catalog.js:313 templates/builder/canvas.php:44 templates/builder/elements/tab-style-full.php:248 templates/builder/elements/tab-style-full.php:397 templates/builder/elements/tab-style-full.php:448 templates/settings/tab-libraries.php:70
 msgid "Left"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:309 .patch-backups/bak-toggle-rows/core__templates__settings__tab-libraries.php:72 admin/js/zappoppop-i18n-catalog.js:436 templates/builder/canvas.php:47 templates/builder/elements/tab-style-full.php:250 templates/builder/elements/tab-style-full.php:395 templates/builder/elements/tab-style-full.php:446 templates/settings/tab-libraries.php:72
+#: .patch-backups/bak-divider/templates__builder__drawer-inspector.php:309 .patch-backups/bak-toggle-rows/core__templates__settings__tab-libraries.php:72 admin/js/zappoppop-i18n-catalog.js:440 templates/builder/canvas.php:47 templates/builder/elements/tab-style-full.php:250 templates/builder/elements/tab-style-full.php:395 templates/builder/elements/tab-style-full.php:446 templates/settings/tab-libraries.php:72
 msgid "Right"
 msgstr ""
 
@@ -1666,7 +1666,7 @@ msgstr ""
 msgid "3. Video (video)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:9 admin/js/zappoppop-i18n-catalog.js:565 templates/builder/ribbon.php:9
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:9 admin/js/zappoppop-i18n-catalog.js:569 templates/builder/ribbon.php:9
 msgid "Video"
 msgstr ""
 
@@ -1686,7 +1686,7 @@ msgstr ""
 msgid "7. Font Awesome (icon)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:13 admin/js/zappoppop-i18n-catalog.js:265 templates/builder/ribbon.php:13
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:13 admin/js/zappoppop-i18n-catalog.js:269 templates/builder/ribbon.php:13
 msgid "Icon"
 msgstr ""
 
@@ -1702,7 +1702,7 @@ msgstr ""
 msgid "10. Text (text)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:17 admin/js/zappoppop-i18n-catalog.js:522 templates/builder/ribbon.php:18 templates/builder/elements/tab-style-full.php:149
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:17 admin/js/zappoppop-i18n-catalog.js:526 templates/builder/ribbon.php:18 templates/builder/elements/tab-style-full.php:149
 msgid "Text"
 msgstr ""
 
@@ -1718,7 +1718,7 @@ msgstr ""
 msgid "12. Number (number)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:19 admin/js/zappoppop-i18n-catalog.js:355 templates/builder/ribbon.php:20
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:19 admin/js/zappoppop-i18n-catalog.js:359 templates/builder/ribbon.php:20
 msgid "Number"
 msgstr ""
 
@@ -1726,7 +1726,7 @@ msgstr ""
 msgid "13. Phone / Tel (phone)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:20 admin/js/zappoppop-i18n-catalog.js:383 templates/builder/ribbon.php:21
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:20 admin/js/zappoppop-i18n-catalog.js:387 templates/builder/ribbon.php:21
 msgid "Phone"
 msgstr ""
 
@@ -1738,7 +1738,7 @@ msgstr ""
 msgid "15. Select (select)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:22 .patch-backups/bak-lib03/templates/library/grid.php:63 .patch-backups/bak-lib06/templates__library__grid.php:66 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library__grid.php:66 .patch-backups/bak-lib24/templates__library__grid.php:66 admin/js/zappoppop-i18n-catalog.js:466 templates/builder/ribbon.php:23 templates/library/grid.php:67 templates/theme/preview.php:25
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:22 .patch-backups/bak-lib03/templates/library/grid.php:63 .patch-backups/bak-lib06/templates__library__grid.php:66 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library__grid.php:66 .patch-backups/bak-lib24/templates__library__grid.php:66 admin/js/zappoppop-i18n-catalog.js:470 templates/builder/ribbon.php:23 templates/library/grid.php:67 templates/theme/preview.php:25
 msgid "Select"
 msgstr ""
 
@@ -1750,7 +1750,7 @@ msgstr ""
 msgid "17. Radio Button (radio)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:24 admin/js/zappoppop-i18n-catalog.js:408 templates/builder/ribbon.php:25
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:24 admin/js/zappoppop-i18n-catalog.js:412 templates/builder/ribbon.php:25
 msgid "Radio"
 msgstr ""
 
@@ -1774,7 +1774,7 @@ msgstr ""
 msgid "22. Time (time)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:27 admin/js/zappoppop-i18n-catalog.js:534 templates/builder/ribbon.php:28
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:27 admin/js/zappoppop-i18n-catalog.js:538 templates/builder/ribbon.php:28
 msgid "Time"
 msgstr ""
 
@@ -1782,7 +1782,7 @@ msgstr ""
 msgid "23. Upload / File (upload)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:28 admin/js/zappoppop-i18n-catalog.js:545 templates/builder/ribbon.php:29
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:28 admin/js/zappoppop-i18n-catalog.js:549 templates/builder/ribbon.php:29
 msgid "Upload"
 msgstr ""
 
@@ -1802,7 +1802,7 @@ msgstr ""
 msgid "26. Button Submit (submit)"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:33 admin/js/zappoppop-i18n-catalog.js:510 public/js/front/front-submit.js:240 public/js/front/front-submit.js:246 public/js/front/front-submit.js:251 public/js/front/front-submit.js:252 templates/builder/ribbon.php:34
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:33 admin/js/zappoppop-i18n-catalog.js:514 public/js/front/front-submit.js:240 public/js/front/front-submit.js:246 public/js/front/front-submit.js:251 public/js/front/front-submit.js:252 templates/builder/ribbon.php:34
 msgid "Submit"
 msgstr ""
 
@@ -1846,7 +1846,7 @@ msgstr ""
 msgid "Hide / Unhide Layer Panel"
 msgstr ""
 
-#: .patch-backups/bak-divider/templates__builder__ribbon.php:55 admin/js/zappoppop-i18n-catalog.js:239 templates/builder/ribbon.php:56
+#: .patch-backups/bak-divider/templates__builder__ribbon.php:55 admin/js/zappoppop-i18n-catalog.js:243 templates/builder/ribbon.php:56
 msgid "Hide Elements Ribbon"
 msgstr ""
 
@@ -1895,7 +1895,7 @@ msgstr ""
 msgid "Labels"
 msgstr ""
 
-#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:186 .patch-backups/bak-field-id-name/templates/submissions/table.php:192 .patch-backups/bak-lib13/templates__library__pager.php:11 .patch-backups/bak-sub-labels/templates__submissions__table.php:180 .patch-backups/bak-sub-order/templates__submissions__table.php:159 .patch-backups/bak-sub-order2/templates__submissions__table.php:175 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:183 admin/js/zappoppop-i18n-catalog.js:570 admin/js/builder/builder-shortcuts.js:36 templates/library/pager.php:14 templates/submissions/table.php:194
+#: .patch-backups/bak-field-id-follow/templates/submissions/table.php:186 .patch-backups/bak-field-id-name/templates/submissions/table.php:192 .patch-backups/bak-lib13/templates__library__pager.php:11 .patch-backups/bak-sub-labels/templates__submissions__table.php:180 .patch-backups/bak-sub-order/templates__submissions__table.php:159 .patch-backups/bak-sub-order2/templates__submissions__table.php:175 .patch-backups/bak-upload-submit-view/templates__submissions__table.php:183 admin/js/zappoppop-i18n-catalog.js:574 admin/js/builder/builder-shortcuts.js:36 templates/library/pager.php:14 templates/submissions/table.php:194
 msgid "View"
 msgstr ""
 
@@ -1987,11 +1987,11 @@ msgid_plural "%s Elements"
 msgstr[0] ""
 msgstr[1] ""
 
-#: .patch-backups/bak-inline-only/includes/front/class-front-shortcode.php:73 admin/js/zappoppop-i18n-catalog.js:365 includes/front/class-front-shortcode.php:73 includes/widget/class-widget-form.php:11 includes/widget/class-widget-form.php:102 includes/widget/class-widget-render.php:10
+#: .patch-backups/bak-inline-only/includes/front/class-front-shortcode.php:73 admin/js/zappoppop-i18n-catalog.js:369 includes/front/class-front-shortcode.php:73 includes/widget/class-widget-form.php:11 includes/widget/class-widget-form.php:102 includes/widget/class-widget-render.php:10
 msgid "Open Popup"
 msgstr ""
 
-#: .patch-backups/bak-lib03/templates/library-view.php:19 .patch-backups/bak-lib04/templates/library-view.php:19 .patch-backups/bak-lib06/templates__library-view.php:19 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library-view.php:19 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:401 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:433 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:467 .patch-backups/bak-lib24/templates__library-view.php:22 admin/js/zappoppop-i18n-catalog.js:330 includes/ajax/class-ajax-templates.php:401 includes/ajax/class-ajax-templates.php:433 includes/ajax/class-ajax-templates.php:467 templates/library-view.php:22
+#: .patch-backups/bak-lib03/templates/library-view.php:19 .patch-backups/bak-lib04/templates/library-view.php:19 .patch-backups/bak-lib06/templates__library-view.php:19 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library-view.php:19 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:400 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:432 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:466 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:401 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:433 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:467 .patch-backups/bak-lib24/templates__library-view.php:22 admin/js/zappoppop-i18n-catalog.js:334 includes/ajax/class-ajax-templates.php:401 includes/ajax/class-ajax-templates.php:433 includes/ajax/class-ajax-templates.php:467 templates/library-view.php:22
 msgid "My Templates"
 msgstr ""
 
@@ -2019,7 +2019,7 @@ msgstr ""
 msgid "%1$d Elements • %2$sx%3$spx"
 msgstr ""
 
-#: .patch-backups/bak-lib03/templates/library/grid.php:57 .patch-backups/bak-lib06/templates__library__grid.php:60 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library__grid.php:60 .patch-backups/bak-lib24/templates__library__grid.php:60 admin/js/zappoppop-i18n-catalog.js:398 includes/admin/class-admin-guide.php:140 templates/builder/header.php:72 templates/builder/top-bar.php:39 templates/library/grid.php:61
+#: .patch-backups/bak-lib03/templates/library/grid.php:57 .patch-backups/bak-lib06/templates__library__grid.php:60 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__templates__library__grid.php:60 .patch-backups/bak-lib24/templates__library__grid.php:60 admin/js/zappoppop-i18n-catalog.js:402 includes/admin/class-admin-guide.php:140 templates/builder/header.php:72 templates/builder/top-bar.php:39 templates/library/grid.php:61
 msgid "Preview"
 msgstr ""
 
@@ -2083,7 +2083,7 @@ msgstr ""
 msgid "Save As Template is turned off in Settings > Builder."
 msgstr ""
 
-#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:87 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:519 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:87 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:519 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:87 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:519 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:88 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:520 admin/js/zappoppop-i18n-catalog.js:391 includes/ajax/class-ajax-templates.php:88 includes/ajax/class-ajax-templates.php:520
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:87 .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:519 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:87 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:519 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:87 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:519 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:88 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:520 admin/js/zappoppop-i18n-catalog.js:395 includes/ajax/class-ajax-templates.php:88 includes/ajax/class-ajax-templates.php:520
 msgid "Please enter a popup name."
 msgstr ""
 
@@ -2151,7 +2151,7 @@ msgstr ""
 msgid "Scenes & Fantasy"
 msgstr ""
 
-#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:389 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:389 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:389 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:390 admin/js/zappoppop-i18n-catalog.js:307 includes/ajax/class-ajax-templates.php:390
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:389 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:389 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:389 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:390 admin/js/zappoppop-i18n-catalog.js:311 includes/ajax/class-ajax-templates.php:390
 msgid "Lead Generation"
 msgstr ""
 
@@ -2159,11 +2159,11 @@ msgstr ""
 msgid "E-Commerce & Coupons"
 msgstr ""
 
-#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:397 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:397 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:397 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:398 admin/js/zappoppop-i18n-catalog.js:221 includes/ajax/class-ajax-templates.php:398
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:397 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:397 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:397 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:398 admin/js/zappoppop-i18n-catalog.js:225 includes/ajax/class-ajax-templates.php:398
 msgid "Gamified & Interactive"
 msgstr ""
 
-#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:398 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:398 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:398 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:399 admin/js/zappoppop-i18n-catalog.js:516 includes/ajax/class-ajax-templates.php:399
+#: .patch-backups/bak-lib18/Users__eddielee__Desktop__zappoppop__includes__ajax__class-ajax-templates.php:398 .patch-backups/bak-lib20/includes__ajax__class-ajax-templates.php:398 .patch-backups/bak-lib21/includes__ajax__class-ajax-templates.php:398 .patch-backups/bak-lib24/includes__ajax__class-ajax-templates.php:399 admin/js/zappoppop-i18n-catalog.js:520 includes/ajax/class-ajax-templates.php:399
 msgid "Surveys & Feedback"
 msgstr ""
 
@@ -2693,7 +2693,7 @@ msgstr ""
 msgid "Create one, add it to a client above, and it appears here."
 msgstr ""
 
-#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:206 admin/js/zappoppop-i18n-catalog.js:331 includes/admin/class-zappoppop-list-table.php:28 templates/ai-view.php:206 templates/builder/panel-properties.php:21 templates/theme/preview.php:27
+#: .patch-backups/bak-oauth-3b-20261129-214733/zappoppop/templates/ai-view.php:206 admin/js/zappoppop-i18n-catalog.js:335 includes/admin/class-zappoppop-list-table.php:28 templates/ai-view.php:206 templates/builder/panel-properties.php:21 templates/theme/preview.php:27
 msgid "Name"
 msgstr ""
 
@@ -2749,7 +2749,7 @@ msgstr ""
 msgid "Lead Submission Details & Receipt"
 msgstr ""
 
-#: .patch-backups/bak-resend-icon/templates__submissions__modal-editor.php:20 .patch-backups/bak-sub-extra/templates__submissions__modal-editor.php:20 .patch-backups/bak-sub-extra-title/templates__submissions__modal-editor.php:20 admin/js/zappoppop-i18n-catalog.js:412 templates/submissions/modal-editor.php:20
+#: .patch-backups/bak-resend-icon/templates__submissions__modal-editor.php:20 .patch-backups/bak-sub-extra/templates__submissions__modal-editor.php:20 .patch-backups/bak-sub-extra-title/templates__submissions__modal-editor.php:20 admin/js/zappoppop-i18n-catalog.js:416 templates/submissions/modal-editor.php:20
 msgid "Record ID"
 msgstr ""
 
@@ -2769,7 +2769,7 @@ msgstr ""
 msgid "Resend to"
 msgstr ""
 
-#: .patch-backups/bak-resend-icon/templates__submissions__modal-editor.php:50 .patch-backups/bak-sub-extra/templates__submissions__modal-editor.php:50 .patch-backups/bak-sub-extra-title/templates__submissions__modal-editor.php:56 templates/submissions/modal-editor.php:56
+#: .patch-backups/bak-resend-icon/templates__submissions__modal-editor.php:50 .patch-backups/bak-sub-extra/templates__submissions__modal-editor.php:50 .patch-backups/bak-sub-extra-title/templates__submissions__modal-editor.php:56 admin/js/zappoppop-i18n-catalog.js:219 templates/submissions/modal-editor.php:56
 msgid "Admin"
 msgstr ""
 
@@ -2809,11 +2809,11 @@ msgstr ""
 msgid "Network error. Please try again."
 msgstr ""
 
-#: .patch-backups/bak-submit-all-steps/public__js__front__front-form.js:273 .patch-backups/bak-submit-all-steps/public__js__front__front-form.js:742 .patch-backups/bak-upload-preview/public__js__front__front-form.js:276 .patch-backups/bak-upload-preview/public__js__front__front-form.js:745 .patch-backups/bak-upload-preview-style/public__js__front__front-form.js:276 .patch-backups/bak-upload-preview-style/public__js__front__front-form.js:766 .patch-backups/bak-upload-required/public__js__front__front-form.js:304 .patch-backups/bak-upload-required/public__js__front__front-form.js:796 .patch-backups/bak-upload-submit-view/public__js__front__front-form.js:276 .patch-backups/bak-upload-submit-view/public__js__front__front-form.js:768 admin/js/zappoppop-i18n-catalog.js:243 public/js/front/front-form.js:304 public/js/front/front-form.js:800
+#: .patch-backups/bak-submit-all-steps/public__js__front__front-form.js:273 .patch-backups/bak-submit-all-steps/public__js__front__front-form.js:742 .patch-backups/bak-upload-preview/public__js__front__front-form.js:276 .patch-backups/bak-upload-preview/public__js__front__front-form.js:745 .patch-backups/bak-upload-preview-style/public__js__front__front-form.js:276 .patch-backups/bak-upload-preview-style/public__js__front__front-form.js:766 .patch-backups/bak-upload-required/public__js__front__front-form.js:304 .patch-backups/bak-upload-required/public__js__front__front-form.js:796 .patch-backups/bak-upload-submit-view/public__js__front__front-form.js:276 .patch-backups/bak-upload-submit-view/public__js__front__front-form.js:768 admin/js/zappoppop-i18n-catalog.js:247 public/js/front/front-form.js:304 public/js/front/front-form.js:800
 msgid "Hide password"
 msgstr ""
 
-#: .patch-backups/bak-submit-all-steps/public__js__front__front-form.js:273 .patch-backups/bak-submit-all-steps/public__js__front__front-form.js:742 .patch-backups/bak-upload-layout/includes__front__elements__class-front-decomposed-26.php:634 .patch-backups/bak-upload-match/includes__front__elements__class-front-decomposed-26.php:641 .patch-backups/bak-upload-preview/public__js__front__front-form.js:276 .patch-backups/bak-upload-preview/public__js__front__front-form.js:745 .patch-backups/bak-upload-preview-style/public__js__front__front-form.js:276 .patch-backups/bak-upload-preview-style/public__js__front__front-form.js:766 .patch-backups/bak-upload-required/public__js__front__front-form.js:304 .patch-backups/bak-upload-required/public__js__front__front-form.js:796 .patch-backups/bak-upload-submit-view/public__js__front__front-form.js:276 .patch-backups/bak-upload-submit-view/public__js__front__front-form.js:768 admin/js/zappoppop-i18n-catalog.js:491 includes/front/elements/class-front-decomposed-26.php:648 public/js/front/front-form.js:304 public/js/front/front-form.js:800
+#: .patch-backups/bak-submit-all-steps/public__js__front__front-form.js:273 .patch-backups/bak-submit-all-steps/public__js__front__front-form.js:742 .patch-backups/bak-upload-layout/includes__front__elements__class-front-decomposed-26.php:634 .patch-backups/bak-upload-match/includes__front__elements__class-front-decomposed-26.php:641 .patch-backups/bak-upload-preview/public__js__front__front-form.js:276 .patch-backups/bak-upload-preview/public__js__front__front-form.js:745 .patch-backups/bak-upload-preview-style/public__js__front__front-form.js:276 .patch-backups/bak-upload-preview-style/public__js__front__front-form.js:766 .patch-backups/bak-upload-required/public__js__front__front-form.js:304 .patch-backups/bak-upload-required/public__js__front__front-form.js:796 .patch-backups/bak-upload-submit-view/public__js__front__front-form.js:276 .patch-backups/bak-upload-submit-view/public__js__front__front-form.js:768 admin/js/zappoppop-i18n-catalog.js:495 includes/front/elements/class-front-decomposed-26.php:648 public/js/front/front-form.js:304 public/js/front/front-form.js:800
 msgid "Show password"
 msgstr ""
 
@@ -3307,7 +3307,7 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:802 admin/js/zappoppop-i18n-catalog.js:334 includes/class-zappoppop-promo.php:812 includes/admin/class-admin-guide.php:447
+#: .patch-backups/extend-pro-card-cta-20261127-230207/includes/class-zappoppop-promo.php:802 admin/js/zappoppop-i18n-catalog.js:338 includes/class-zappoppop-promo.php:812 includes/admin/class-admin-guide.php:447
 msgid "Next"
 msgstr ""
 
@@ -3363,7 +3363,7 @@ msgstr ""
 msgid "Could not save the layout"
 msgstr ""
 
-#: admin/js/theme-logo.js:30 admin/js/zappoppop-i18n-catalog.js:575
+#: admin/js/theme-logo.js:30 admin/js/zappoppop-i18n-catalog.js:579
 msgid "WordPress Media is unavailable on this screen."
 msgstr ""
 
@@ -4083,1199 +4083,1207 @@ msgstr ""
 msgid "Form values"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:218
+#: admin/js/zappoppop-i18n-catalog.js:220
+msgid "Admin name"
+msgstr ""
+
+#: admin/js/zappoppop-i18n-catalog.js:221
+msgid "Admin email"
+msgstr ""
+
+#: admin/js/zappoppop-i18n-catalog.js:222
 msgid "Format"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:219
+#: admin/js/zappoppop-i18n-catalog.js:223
 msgid "From"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:220
+#: admin/js/zappoppop-i18n-catalog.js:224
 msgid "GRID COLUMNS"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:222 includes/admin/class-admin-theme.php:75
+#: admin/js/zappoppop-i18n-catalog.js:226 includes/admin/class-admin-theme.php:75
 msgid "General"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:223
+#: admin/js/zappoppop-i18n-catalog.js:227
 msgid "Global from email"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:224
+#: admin/js/zappoppop-i18n-catalog.js:228
 msgid "Global from name"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:225
+#: admin/js/zappoppop-i18n-catalog.js:229
 msgid "Glyph Style"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:226
+#: admin/js/zappoppop-i18n-catalog.js:230
 msgid "Greater (>)"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:227
+#: admin/js/zappoppop-i18n-catalog.js:231
 msgid "HOVER BG"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:228
+#: admin/js/zappoppop-i18n-catalog.js:232
 msgid "HOVER BORDER"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:229
+#: admin/js/zappoppop-i18n-catalog.js:233
 msgid "HOVER TEXT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:231
+#: admin/js/zappoppop-i18n-catalog.js:235
 msgid "Heading Tag"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:232
+#: admin/js/zappoppop-i18n-catalog.js:236
 msgid "Headline"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:233
+#: admin/js/zappoppop-i18n-catalog.js:237
 msgid "Headline Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:234
+#: admin/js/zappoppop-i18n-catalog.js:238
 msgid "Headline Text"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:235
+#: admin/js/zappoppop-i18n-catalog.js:239
 msgid "Headline or Text"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:236 templates/builder/elements/elem-01-shape.php:22 templates/builder/elements/elem-07-icon.php:20
+#: admin/js/zappoppop-i18n-catalog.js:240 templates/builder/elements/elem-01-shape.php:22 templates/builder/elements/elem-07-icon.php:20
 msgid "Heart"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:237 templates/builder/elements/elem-01-shape.php:20
+#: admin/js/zappoppop-i18n-catalog.js:241 templates/builder/elements/elem-01-shape.php:20
 msgid "Hexagon"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:238
+#: admin/js/zappoppop-i18n-catalog.js:242
 msgid "Hidden"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:240
+#: admin/js/zappoppop-i18n-catalog.js:244
 msgid "Hide Label"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:241 templates/builder/elements/tab-logic-conditional.php:17
+#: admin/js/zappoppop-i18n-catalog.js:245 templates/builder/elements/tab-logic-conditional.php:17
 msgid "Hide Layer"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:242
+#: admin/js/zappoppop-i18n-catalog.js:246
 msgid "Hide for Browser Session"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:244
+#: admin/js/zappoppop-i18n-catalog.js:248
 msgid "Hide this layer"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:245 admin/js/builder/builder-shortcuts.js:58
+#: admin/js/zappoppop-i18n-catalog.js:249 admin/js/builder/builder-shortcuts.js:58
 msgid "Hold the key, then drag a layer"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:246 templates/builder/elements/elem-08b-divider.php:23
+#: admin/js/zappoppop-i18n-catalog.js:250 templates/builder/elements/elem-08b-divider.php:23
 msgid "Horizontal"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:247
+#: admin/js/zappoppop-i18n-catalog.js:251
 msgid "Horizontal Divider Line"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:248
+#: admin/js/zappoppop-i18n-catalog.js:252
 msgid "Horizontal Inline"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:249
+#: admin/js/zappoppop-i18n-catalog.js:253
 msgid "Hover"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:250
+#: admin/js/zappoppop-i18n-catalog.js:254
 msgid "Hover Background"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:251 templates/builder/elements/tab-style-full.php:556 templates/builder/elements/tab-style-media.php:17
+#: admin/js/zappoppop-i18n-catalog.js:255 templates/builder/elements/tab-style-full.php:556 templates/builder/elements/tab-style-media.php:17
 msgid "Hover Bg"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:252 templates/builder/elements/tab-style-full.php:564 templates/builder/elements/tab-style-media.php:25
+#: admin/js/zappoppop-i18n-catalog.js:256 templates/builder/elements/tab-style-full.php:564 templates/builder/elements/tab-style-media.php:25
 msgid "Hover Border"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:253
+#: admin/js/zappoppop-i18n-catalog.js:257
 msgid "Hover Color"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:254 templates/builder/elements/tab-style-full.php:560 templates/builder/elements/tab-style-media.php:21
+#: admin/js/zappoppop-i18n-catalog.js:258 templates/builder/elements/tab-style-full.php:560 templates/builder/elements/tab-style-media.php:21
 msgid "Hover Text"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:255
+#: admin/js/zappoppop-i18n-catalog.js:259
 msgid "Hover Text Color"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:256
+#: admin/js/zappoppop-i18n-catalog.js:260
 msgid "Html"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:257
+#: admin/js/zappoppop-i18n-catalog.js:261
 msgid "ICON COLOR"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:258
+#: admin/js/zappoppop-i18n-catalog.js:262
 msgid "ICON GLYPH"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:259
+#: admin/js/zappoppop-i18n-catalog.js:263
 msgid "IMAGE SOURCE URL"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:260 includes/admin/class-zappoppop-list-table.php:299
+#: admin/js/zappoppop-i18n-catalog.js:264 includes/admin/class-zappoppop-list-table.php:299
 msgid "INACTIVE"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:261
+#: admin/js/zappoppop-i18n-catalog.js:265
 msgid "INLINE CSS RULES"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:262
+#: admin/js/zappoppop-i18n-catalog.js:266
 msgid "INPUT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:263
+#: admin/js/zappoppop-i18n-catalog.js:267
 msgid "INPUT MASK"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:264
+#: admin/js/zappoppop-i18n-catalog.js:268
 msgid "INPUT STYLING"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:266 includes/class-zappoppop-builder-theme.php:872 templates/builder/elements/tab-style-full.php:33 templates/builder/elements/tab-style-full.php:48
+#: admin/js/zappoppop-i18n-catalog.js:270 includes/class-zappoppop-builder-theme.php:872 templates/builder/elements/tab-style-full.php:33 templates/builder/elements/tab-style-full.php:48
 msgid "Icon Color"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:267 templates/builder/elements/elem-06-close.php:9
+#: admin/js/zappoppop-i18n-catalog.js:271 templates/builder/elements/elem-06-close.php:9
 msgid "Icon Glyph"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:268
+#: admin/js/zappoppop-i18n-catalog.js:272
 msgid "Icon Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:269 templates/builder/elements/tab-logic-conditional.php:23
+#: admin/js/zappoppop-i18n-catalog.js:273 templates/builder/elements/tab-logic-conditional.php:23
 msgid "If ALL rules match"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:270 templates/builder/elements/tab-logic-conditional.php:24
+#: admin/js/zappoppop-i18n-catalog.js:274 templates/builder/elements/tab-logic-conditional.php:24
 msgid "If ANY rule matches"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:272
+#: admin/js/zappoppop-i18n-catalog.js:276
 msgid "Image Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:273 templates/builder/elements/elem-02-image.php:7
+#: admin/js/zappoppop-i18n-catalog.js:277 templates/builder/elements/elem-02-image.php:7
 msgid "Image Source URL"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:274
+#: admin/js/zappoppop-i18n-catalog.js:278
 msgid "Imageselect"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:276
+#: admin/js/zappoppop-i18n-catalog.js:280
 msgid "Import failed"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:278
+#: admin/js/zappoppop-i18n-catalog.js:282
 msgid "Imported!"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:279
+#: admin/js/zappoppop-i18n-catalog.js:283
 msgid "Importing popups and A/B tests..."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:282
+#: admin/js/zappoppop-i18n-catalog.js:286
 msgid "Insert merge tag"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:283
+#: admin/js/zappoppop-i18n-catalog.js:287
 msgid "Inset Shadow"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:284 admin/js/builder/builder-shortcuts.js:18
+#: admin/js/zappoppop-i18n-catalog.js:288 admin/js/builder/builder-shortcuts.js:18
 msgid "Inside a text field you get the browser’s own text undo"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:285
+#: admin/js/zappoppop-i18n-catalog.js:289
 msgid "Inside field"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:287
+#: admin/js/zappoppop-i18n-catalog.js:291
 msgid "Invalidating cookie epoch cache..."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:288
+#: admin/js/zappoppop-i18n-catalog.js:292
 msgid "Is Empty"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:289
+#: admin/js/zappoppop-i18n-catalog.js:293
 msgid "Is Filled"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:290
+#: admin/js/zappoppop-i18n-catalog.js:294
 msgid "Is Not Empty"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:291 templates/builder/elements/tab-style-full.php:251
+#: admin/js/zappoppop-i18n-catalog.js:295 templates/builder/elements/tab-style-full.php:251
 msgid "Justify"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:292 admin/js/builder/builder-shortcuts.js:150 templates/builder/header.php:71
+#: admin/js/zappoppop-i18n-catalog.js:296 admin/js/builder/builder-shortcuts.js:150 templates/builder/header.php:71
 msgid "Keyboard Shortcut"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:293
+#: admin/js/zappoppop-i18n-catalog.js:297
 msgid "LABEL"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:294
+#: admin/js/zappoppop-i18n-catalog.js:298
 msgid "LAYER SETTINGS"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:295
+#: admin/js/zappoppop-i18n-catalog.js:299
 msgid "LAYOUT ORIENTATION"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:296
+#: admin/js/zappoppop-i18n-catalog.js:300
 msgid "LEFT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:297
+#: admin/js/zappoppop-i18n-catalog.js:301
 msgid "LEFT ICON"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:298
+#: admin/js/zappoppop-i18n-catalog.js:302
 msgid "LEFT ICON CLASS"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:299
+#: admin/js/zappoppop-i18n-catalog.js:303
 msgid "LINE HEIGHT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:300
+#: admin/js/zappoppop-i18n-catalog.js:304
 msgid "LOADING TEXT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:301 templates/builder/elements/elem-16b-checkboxgroup.php:12 templates/builder/elements/elem-17-radio.php:12
+#: admin/js/zappoppop-i18n-catalog.js:305 templates/builder/elements/elem-16b-checkboxgroup.php:12 templates/builder/elements/elem-17-radio.php:12
 msgid "Label"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:302
+#: admin/js/zappoppop-i18n-catalog.js:306
 msgid "Label Position"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:303
+#: admin/js/zappoppop-i18n-catalog.js:307
 msgid "Label Text"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:304
+#: admin/js/zappoppop-i18n-catalog.js:308
 msgid "Layer"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:305
+#: admin/js/zappoppop-i18n-catalog.js:309
 msgid "Layer Color"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:306
+#: admin/js/zappoppop-i18n-catalog.js:310
 msgid "Layer color presets"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:308 admin/js/builder/builder-shortcuts.js:29
+#: admin/js/zappoppop-i18n-catalog.js:312 admin/js/builder/builder-shortcuts.js:29
 msgid "Leaves the original, drops a copy where you release"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:310
+#: admin/js/zappoppop-i18n-catalog.js:314
 msgid "Less (<)"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:311
+#: admin/js/zappoppop-i18n-catalog.js:315
 msgid "Lightspeed"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:313
+#: admin/js/zappoppop-i18n-catalog.js:317
 msgid "Line Height"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:314
+#: admin/js/zappoppop-i18n-catalog.js:318
 msgid "Line Style"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:315 includes/admin/class-admin-theme.php:116 templates/builder/elements/elem-04-label.php:23
+#: admin/js/zappoppop-i18n-catalog.js:319 includes/admin/class-admin-theme.php:116 templates/builder/elements/elem-04-label.php:23
 msgid "Link"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:316
+#: admin/js/zappoppop-i18n-catalog.js:320
 msgid "Link Button"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:317
+#: admin/js/zappoppop-i18n-catalog.js:321
 msgid "Link Button Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:318 templates/builder/top-bar.php:39 templates/theme/preview.php:10
+#: admin/js/zappoppop-i18n-catalog.js:322 templates/builder/top-bar.php:39 templates/theme/preview.php:10
 msgid "Live Preview"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:319
+#: admin/js/zappoppop-i18n-catalog.js:323
 msgid "Lock Layer"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:321
+#: admin/js/zappoppop-i18n-catalog.js:325
 msgid "Loop"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:322
+#: admin/js/zappoppop-i18n-catalog.js:326
 msgid "Loop Playback"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:323 templates/builder/elements/tab-advanced-form.php:26
+#: admin/js/zappoppop-i18n-catalog.js:327 templates/builder/elements/tab-advanced-form.php:26
 msgid "Lowercase"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:324
+#: admin/js/zappoppop-i18n-catalog.js:328
 msgid "Media"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:325
+#: admin/js/zappoppop-i18n-catalog.js:329
 msgid "Message"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:326 templates/builder/top-bar.php:12 templates/library/modal-preview.php:14
+#: admin/js/zappoppop-i18n-catalog.js:330 templates/builder/top-bar.php:12 templates/library/modal-preview.php:14
 msgid "Mobile"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:327 admin/js/builder/builder-shortcuts.js:26
+#: admin/js/zappoppop-i18n-catalog.js:331 admin/js/builder/builder-shortcuts.js:26
 msgid "Moving layers"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:329 templates/builder/elements/elem-03-video.php:51
+#: admin/js/zappoppop-i18n-catalog.js:333 templates/builder/elements/elem-03-video.php:51
 msgid "Muted"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:332
+#: admin/js/zappoppop-i18n-catalog.js:336
 msgid "Network error while loading columns."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:333
+#: admin/js/zappoppop-i18n-catalog.js:337
 msgid "New Icon Preset"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:335
+#: admin/js/zappoppop-i18n-catalog.js:339
 msgid "Next Step Button"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:336 includes/front/elements/class-front-element-actions.php:36
+#: admin/js/zappoppop-i18n-catalog.js:340 includes/front/elements/class-front-element-actions.php:36
 msgid "Next Step →"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:338 includes/class-zappoppop-builder-theme.php:180 templates/builder/header.php:19
+#: admin/js/zappoppop-i18n-catalog.js:342 includes/class-zappoppop-builder-theme.php:180 templates/builder/header.php:19
 msgid "Night Mode"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:339
+#: admin/js/zappoppop-i18n-catalog.js:343
 msgid "No Image Selected"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:340
+#: admin/js/zappoppop-i18n-catalog.js:344
 msgid "No Shadow"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:341
+#: admin/js/zappoppop-i18n-catalog.js:345
 msgid "No elements"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:342
+#: admin/js/zappoppop-i18n-catalog.js:346
 msgid "No form fields found"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:343
+#: admin/js/zappoppop-i18n-catalog.js:347
 msgid "No matches"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:344
+#: admin/js/zappoppop-i18n-catalog.js:348
 msgid "No notifications yet. Click \"Add notification\"."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:345
+#: admin/js/zappoppop-i18n-catalog.js:349
 msgid "No popup starter templates found matching your criteria."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:346
+#: admin/js/zappoppop-i18n-catalog.js:350
 msgid "No rules yet. Click \"+ Add rule\" to add a condition."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:347
+#: admin/js/zappoppop-i18n-catalog.js:351
 msgid "No video URL set"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:349 templates/builder/elements/tab-style-full.php:61 templates/builder/elements/tab-style-full.php:270
+#: admin/js/zappoppop-i18n-catalog.js:353 templates/builder/elements/tab-style-full.php:61 templates/builder/elements/tab-style-full.php:270
 msgid "Normal"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:350
+#: admin/js/zappoppop-i18n-catalog.js:354
 msgid "Not Equal"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:351
+#: admin/js/zappoppop-i18n-catalog.js:355
 msgid "Not Equal (!=)"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:352
+#: admin/js/zappoppop-i18n-catalog.js:356
 msgid "Nothing To Save"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:353
+#: admin/js/zappoppop-i18n-catalog.js:357
 msgid "Notification"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:354
+#: admin/js/zappoppop-i18n-catalog.js:358
 msgid "Nudge"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:356
+#: admin/js/zappoppop-i18n-catalog.js:360
 msgid "OBJECT FIT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:357
+#: admin/js/zappoppop-i18n-catalog.js:361
 msgid "OPACITY"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:358
+#: admin/js/zappoppop-i18n-catalog.js:362
 msgid "OPERATOR"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:359 templates/builder/elements/elem-02-image.php:14
+#: admin/js/zappoppop-i18n-catalog.js:363 templates/builder/elements/elem-02-image.php:14
 msgid "Object Fit"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:360
+#: admin/js/zappoppop-i18n-catalog.js:364
 msgid "Octagon"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:361 admin/js/builder/builder-shortcuts.js:178
+#: admin/js/zappoppop-i18n-catalog.js:365 admin/js/builder/builder-shortcuts.js:178
 msgid "On Windows / Linux: ⌘ is Ctrl, ⌥ is Alt, ⇧ is Shift, ⌫ is Backspace."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:362 admin/js/builder/builder-shortcuts.js:179
+#: admin/js/zappoppop-i18n-catalog.js:366 admin/js/builder/builder-shortcuts.js:179
 msgid "On a Mac: Ctrl is ⌘ (Command), Alt is ⌥ (Option)."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:366
+#: admin/js/zappoppop-i18n-catalog.js:370
 msgid "Orientation"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:367
+#: admin/js/zappoppop-i18n-catalog.js:371
 msgid "PATH"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:368
+#: admin/js/zappoppop-i18n-catalog.js:372
 msgid "PLACEHOLDER TEXT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:369
+#: admin/js/zappoppop-i18n-catalog.js:373
 msgid "POLYLINE"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:370
+#: admin/js/zappoppop-i18n-catalog.js:374
 msgid "PROVIDER"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:371 admin/js/builder/builder-shortcuts.js:37
+#: admin/js/zappoppop-i18n-catalog.js:375 admin/js/builder/builder-shortcuts.js:37
 msgid "Pan the stage"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:372
+#: admin/js/zappoppop-i18n-catalog.js:376
 msgid "Paragraph"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:373
+#: admin/js/zappoppop-i18n-catalog.js:377
 msgid "Paragraph Body Text"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:374
+#: admin/js/zappoppop-i18n-catalog.js:378
 msgid "Paragraph Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:375
+#: admin/js/zappoppop-i18n-catalog.js:379
 msgid "Paragraph Text"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:376 templates/builder/elements/setting-form-data-adv.php:24
+#: admin/js/zappoppop-i18n-catalog.js:380 templates/builder/elements/setting-form-data-adv.php:24
 msgid "Parameter Name"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:378 admin/js/builder/builder-shortcuts.js:22
+#: admin/js/zappoppop-i18n-catalog.js:382 admin/js/builder/builder-shortcuts.js:22
 msgid "Paste"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:379
+#: admin/js/zappoppop-i18n-catalog.js:383
 msgid "Pay"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:380
+#: admin/js/zappoppop-i18n-catalog.js:384
 msgid "Payment Button"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:381
+#: admin/js/zappoppop-i18n-catalog.js:385
 msgid "Payment Button Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:384
+#: admin/js/zappoppop-i18n-catalog.js:388
 msgid "Phone number"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:385
+#: admin/js/zappoppop-i18n-catalog.js:389
 msgid "Pick a color"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:388 templates/builder/elements/elem-12-number.php:9 templates/builder/elements/elem-21-date.php:9 templates/builder/elements/elem-24-password.php:9
+#: admin/js/zappoppop-i18n-catalog.js:392 templates/builder/elements/elem-12-number.php:9 templates/builder/elements/elem-21-date.php:9 templates/builder/elements/elem-24-password.php:9
 msgid "Placeholder"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:389
+#: admin/js/zappoppop-i18n-catalog.js:393
 msgid "Plain text"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:392 admin/js/widget/widget-block.js:47
+#: admin/js/zappoppop-i18n-catalog.js:396 admin/js/widget/widget-block.js:47
 msgid "Popup"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:393 templates/builder/modals.php:138 templates/library/modal-template-edit.php:15
+#: admin/js/zappoppop-i18n-catalog.js:397 templates/builder/modals.php:138 templates/library/modal-template-edit.php:15
 msgid "Popup Image"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:394 includes/class-zappoppop-builder-theme.php:1271 templates/builder/drawer-settings.php:12 templates/builder/top-bar.php:8
+#: admin/js/zappoppop-i18n-catalog.js:398 includes/class-zappoppop-builder-theme.php:1271 templates/builder/drawer-settings.php:12 templates/builder/top-bar.php:8
 msgid "Popup Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:395
+#: admin/js/zappoppop-i18n-catalog.js:399
 msgid "Popup name"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:396
+#: admin/js/zappoppop-i18n-catalog.js:400
 msgid "Preset colors"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:397
+#: admin/js/zappoppop-i18n-catalog.js:401
 msgid "Preset removed"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:399 templates/builder/header.php:73
+#: admin/js/zappoppop-i18n-catalog.js:403 templates/builder/header.php:73
 msgid "Preview on Homepage"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:402
+#: admin/js/zappoppop-i18n-catalog.js:406
 msgid "Product Order"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:403
+#: admin/js/zappoppop-i18n-catalog.js:407
 msgid "Progress"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:404 includes/admin/class-zappoppop-list-table.php:167 includes/admin/class-zappoppop-list-table.php:316 templates/dashboard/table.php:145
+#: admin/js/zappoppop-i18n-catalog.js:408 includes/admin/class-zappoppop-list-table.php:167 includes/admin/class-zappoppop-list-table.php:316 templates/dashboard/table.php:145
 msgid "Published"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:405
+#: admin/js/zappoppop-i18n-catalog.js:409
 msgid "RIGHT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:406
+#: admin/js/zappoppop-i18n-catalog.js:410
 msgid "RIGHT ICON"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:407
+#: admin/js/zappoppop-i18n-catalog.js:411
 msgid "RIGHT ICON CLASS"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:409
+#: admin/js/zappoppop-i18n-catalog.js:413
 msgid "Rating"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:411
+#: admin/js/zappoppop-i18n-catalog.js:415
 msgid "Recipient"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:413 templates/builder/elements/tab-logic-actions.php:35
+#: admin/js/zappoppop-i18n-catalog.js:417 templates/builder/elements/tab-logic-actions.php:35
 msgid "Redirect to External URL"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:414 templates/builder/elements/elem-26-submit.php:23
+#: admin/js/zappoppop-i18n-catalog.js:418 templates/builder/elements/elem-26-submit.php:23
 msgid "Redirect to URL"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:415 admin/js/builder/builder-shortcuts.js:19 templates/builder/top-bar.php:33
+#: admin/js/zappoppop-i18n-catalog.js:419 admin/js/builder/builder-shortcuts.js:19 templates/builder/top-bar.php:33
 msgid "Redo"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:417
+#: admin/js/zappoppop-i18n-catalog.js:421
 msgid "Remove preset"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:418
+#: admin/js/zappoppop-i18n-catalog.js:422
 msgid "Remove the saved defaults (all tabs) for this layer type"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:419
+#: admin/js/zappoppop-i18n-catalog.js:423
 msgid "Remove this choice"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:420 templates/theme/sections.php:41
+#: admin/js/zappoppop-i18n-catalog.js:424 templates/theme/sections.php:41
 msgid "Replace logo"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:421 includes/front/class-front-preview.php:176 templates/library/modal-preview.php:16
+#: admin/js/zappoppop-i18n-catalog.js:425 includes/front/class-front-preview.php:176 templates/library/modal-preview.php:16
 msgid "Replay"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:422 templates/builder/canvas.php:14
+#: admin/js/zappoppop-i18n-catalog.js:426 templates/builder/canvas.php:14
 msgid "Replay Animation"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:423
+#: admin/js/zappoppop-i18n-catalog.js:427
 msgid "Reply-To"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:424
+#: admin/js/zappoppop-i18n-catalog.js:428
 msgid "Report Copied!"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:425
+#: admin/js/zappoppop-i18n-catalog.js:429
 msgid "Reset Advanced Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:426
+#: admin/js/zappoppop-i18n-catalog.js:430
 msgid "Reset Builder Theme settings to default values?"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:427 admin/js/builder/builder-content-tab.js:71 admin/js/builder/builder-content-tab.js:117 includes/class-zappoppop-builder-theme.php:1427
+#: admin/js/zappoppop-i18n-catalog.js:431 admin/js/builder/builder-content-tab.js:71 admin/js/builder/builder-content-tab.js:117 includes/class-zappoppop-builder-theme.php:1427
 msgid "Reset Content Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:428
+#: admin/js/zappoppop-i18n-catalog.js:432
 msgid "Reset Data Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:429
+#: admin/js/zappoppop-i18n-catalog.js:433
 msgid "Reset Logic Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:430
+#: admin/js/zappoppop-i18n-catalog.js:434
 msgid "Reset Shape"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:431
+#: admin/js/zappoppop-i18n-catalog.js:435
 msgid "Reset Style Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:432 admin/js/builder/builder-shortcuts.js:39
+#: admin/js/zappoppop-i18n-catalog.js:436 admin/js/builder/builder-shortcuts.js:39
 msgid "Reset zoom to 100%"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:433
+#: admin/js/zappoppop-i18n-catalog.js:437
 msgid "Restoration complete!"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:434
+#: admin/js/zappoppop-i18n-catalog.js:438
 msgid "Restored!"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:437
+#: admin/js/zappoppop-i18n-catalog.js:441
 msgid "Rotating"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:438
+#: admin/js/zappoppop-i18n-catalog.js:442
 msgid "Rounded Pill"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:439
+#: admin/js/zappoppop-i18n-catalog.js:443
 msgid "Rounded Rectangle"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:440
+#: admin/js/zappoppop-i18n-catalog.js:444
 msgid "SANITIZATION FILTERS"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:441
+#: admin/js/zappoppop-i18n-catalog.js:445
 msgid "SELECT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:442
+#: admin/js/zappoppop-i18n-catalog.js:446
 msgid "SEMANTIC HTML TAG"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:443
+#: admin/js/zappoppop-i18n-catalog.js:447
 msgid "SHADOW COLOR"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:444
+#: admin/js/zappoppop-i18n-catalog.js:448
 msgid "SHADOW PRESET"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:445
+#: admin/js/zappoppop-i18n-catalog.js:449
 msgid "SPAN"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:446
+#: admin/js/zappoppop-i18n-catalog.js:450
 msgid "SPREAD"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:447
+#: admin/js/zappoppop-i18n-catalog.js:451
 msgid "STATIC DEFAULT VALUE"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:448
+#: admin/js/zappoppop-i18n-catalog.js:452
 msgid "STEP"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:449
+#: admin/js/zappoppop-i18n-catalog.js:453
 msgid "STYLE"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:450
+#: admin/js/zappoppop-i18n-catalog.js:454
 msgid "SUBTEXT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:451 admin/js/builder/builder-shortcuts.js:20
+#: admin/js/zappoppop-i18n-catalog.js:455 admin/js/builder/builder-shortcuts.js:20
 msgid "Same as the Save button"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:454
+#: admin/js/zappoppop-i18n-catalog.js:458
 msgid "Save Layer Settings as Default"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:455
+#: admin/js/zappoppop-i18n-catalog.js:459
 msgid "Save Submission Value to Database"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:456 templates/settings-view.php:89 templates/settings/modal-module-categories.php:27 templates/theme/tools.php:15
+#: admin/js/zappoppop-i18n-catalog.js:460 templates/settings-view.php:89 templates/settings/modal-module-categories.php:27 templates/theme/tools.php:15
 msgid "Save as Default"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:457 templates/builder/header.php:81
+#: admin/js/zappoppop-i18n-catalog.js:461 templates/builder/header.php:81
 msgid "Save as Template"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:458
+#: admin/js/zappoppop-i18n-catalog.js:462
 msgid "Save failed"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:459
+#: admin/js/zappoppop-i18n-catalog.js:463
 msgid "Save the picked color as a preset"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:461
+#: admin/js/zappoppop-i18n-catalog.js:465
 msgid "Saved As Default ✓"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:462
+#: admin/js/zappoppop-i18n-catalog.js:466
 msgid "Saved to Popups Library."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:463 includes/class-zappoppop-saved-defaults.php:656
+#: admin/js/zappoppop-i18n-catalog.js:467 includes/class-zappoppop-saved-defaults.php:656
 msgid "Saved!"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:464
+#: admin/js/zappoppop-i18n-catalog.js:468
 msgid "Saves the Content, Style, Logic, Data and Advanced settings of this layer type as the default for new layers"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:465 admin/js/builder/builder-shortcuts.js:63
+#: admin/js/zappoppop-i18n-catalog.js:469 admin/js/builder/builder-shortcuts.js:63
 msgid "Scroll the mouse wheel"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:467
+#: admin/js/zappoppop-i18n-catalog.js:471
 msgid "Select Image"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:468
+#: admin/js/zappoppop-i18n-catalog.js:472
 msgid "Select Layer Image"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:469
+#: admin/js/zappoppop-i18n-catalog.js:473
 msgid "Select Video Thumbnail"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:470
+#: admin/js/zappoppop-i18n-catalog.js:474
 msgid "Select attachment"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:471
+#: admin/js/zappoppop-i18n-catalog.js:475
 msgid "Select field"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:472
+#: admin/js/zappoppop-i18n-catalog.js:476
 msgid "Select or Upload Image"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:473
+#: admin/js/zappoppop-i18n-catalog.js:477
 msgid "Select top bar logo"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:474 admin/js/builder/builder-shortcuts.js:31
+#: admin/js/zappoppop-i18n-catalog.js:478 admin/js/builder/builder-shortcuts.js:31
 msgid "Selecting"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:475 admin/js/builder/builder-shortcuts.js:32
+#: admin/js/zappoppop-i18n-catalog.js:479 admin/js/builder/builder-shortcuts.js:32
 msgid "Selects every layer the box touches"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:476
+#: admin/js/zappoppop-i18n-catalog.js:480
 msgid "Send"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:477
+#: admin/js/zappoppop-i18n-catalog.js:481
 msgid "Send if"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:478
+#: admin/js/zappoppop-i18n-catalog.js:482
 msgid "Server error while loading preview."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:479
+#: admin/js/zappoppop-i18n-catalog.js:483
 msgid "Server error while saving template."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:480
+#: admin/js/zappoppop-i18n-catalog.js:484
 msgid "Server error while saving."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:481
+#: admin/js/zappoppop-i18n-catalog.js:485
 msgid "Server error while updating."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:482 includes/ajax/class-ajax-settings.php:71 templates/settings-view.php:17
+#: admin/js/zappoppop-i18n-catalog.js:486 includes/ajax/class-ajax-settings.php:71 templates/settings-view.php:17
 msgid "Settings saved successfully!"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:483
+#: admin/js/zappoppop-i18n-catalog.js:487
 msgid "Shape"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:484
+#: admin/js/zappoppop-i18n-catalog.js:488
 msgid "Shape Fill Transparency"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:485
+#: admin/js/zappoppop-i18n-catalog.js:489
 msgid "Shape Preset"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:486
+#: admin/js/zappoppop-i18n-catalog.js:490
 msgid "Shape Stroke Transparency"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:487
+#: admin/js/zappoppop-i18n-catalog.js:491
 msgid "Shield"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:488
+#: admin/js/zappoppop-i18n-catalog.js:492
 msgid "Show Elements Ribbon"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:489 templates/builder/elements/tab-logic-conditional.php:16
+#: admin/js/zappoppop-i18n-catalog.js:493 templates/builder/elements/tab-logic-conditional.php:16
 msgid "Show Layer"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:490
+#: admin/js/zappoppop-i18n-catalog.js:494
 msgid "Show Success & Close Popup"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:492
+#: admin/js/zappoppop-i18n-catalog.js:496
 msgid "Show this layer"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:493
+#: admin/js/zappoppop-i18n-catalog.js:497
 msgid "Site name"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:494
+#: admin/js/zappoppop-i18n-catalog.js:498
 msgid "Sliding"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:495 templates/builder/elements/tab-style-full.php:497
+#: admin/js/zappoppop-i18n-catalog.js:499 templates/builder/elements/tab-style-full.php:497
 msgid "Solid"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:497 admin/js/builder/builder-shortcuts.js:55
+#: admin/js/zappoppop-i18n-catalog.js:501 admin/js/builder/builder-shortcuts.js:55
 msgid "Space bar"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:498
+#: admin/js/zappoppop-i18n-catalog.js:502
 msgid "Specials"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:499 includes/class-zappoppop-builder-theme.php:1403 templates/builder/elements/elem-01-shape.php:12
+#: admin/js/zappoppop-i18n-catalog.js:503 includes/class-zappoppop-builder-theme.php:1403 templates/builder/elements/elem-01-shape.php:12
 msgid "Square"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:500
+#: admin/js/zappoppop-i18n-catalog.js:504
 msgid "Standard"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:501 templates/builder/elements/elem-07-icon.php:18
+#: admin/js/zappoppop-i18n-catalog.js:505 templates/builder/elements/elem-07-icon.php:18
 msgid "Star"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:503
+#: admin/js/zappoppop-i18n-catalog.js:507
 msgid "Step Navigation Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:504 templates/builder/elements/elem-02-image.php:18
+#: admin/js/zappoppop-i18n-catalog.js:508 templates/builder/elements/elem-02-image.php:18
 msgid "Stretch Fill"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:505 templates/builder/elements/elem-01-shape.php:49
+#: admin/js/zappoppop-i18n-catalog.js:509 templates/builder/elements/elem-01-shape.php:49
 msgid "Stroke Color"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:507
+#: admin/js/zappoppop-i18n-catalog.js:511
 msgid "Subject"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:508
+#: admin/js/zappoppop-i18n-catalog.js:512
 msgid "Submission Behavior"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:509
+#: admin/js/zappoppop-i18n-catalog.js:513
 msgid "Submission ID"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:512
+#: admin/js/zappoppop-i18n-catalog.js:516
 msgid "Submit Button Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:514 includes/front/elements/class-front-element-actions.php:23
+#: admin/js/zappoppop-i18n-catalog.js:518 includes/front/elements/class-front-element-actions.php:23
 msgid "Submit Now"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:515
+#: admin/js/zappoppop-i18n-catalog.js:519
 msgid "Success Message"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:517
+#: admin/js/zappoppop-i18n-catalog.js:521
 msgid "TEXT ALIGNMENT"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:518
+#: admin/js/zappoppop-i18n-catalog.js:522
 msgid "TEXT TRANSFORM"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:519
+#: admin/js/zappoppop-i18n-catalog.js:523
 msgid "TOOLTIP TITLE"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:520
+#: admin/js/zappoppop-i18n-catalog.js:524
 msgid "Tablet"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:521 templates/library/modal-preview.php:9
+#: admin/js/zappoppop-i18n-catalog.js:525 templates/library/modal-preview.php:9
 msgid "Template Preview"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:523
+#: admin/js/zappoppop-i18n-catalog.js:527
 msgid "Text Field"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:524
+#: admin/js/zappoppop-i18n-catalog.js:528
 msgid "Text Field Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:525
+#: admin/js/zappoppop-i18n-catalog.js:529
 msgid "Text Label"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:526 templates/builder/elements/elem-04-label.php:63
+#: admin/js/zappoppop-i18n-catalog.js:530 templates/builder/elements/elem-04-label.php:63
 msgid "Text Transform"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:527
+#: admin/js/zappoppop-i18n-catalog.js:531
 msgid "Text to copy"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:529 admin/js/builder/builder-shortcuts.js:21
+#: admin/js/zappoppop-i18n-catalog.js:533 admin/js/builder/builder-shortcuts.js:21
 msgid "The selected layer, or every layer in a box selection"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:530
+#: admin/js/zappoppop-i18n-catalog.js:534
 msgid "The slug \"all\" is reserved."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:532
+#: admin/js/zappoppop-i18n-catalog.js:536
 msgid "This slug is fixed"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:533
+#: admin/js/zappoppop-i18n-catalog.js:537
 msgid "Tile"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:535 templates/dashboard/table.php:125
+#: admin/js/zappoppop-i18n-catalog.js:539 templates/dashboard/table.php:125
 msgid "Title"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:536 includes/ajax/class-ajax-dashboard.php:73
+#: admin/js/zappoppop-i18n-catalog.js:540 includes/ajax/class-ajax-dashboard.php:73
 msgid "Title cannot be empty."
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:538 templates/builder/elements/elem-01-shape.php:17
+#: admin/js/zappoppop-i18n-catalog.js:542 templates/builder/elements/elem-01-shape.php:17
 msgid "Triangle"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:539 includes/admin/class-admin-theme.php:68 templates/builder/elements/tab-style-full.php:262
+#: admin/js/zappoppop-i18n-catalog.js:543 includes/admin/class-admin-theme.php:68 templates/builder/elements/tab-style-full.php:262
 msgid "UPPERCASE"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:540
+#: admin/js/zappoppop-i18n-catalog.js:544
 msgid "URL QUERY PARAMETER KEY"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:541 admin/js/builder/builder-shortcuts.js:18 templates/builder/top-bar.php:32 templates/dashboard/table.php:35
+#: admin/js/zappoppop-i18n-catalog.js:545 admin/js/builder/builder-shortcuts.js:18 templates/builder/top-bar.php:32 templates/dashboard/table.php:35
 msgid "Undo"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:542
+#: admin/js/zappoppop-i18n-catalog.js:546
 msgid "Unlock Layer"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:544 includes/class-zappoppop-builder-theme.php:1249 templates/dashboard/table.php:154 templates/library/modal-template-edit.php:48
+#: admin/js/zappoppop-i18n-catalog.js:548 includes/class-zappoppop-builder-theme.php:1249 templates/dashboard/table.php:154 templates/library/modal-template-edit.php:48
 msgid "Update"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:546 templates/theme/sections.php:41
+#: admin/js/zappoppop-i18n-catalog.js:550 templates/theme/sections.php:41
 msgid "Upload logo"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:547 templates/builder/elements/elem-04-label.php:66 templates/builder/elements/tab-advanced-form.php:27
+#: admin/js/zappoppop-i18n-catalog.js:551 templates/builder/elements/elem-04-label.php:66 templates/builder/elements/tab-advanced-form.php:27
 msgid "Uppercase"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:548
+#: admin/js/zappoppop-i18n-catalog.js:552
 msgid "Url"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:549
+#: admin/js/zappoppop-i18n-catalog.js:553
 msgid "Use Image"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:550
+#: admin/js/zappoppop-i18n-catalog.js:554
 msgid "Use as Thumbnail"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:551
+#: admin/js/zappoppop-i18n-catalog.js:555
 msgid "Use as logo"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:552
+#: admin/js/zappoppop-i18n-catalog.js:556
 msgid "Use image"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:554
+#: admin/js/zappoppop-i18n-catalog.js:558
 msgid "Use this image"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:555
+#: admin/js/zappoppop-i18n-catalog.js:559
 msgid "User Agent"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:556
+#: admin/js/zappoppop-i18n-catalog.js:560
 msgid "VALIDATION RULES"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:557
+#: admin/js/zappoppop-i18n-catalog.js:561
 msgid "VECTOR SHAPE PRESET"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:558
+#: admin/js/zappoppop-i18n-catalog.js:562
 msgid "VIDEO URL OR EMBED ID"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:559
+#: admin/js/zappoppop-i18n-catalog.js:563
 msgid "VISIBLE ROWS"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:560 templates/builder/elements/elem-16b-checkboxgroup.php:13 templates/builder/elements/elem-17-radio.php:13 templates/builder/elements/tab-logic-conditional.php:57 templates/builder/elements/tab-style-full.php:77
+#: admin/js/zappoppop-i18n-catalog.js:564 templates/builder/elements/elem-16b-checkboxgroup.php:13 templates/builder/elements/elem-17-radio.php:13 templates/builder/elements/tab-logic-conditional.php:57 templates/builder/elements/tab-style-full.php:77
 msgid "Value"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:561
+#: admin/js/zappoppop-i18n-catalog.js:565
 msgid "Vector Shape"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:562
+#: admin/js/zappoppop-i18n-catalog.js:566
 msgid "Vector Shape Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:563 templates/builder/elements/elem-08b-divider.php:24
+#: admin/js/zappoppop-i18n-catalog.js:567 templates/builder/elements/elem-08b-divider.php:24
 msgid "Vertical"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:564
+#: admin/js/zappoppop-i18n-catalog.js:568
 msgid "Vertical Stacked"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:567
+#: admin/js/zappoppop-i18n-catalog.js:571
 msgid "Video Settings"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:568
+#: admin/js/zappoppop-i18n-catalog.js:572
 msgid "Video Size Preset"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:569 templates/builder/elements/elem-03-video.php:40
+#: admin/js/zappoppop-i18n-catalog.js:573 templates/builder/elements/elem-03-video.php:40
 msgid "Video Thumbnail"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:571 templates/builder/elements/elem-03-video.php:24
+#: admin/js/zappoppop-i18n-catalog.js:575 templates/builder/elements/elem-03-video.php:24
 msgid "Vimeo"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:572
+#: admin/js/zappoppop-i18n-catalog.js:576
 msgid "Visitor country"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:573
+#: admin/js/zappoppop-i18n-catalog.js:577
 msgid "WP User Email"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:574
+#: admin/js/zappoppop-i18n-catalog.js:578
 msgid "WP User Login"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:576 templates/builder/elements/elem-05-html.php:11
+#: admin/js/zappoppop-i18n-catalog.js:580 templates/builder/elements/elem-05-html.php:11
 msgid "Wrapper Tag"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:577 admin/js/builder/builder-shortcuts.js:38
+#: admin/js/zappoppop-i18n-catalog.js:581 admin/js/builder/builder-shortcuts.js:38
 msgid "Zoom around the pointer"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:578
+#: admin/js/zappoppop-i18n-catalog.js:582
 msgid "Zooming"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:579
+#: admin/js/zappoppop-i18n-catalog.js:583
 msgid "all"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:580
+#: admin/js/zappoppop-i18n-catalog.js:584
 msgid "any"
 msgstr ""
 
-#: admin/js/zappoppop-i18n-catalog.js:581
+#: admin/js/zappoppop-i18n-catalog.js:585
 msgid "of the rules match:"
 msgstr ""
 
@@ -5289,7 +5297,7 @@ msgid "Are you sure you want to delete \"%s\"? All elements on this canvas will 
 msgstr ""
 
 #. translators: %s: field identifier token
-#: admin/js/builder/builder-field-id.js:38
+#: admin/js/builder/builder-field-id.js:42
 msgid "Field ID: %s"
 msgstr ""
 

@@ -51,7 +51,8 @@
         h += '<option value="{{email}}">email</option><option value="{{form-data}}">All form data</option></optgroup><optgroup label="General">' +
             '<option value="{{form-name}}">Popup name</option><option value="{{submission-id}}">Submission ID</option>' +
             '<option value="{{country}}">Visitor country</option><option value="{{site-name}}">Site name</option>' +
-            '<option value="{{global-from-email}}">Global from email</option><option value="{{global-from-name}}">Global from name</option></optgroup>';
+            '<option value="{{global-from-email}}">Global from email</option><option value="{{global-from-name}}">Global from name</option></optgroup>' +
+            '<optgroup label="Admin"><option value="{{admin-name}}">Admin name</option><option value="{{admin-email}}">Admin email</option></optgroup>'; /* ZPP_ADMIN_TAGS */
         return h;
     }
 
@@ -297,7 +298,7 @@
             position: 'absolute', top: '100%', right: 0, left: 'auto', zIndex: 50, minWidth: '190px', maxHeight: '220px',
             overflowY: 'auto', background: '#fff', border: '1px solid #cbd5e1', borderRadius: '0px',
             boxShadow: '0 4px 14px rgba(0,0,0,.15)', marginTop: '2px'
-        }).html(group('Form values', forms) + group('General', gen));
+        }).html(group('Form values', forms) + group('General', gen) + group('Admin', [['Admin name', '{{admin-name}}'], ['Admin email', '{{admin-email}}']]) /* ZPP_ADMIN_TAGS */);
         $b.closest('.zappoppop-ntf-lblrow').append($menu);
     }
 

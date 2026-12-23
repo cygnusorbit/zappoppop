@@ -96,7 +96,7 @@
     /* ZPP_FIELD_ID_NAME: the Field ID is the layer name; "-xx" is added only when that ID is taken.
        Applied when the name is committed (not per keystroke). Old IDs are kept in el.fieldAliases. */
     var RESERVED = ['date', 'time', 'url', 'page-title', 'record-id', 'ip', 'user-agent', 'wp-user-login',
-        'wp-user-email', 'form-name', 'form-data', 'global-from-email', 'global-from-name'];
+        'wp-user-email', 'form-name', 'form-data', 'global-from-email', 'global-from-name', 'admin-name', 'admin-email']; /* ZPP_ADMIN_TAGS */
     var renames = []; /* [old, new] pairs made in this session */
 
     function isUsed(tok, self) {
@@ -154,6 +154,16 @@
         apply(el, next);
         refsRenamed(cur, next);
     }
+
+    /* ZPP_FIELD_ID_LIVE: preview while typing (the ID itself is committed on change), and move old auto IDs
+       "<name>-<6 chars>" to the layer name. The old ID is kept in el.fieldAliases by followName(). */
+    Reg.previewElementToken = function(el, name) { return slug(name || el.label || el.type); };
+    Reg.upgradeAutoToken = function(el) {
+        if (!el || !isFormEl(el)) return;
+        var m = AUTO_RE.exec(currentToken(el));
+        if (!m || !/\d/.test(m[2])) return; /* a typed ID such as "order-number" is left alone */
+        if (m[1] === slug(el.name) || /^[a-z]+(-\d+)?$/.test(m[1])) followName(el);
+    };
 
     function wrapSettings() {
         var S = window.ZapPopPopBuilderSettings;

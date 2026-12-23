@@ -29,7 +29,11 @@
         var n = node();
         if (!n) { return; }
         var R = reg(), el = R.resolveElement ? R.resolveElement() : null, tok = '';
-        if (el && saved() && isForm(el)) {
+        var inp = document.getElementById('prop-layer-name'), act = document.activeElement;
+        if (el && saved() && isForm(el) && inp && act === inp && R.previewElementToken) {
+            tok = R.previewElementToken(el, inp.value); /* ZPP_FIELD_ID_LIVE */
+        } else if (el && saved() && isForm(el)) {
+            if (R.upgradeAutoToken && !(act && act.id === 'prop-field-name')) { R.upgradeAutoToken(el); }
             tok = String(el.fieldName || el.fieldId || el.token || '');
             if (!tok && typeof R.ensureElementToken === 'function') { R.ensureElementToken(el); tok = String(el.fieldName || el.fieldId || el.token || ''); }
         }
@@ -44,6 +48,7 @@
 
     $(document).on('click.zppFieldId', '.zappoppop-canvas-item, .zappoppop-layer-item, #zappoppop-inspector-drawer [data-tab]', later);
     $(document).on('input.zppFieldId change.zppFieldId', '#prop-layer-name, #prop-field-name', later);
+    $(document).on('input.zppFieldIdLive', '#prop-layer-name', update); /* ZPP_FIELD_ID_LIVE */
     $(document).on('ajaxComplete.zppFieldId', later);
     $(function () { update(); window.setInterval(update, 1500); });
 })(window, window.jQuery);
