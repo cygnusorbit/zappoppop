@@ -90,7 +90,20 @@
 
         dispatchAjax: function(fields, recaptchaToken, $canvas, $btn, origText, uid, $popup) {
             var self = this;
+            /* ZAPPOPPOP_PAGE_DATA: read in the browser so cached pages work */
+            var zppQuery = function(k) {
+                var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(window.location.search);
+                try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) { return ''; }
+            };
             var payload = {
+                zpp_page: {
+                    post_id: vars.page_id || 0,
+                    url: window.location.protocol + '//' + window.location.host + window.location.pathname,
+                    utm_source: zppQuery('utm_source'),
+                    utm_medium: zppQuery('utm_medium'),
+                    utm_campaign: zppQuery('utm_campaign'),
+                    device: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'mobile' : 'desktop'
+                },
                 action: 'zappoppop_submit_form',
                 nonce: vars.nonce,
                 popup_uid: uid,
@@ -116,6 +129,7 @@
                     fd.append('nonce', payload.nonce);
                     fd.append('popup_uid', payload.popup_uid);
                     fd.append('recaptcha_token', payload.recaptcha_token || '');
+                    $.each(payload.zpp_page, function(k, v) { fd.append('zpp_page[' + k + ']', v); });
                     $.each(fields, function(k, v) {
                         if ($.isArray(v)) { $.each(v, function(_i, x) { fd.append('fields[' + k + '][]', x); }); } else { fd.append('fields[' + k + ']', v); }
                     });

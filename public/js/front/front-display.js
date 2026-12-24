@@ -149,7 +149,7 @@
                 url = l && l.href ? l.href : '/wp-json/';
             }
             url = url.replace(/\/?$/, '/') + 'zappoppop/v1/impression';
-            var body = JSON.stringify({ uid: uid, nonce: vars.nonce || '' });
+            var body = JSON.stringify({ uid: uid, nonce: vars.nonce || '', post_id: vars.page_id || 0, device: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'mobile' : 'desktop' });
             try {
                 if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'application/json' }))) return;
             } catch (e) {}

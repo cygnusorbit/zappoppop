@@ -1391,3 +1391,14 @@ html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw .z
 html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw .zpp-sw-track::after{background:#fff !important}
 html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw input:checked + .zpp-sw-track{background:var(--zpp-builder-accent-color,#10b981) !important}
 html body #zappoppop-inspector-drawer.zappoppop-inspector-drawer label.zpp-sw input:focus-visible + .zpp-sw-track{box-shadow:0 0 0 2px var(--zpp-builder-accent-color,#38bdf8) !important}
+
+/* ZPP_SECTION_ARROW: same chevron as the Layer Settings blocks */
+html body #zappoppop-settings-drawer .zappoppop-acc-item > .zappoppop-acc-header.zappoppop-acc-header::after {
+    content: "" !important; box-sizing: content-box !important; flex: none; width: 6px !important; height: 6px !important;
+    padding: 0 !important; font-size: 0 !important; margin: -4px 2px 0 auto !important;
+    border: solid var(--zpp-builder-accordion-text) !important; border-width: 0 2px 2px 0 !important;
+    -webkit-transform: rotate(-45deg) !important; transform: rotate(-45deg) !important; transition: transform .15s ease !important;
+}
+html body #zappoppop-settings-drawer .zappoppop-acc-item > .zappoppop-acc-header.zappoppop-acc-header.active::after {
+    -webkit-transform: rotate(45deg) !important; transform: rotate(45deg) !important;
+}

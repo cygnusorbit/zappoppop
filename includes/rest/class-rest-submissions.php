@@ -69,7 +69,7 @@ class ZapPopPop_Rest_Submissions {
             $clean[$ck] = is_array($fv) ? array_map('sanitize_text_field', $fv)
                 : (($ck === 'signature' && is_string($fv) && strpos($fv, 'data:image/') === 0) ? $fv : sanitize_text_field($fv));
         }
-        $fields = $clean;
+        $fields = ZapPopPop_Submission_Context::strip($clean);
         if ($email !== '' && !is_email($email)) {
             return new WP_Error('invalid_email', __('Please enter a valid email address.', 'zappoppop'), ['status' => 422]);
         }
@@ -120,7 +120,7 @@ class ZapPopPop_Rest_Submissions {
             [
                 'popup_uid'     => $uid,
                 'email'         => $email,
-                'fields_data'   => wp_json_encode(array_merge($fields, $zappoppop_tech)),
+                'fields_data'   => wp_json_encode(array_merge($fields, $zappoppop_tech, ZapPopPop_Submission_Context::collect(isset($params['zpp_page']) ? $params['zpp_page'] : array(), $fields, $config))), /* ZAPPOPPOP_SUBMISSION_CONTEXT */
                 'status'        => $initial_status,
                 'confirm_token' => $confirm_token,
                 'country_code'  => $visitor_country,

@@ -33,7 +33,7 @@ class ZapPopPop_Ajax_Frontend {
         $raw_fields = isset($_POST['fields']) && is_array($_POST['fields']) ? ZapPopPop_Sanitizer::post_array('fields') : [];
         if (empty($raw_fields)) {
             foreach (ZapPopPop_Sanitizer::post_all() as $k => $v) {
-                if (!in_array($k, ['action', 'nonce', 'popup_uid', 'uid', 'country', 'quiz_score', 'g-recaptcha-response', 'recaptcha_token'], true)) {$raw_fields[$k] = $v;
+                if (!in_array($k, ['action', 'nonce', 'popup_uid', 'uid', 'country', 'quiz_score', 'g-recaptcha-response', 'recaptcha_token', 'zpp_page'], true)) {$raw_fields[$k] = $v;
                 }
             }
         }
@@ -111,6 +111,9 @@ class ZapPopPop_Ajax_Frontend {
         } else {
             $clean_fields['_ip'] = ZapPopPop_Tracking::anonymize_ip($ip);
         }
+        /* ZAPPOPPOP_SUBMISSION_CONTEXT: set after the posted fields, so a visitor cannot forge these keys */
+        $zappoppop_page = isset($_POST['zpp_page']) && is_array($_POST['zpp_page']) ? ZapPopPop_Sanitizer::post_array('zpp_page') : array();
+        $clean_fields   = array_merge($clean_fields, ZapPopPop_Submission_Context::collect($zappoppop_page, $clean_fields, $zappoppop_cfg));
         $visitor_country = isset($_POST['country']) ? sanitize_text_field(wp_unslash($_POST['country'])) : '';
 
         /* ZAPPOPPOP_DOI_AJAX: with Double Opt-In enabled (extension) the lead stays "pending" until the email link is opened */
@@ -143,7 +146,7 @@ class ZapPopPop_Ajax_Frontend {
         do_action('zappoppop_submission_saved', $submission_id);
 
         /* ZAPPOPPOP_AJAX_DISPATCH: same pipeline as the REST route: Notifications module, then the extension steps (confirmation mail, autoresponder, webhook, ...) */
-        $zappoppop_tech_keys  = is_array($zappoppop_pre['tech']) ? array_keys($zappoppop_pre['tech']) : array('_ip');
+        $zappoppop_tech_keys  = array_merge(is_array($zappoppop_pre['tech']) ? array_keys($zappoppop_pre['tech']) : array('_ip'), ZapPopPop_Submission_Context::KEYS);
         $zappoppop_ctx_fields = array();
         foreach ($clean_fields as $zappoppop_fk => $zappoppop_fv) {
             if ($zappoppop_fk === '_name' || $zappoppop_fk === '_phone' || in_array($zappoppop_fk, $zappoppop_tech_keys, true) || substr((string) $zappoppop_fk, -5) === '_path') {
@@ -187,7 +190,7 @@ class ZapPopPop_Ajax_Frontend {
 
             if (!class_exists('ZapPopPop_Notifications')) { require_once ZAPPOPPOP_PATH . 'includes/class-zappoppop-notifications.php'; }
             $zappoppop_lead_labels = ZapPopPop_Notifications::field_labels($zappoppop_cfg); /* ZAPPOPPOP_LEAD_LABELS */
-            foreach (array_diff_key($clean_fields, $zappoppop_sp_mail_skip) as $field_label =>$field_val) {
+            foreach (ZapPopPop_Submission_Context::strip(array_diff_key($clean_fields, $zappoppop_sp_mail_skip)) as $field_label =>$field_val) {
                 if (strpos($field_label, '_path') !== false) {
                     continue;
                 }

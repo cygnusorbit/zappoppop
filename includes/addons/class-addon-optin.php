@@ -75,7 +75,7 @@ class ZapPopPop_Addon_Optin {
             // Extension modules (Pro): MailChimp / GetResponse "After double opt-in confirmation"
             ZapPopPop_Module_Bridge::after_confirmation(array(
                 'uid' => $submission['popup_uid'], 'title' => $zappoppop_row['title'], 'config' => $zappoppop_cfg, 'email' => $submission['email'],
-                'fields' => $zappoppop_fields, 'submission_id' => (int) $submission['id'], 'country' => $zappoppop_country,
+                'fields' => ZapPopPop_Submission_Context::strip($zappoppop_fields), 'submission_id' => (int) $submission['id'], 'country' => $zappoppop_country,
             ));
         }
 

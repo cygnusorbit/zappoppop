@@ -65,7 +65,7 @@ class ZapPopPop_Modules_Engine {
 
     /** PRO bullet shown next to the title of a Pro-add-on module (Popup Settings accordion header). */
     public static function pro_bullet($m) {
-        if (empty($m['source']) || $m['source'] !== 'pro') {
+        if (empty($m['source']) || $m['source'] !== 'pro' || apply_filters('zappoppop_module_is_free', false, $m)) {
             return '';
         }
         return '<span class="zpp-pro-bullet">' . esc_html__('PRO', 'zappoppop') . '</span>';

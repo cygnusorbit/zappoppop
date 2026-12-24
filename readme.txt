@@ -5,7 +5,7 @@ Tags: popup, modal, popup builder, optin, lead generation
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.26
+Stable tag: 1.0.27
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,13 @@ ZapPopPop makes no outgoing request on its own and loads no scripts from a CDN. 
 * Inter, Roboto, Montserrat, Poppins, Open Sans, Lato, Nunito, Raleway, DM Sans, Work Sans, Source Sans 3, Oswald, Playfair Display and Merriweather - SIL Open Font License 1.1, latin and latin-ext subsets packaged from Fontsource (bundled in `assets/vendor/fonts/`, one licence file per family in `assets/vendor/fonts/LICENSES/`).
 
 == Changelog ==
+
+= 1.0.27 =
+* New: A pink dot marks Popup Settings sections, and Layer Settings blocks and tabs, that differ from their defaults.
+* New: Each sign-up now keeps the page it came from, campaign (UTM) values, device, and the consent wording and time. These are stored on your site with the entry.
+* New: Developer hooks for add-ons, covering popup saves, popup views and the consent box.
+* New: Free add-on modules can be installed without a Pro licence.
+* Tweak: Popup Settings section arrows now match the Layer Settings arrows.
 
 = 1.0.26 =
 * New: {{admin-name}} and {{admin-email}} merge tags in the email notification tag menu.

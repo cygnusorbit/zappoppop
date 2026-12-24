@@ -106,6 +106,7 @@ class ZapPopPop_Hooks {
                 'zappoppop_after_save_ab_campaign'  => 'Fires after an A/B split-testing campaign is created.',
                 'zappoppop_after_delete_ab_campaign'=> 'Fires after an A/B split-testing campaign is removed.',
                 'zappoppop_submission_dispatch'     => 'Fires after a lead is stored and the Notifications module ran; extension modules send their messages here (context).',
+                'zappoppop_popup_saved'             => 'Fires after the builder saved a popup (uid, title, data JSON).',
                 'zappoppop_after_confirmation'      => 'Fires after a Double Opt-In link was confirmed (context).',
             ]
         ];

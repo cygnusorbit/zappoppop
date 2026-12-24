@@ -209,6 +209,8 @@ class ZapPopPop_Ajax_Builder {
             $wpdb->insert($table_name, ['uid' => $uid, 'title' => $title, 'data' => $data_raw, 'status' => ($zappoppop_req_status !== '' ? $zappoppop_req_status : 'publish')], ['%s', '%s', '%s', '%s']);
         }
 
+        do_action('zappoppop_popup_saved', $uid, $title, $data_raw);
+
         /* phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name is built from $wpdb->prefix and every value is prepared */ $zappoppop_saved_status = $wpdb->get_var($wpdb->prepare("SELECT status FROM {$table_name} WHERE uid = %s", $uid));
 
         wp_send_json_success([

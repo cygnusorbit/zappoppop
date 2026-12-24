@@ -187,7 +187,7 @@ class ZapPopPop_Notifications {
         $items = self::get_items($config);
         if (empty($items) || !self::module_active()) { return 0; }
         list($g_email, $g_name) = self::sender();
-        $flat = self::flat($fields);
+        $flat = self::flat(ZapPopPop_Submission_Context::strip($fields));
         foreach (array_keys($flat) as $zappoppop_fk) {
             if ($zappoppop_fk === '_name' || $zappoppop_fk === '_phone' || substr((string) $zappoppop_fk, -5) === '_path') { unset($flat[$zappoppop_fk]); }
         }

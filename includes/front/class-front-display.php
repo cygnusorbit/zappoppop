@@ -78,6 +78,7 @@ class ZapPopPop_Front_Display {
         ];
 
         $runtime_payload = array_merge($runtime_payload, ZapPopPop_Tracking::front_vars());
+        $runtime_payload['page_id'] = is_singular() ? (int) get_queried_object_id() : 0; /* printed with the page, so cached pages keep the right id */
         $runtime_payload = (array) apply_filters('zappoppop_front_vars', $runtime_payload);
         wp_localize_script('zappoppop-front-js', 'zappoppop_front_vars', $runtime_payload);
         wp_localize_script('zappoppop-front-form-js', 'zappoppop_front_vars', $runtime_payload);

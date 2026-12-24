@@ -177,7 +177,10 @@ class ZapPopPop_Tracking {
             $out  = ['success' => false, 'message' => 'rate_limited'];
             $code = 429;
         } else {
-            $out['tracked'] = self::record_impression($uid);
+            $out['tracked'] = self::record_impression($uid, array(
+                'post_id' => ZapPopPop_Submission_Context::post_id(isset($params['post_id']) && is_scalar($params['post_id']) ? $params['post_id'] : 0),
+                'device'  => ZapPopPop_Submission_Context::device(isset($params['device']) && is_scalar($params['device']) ? (string) $params['device'] : ''),
+            ));
         }
         return self::cors(new WP_REST_Response($out, $code));
     }
@@ -192,13 +195,13 @@ class ZapPopPop_Tracking {
         return (bool) $wpdb->get_var($wpdb->prepare("SELECT 1 FROM {$wpdb->prefix}zappoppop_items WHERE uid = %s AND status = 'publish' LIMIT 1", $uid));
     }
 
-    public static function record_impression($uid) {
+    public static function record_impression($uid, array $context = array()) {
         global $wpdb;
         $n = $wpdb->query($wpdb->prepare(
             "UPDATE {$wpdb->prefix}zappoppop_items SET impressions = impressions + 1 WHERE uid = %s AND status = 'publish'", $uid
         ));
         if (!$n) { return false; }
-        do_action('zappoppop_impression_recorded', $uid);
+        do_action('zappoppop_impression_recorded', $uid, array_merge(array('post_id' => 0, 'device' => ''), $context));
         return true;
     }
 

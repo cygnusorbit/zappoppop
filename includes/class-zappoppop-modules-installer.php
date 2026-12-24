@@ -130,6 +130,9 @@ class ZapPopPop_Modules_Installer {
     }
 
     protected static function kind_of($m) {
+        if (apply_filters('zappoppop_module_is_free', false, $m)) {
+            return 'core';
+        }
         return ($m['source'] === 'pro') ? 'pro' : (($m['source'] === 'core') ? 'core' : 'custom');
     }
 
@@ -439,7 +442,7 @@ class ZapPopPop_Modules_Installer {
             /* translators: %s: minimum plugin version */
             return self::err('incompatible', sprintf(__('This module needs ZapPopPop %s or newer.', 'zappoppop'), $m['min_version']));
         }
-        if ($m['source'] === 'pro' && !ZapPopPop_Pro_API::is_licensed()) {
+        if ($m['source'] === 'pro' && !apply_filters('zappoppop_module_is_free', false, $m) && !ZapPopPop_Pro_API::is_licensed()) {
             return self::err('pro_locked', __('Activate your ZapPopPop Pro licence to install this module.', 'zappoppop'));
         }
         $missing = [];

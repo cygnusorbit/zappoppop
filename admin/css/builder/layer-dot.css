@@ -1,0 +1,11 @@
+/* Pink "changed from default" dot on Layer Settings titles and tabs (ZPP_LAYER_DOT) */
+#zappoppop-inspector-drawer .zpp-ls-dot {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: #ec4899;
+    vertical-align: middle;
+}
