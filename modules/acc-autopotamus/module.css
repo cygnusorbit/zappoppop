@@ -1,0 +1,6 @@
+.zappoppop-apot-root .zappoppop-apot-row{display:flex;align-items:center;gap:8px;margin:0 0 8px;}
+.zappoppop-apot-root .zappoppop-apot-row label:not(.zappoppop-toggle-switch){margin:0;cursor:pointer;}
+.zappoppop-apot-root .zappoppop-apot-field{margin:0 0 12px;}
+.zappoppop-apot-root .zappoppop-apot-heading{display:block;margin:0 0 6px;font-weight:600;}
+.zappoppop-apot-root .zappoppop-apot-inactive{display:none;}
+.zappoppop-apot-root .zappoppop-apot-match{height:var(--zpp-h-button,34px);border-radius:var(--zpp-r-button,3px);font-size:var(--zpp-fs-button,13px);font-weight:var(--zpp-fw-button,600);}

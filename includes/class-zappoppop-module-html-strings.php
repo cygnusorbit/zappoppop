@@ -18,7 +18,13 @@ class ZapPopPop_Module_Html_Strings {
             'Add notification' => __('Add notification', 'zappoppop'),
             'After a successful form submission the notification, welcome, thank-you or any other email can be sent. You can customize these emails and use conditional logic.' => __('After a successful form submission the notification, welcome, thank-you or any other email can be sent. You can customize these emails and use conditional logic.', 'zappoppop'),
             'Appear Continuously Every X Hours' => __('Appear Continuously Every X Hours', 'zappoppop'),
+            'Autopotamus is not active' => __('Autopotamus is not active', 'zappoppop'),
+            'Choose where this popup opens on its own. Embed codes, buttons and links work on any page.' => __('Choose where this popup opens on its own. Embed codes, buttons and links work on any page.', 'zappoppop'),
+            'Consent box' => __('Consent box', 'zappoppop'),
             'Delay (seconds)' => __('Delay (seconds)', 'zappoppop'),
+            'Entire Site' => __('Entire Site', 'zappoppop'),
+            'Mail lists' => __('Mail lists', 'zappoppop'),
+            'Match fields' => __('Match fields', 'zappoppop'),
             'No display trigger is on. The popup stays hidden until a button, link or the JS API opens it, unless another trigger module opens it.' => __('No display trigger is on. The popup stays hidden until a button, link or the JS API opens it, unless another trigger module opens it.', 'zappoppop'),
             'On Exit Intent' => __('On Exit Intent', 'zappoppop'),
             'On Page Load' => __('On Page Load', 'zappoppop'),
@@ -27,8 +33,13 @@ class ZapPopPop_Module_Html_Strings {
             'Opens on every page load, only on pages that contain this popup\'s shortcode or widget code. Not shown anywhere else.' => __('Opens on every page load, only on pages that contain this popup\'s shortcode or widget code. Not shown anywhere else.', 'zappoppop'),
             'Popup All the Time on Page Load' => __('Popup All the Time on Page Load', 'zappoppop'),
             'Repeat every (hours)' => __('Repeat every (hours)', 'zappoppop'),
+            'Save the popup first, then press Match fields.' => __('Save the popup first, then press Match fields.', 'zappoppop'),
             'Scroll Depth Trigger (%)' => __('Scroll Depth Trigger (%)', 'zappoppop'),
+            'Select Page or Post' => __('Select Page or Post', 'zappoppop'),
+            'Send sign-ups to Autopotamus' => __('Send sign-ups to Autopotamus', 'zappoppop'),
             'Sensitivity Threshold (px top)' => __('Sensitivity Threshold (px top)', 'zappoppop'),
+            'Show On' => __('Show On', 'zappoppop'),
+            'The checkbox a visitor ticks to agree to emails.' => __('The checkbox a visitor ticks to agree to emails.', 'zappoppop'),
         );
     }
 }

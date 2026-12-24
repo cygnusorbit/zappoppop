@@ -5,7 +5,7 @@ Tags: popup, modal, popup builder, optin, lead generation
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.27
+Stable tag: 1.0.28
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,11 @@ ZapPopPop makes no outgoing request on its own and loads no scripts from a CDN. 
 * Inter, Roboto, Montserrat, Poppins, Open Sans, Lato, Nunito, Raleway, DM Sans, Work Sans, Source Sans 3, Oswald, Playfair Display and Merriweather - SIL Open Font License 1.1, latin and latin-ext subsets packaged from Fontsource (bundled in `assets/vendor/fonts/`, one licence file per family in `assets/vendor/fonts/LICENSES/`).
 
 == Changelog ==
+
+= 1.0.28 =
+* New: Autopotamus module built in. Send popup sign-ups to your Autopotamus lead list on the same site, with mail lists, field matching, consent and double opt-in. It is off for each popup until you switch it on.
+* New: If the separate ZapPopPop - Autopotamus plugin is active, the built-in module steps aside so no sign-up is sent twice.
+* Tweak: Added missing Display Triggers labels to the translation list.
 
 = 1.0.27 =
 * New: A pink dot marks Popup Settings sections, and Layer Settings blocks and tabs, that differ from their defaults.

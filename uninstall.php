@@ -55,6 +55,7 @@ if (!function_exists('zappoppop_uninstall_site')) {
         delete_option('zappoppop_modules_orphans');
         delete_option('zappoppop_modules_seeded');
         delete_option('zappoppop_modules_seen'); /* ZAPPOPPOP_MODULE_ADDON_ACTIVE */
+        delete_option('zappoppop_autopotamus_forms');
         delete_option('zappoppop_hidden_presets');
         delete_option('zappoppop_library_categories');
         delete_option('zappoppop_library_cat_aliases');

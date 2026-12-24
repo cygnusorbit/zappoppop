@@ -1,0 +1,21 @@
+{
+    "schema": 1,
+    "slug": "acc-autopotamus",
+    "name": "Autopotamus",
+    "version": "1.0.0",
+    "author": "ZapPopPop",
+    "description": "Send popup sign-ups to Autopotamus leads.",
+    "image": "icon.svg",
+    "category": "marketing",
+    "default_active": false,
+    "order": 190,
+    "on_missing": "skip",
+    "requires": [],
+    "accordion": "accordion.html",
+    "allow_edit": true,
+    "allow_delete": false,
+    "data_keys": ["autopotamus"],
+    "in_use": ["autopotamus.enable"],
+    "min_version": "",
+    "deprecated": false
+}
