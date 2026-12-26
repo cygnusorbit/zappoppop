@@ -1,26 +1,57 @@
+# ZPP_GITIGNORE_P51
+# macOS / Windows
 .DS_Store
 Thumbs.db
-scripts/
+._*
+
+# Editors and tools
+.idea/
+.vscode/
+.claude/
+*.swp
+*~
+
+# Dependencies and local environment
 node_modules/
 /vendor/
-/scripts/
+/bin/
 .wp-env.json
 .wp-env/
+.wp-env.override.json
+.wp-env*
+
+# Local tools and scratch (already tracked files such as .dev/ and scripts/ stay as they are)
+scripts/
 .dev
-.gitignore
-.distignore
-*.bak
-*.bak-layerfx
-*.bak-layerfx1
-*.bak-layerfx2
-*.bak-layerfx3
-*.bak-layerfx4
-*.log
-ref_*/
 .patch-backups/
+_to_delete/
+ref_*/
+__pycache__/
+*.pyc
+.zpp-*
+
+# Backups, logs, temp and patch leftovers
 *.bak
-*.backup-*
-*.guardian.bak
 *.bak-*
 *.bak_*
-.wp-env.override.json
+*.backup-*
+*.guardian.bak
+*.log
+*.tmp
+*.orig
+*.rej
+*.patch
+
+# Archives and release zips (WordPress.org also rejects them inside a plugin)
+*.zip
+*.phar
+*.sh.bak
+*.gz
+*.tgz
+*.rar
+*.tar
+*.7z
+
+# Kept as before
+.gitignore
+.distignore

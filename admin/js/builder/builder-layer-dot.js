@@ -11,11 +11,11 @@
     var IDS = { 'prop-anim-in': 'animIn', 'prop-anim-start': 'animStart', 'prop-anim-duration': 'animDuration', 'prop-anim-delay': 'animDelay', 'prop-gp-required': 'required', 'prop-gp-required-msg': 'requiredMessage', 'prop-gp-autocomplete': 'autocomplete',
         'prop-logic-enabled': 'logicEnabled', 'prop-logic-action': 'logicAction', 'prop-logic-match': 'logicMatch', 'prop-route-value': 'routeValue', 'prop-route-label': 'routeLabel', 'prop-route-blank': 'linkBlank', 'prop-route-nofollow': 'nofollow', 'prop-logic-goto-canvas': 'goto_canvas',
         'prop-default-value': 'defaultValue', 'prop-dynamic-default': 'dynamicDefault', 'prop-dynamic-param': 'paramName', 'prop-readonly': 'readOnly', 'prop-save-to-db': 'saveToDb',
-        'prop-input-mask': 'inputMask', 'prop-validator-equal': 'validatorEqual', 'prop-validator-list': 'validatorList', 'prop-fl-show': 'showFieldLabel', 'prop-fl-color': 'fieldLabelColor', 'prop-size-width': 'width', 'prop-size-height': 'height', 'prop-width': 'width', 'prop-height': 'height' };
+        'prop-input-mask': 'inputMask', 'prop-validator-equal': 'validatorEqual', 'prop-validator-list': 'validatorList', 'prop-fl-show': 'showFieldLabel', 'prop-fl-color': 'fieldLabelColor', 'prop-fl-text-color': 'fieldLabelTextColor', 'prop-fl-pos': 'fieldLabelPosition', 'prop-fs-bg': 'fieldBgColor', 'prop-fs-bd': 'fieldBorderColor', 'prop-fs-ph': 'fieldPlaceholderColor', 'prop-size-width': 'width', 'prop-size-height': 'height', 'prop-width': 'width', 'prop-height': 'height' };
     /* checkbox groups without an id */
     var CLASSES = { 'prop-filter-chk': 'filters', 'prop-validator-chk': 'validators' };
     /* what the Inspector shows when a new layer does not carry the key */
-    var MISSING = { saveToDb: true, logicAction: 'show', logicMatch: 'all', goto_canvas: 2 };
+    var MISSING = { fieldLabelTextColor: '#334155', fieldLabelPosition: 'outside', fieldBgColor: '#ffffff', fieldBorderColor: '#cbd5e1', fieldPlaceholderColor: '#64748b', saveToDb: true, logicAction: 'show', logicMatch: 'all', goto_canvas: 2 };
     var EXTRA = { logic: ['logicEnabled', 'logicRules', 'buttonAction', 'linkUrl'], style: ['textAlign', 'bgOverlays', 'fxTransforms', 'fxFilters'], data: ['defaultValue', 'dynamicDefault', 'paramName', 'readOnly', 'saveToDb'], advanced: ['inputMask', 'errorMessage', 'validators', 'filters'] };
     var cache = {};
 
@@ -194,7 +194,7 @@
         def = defaultsFor(String(el.type || ''));
         if (!def) { return; }
         Array.prototype.forEach.call(d.querySelectorAll('[id^="insp-tab-"]'), function (pane) {
-            var tab = paneTab(pane), any = false, btn;
+            var tab = paneTab(pane), any = false, btn, marks = [], H = window.ZapPopPopSettingDot;
             headers(pane).forEach(function (h) {
                 var diff = blockDiff(h, pane, el, def);
                 paint(h, diff.length > 0);
@@ -203,8 +203,15 @@
             (EXTRA[tab] || []).forEach(function (k) { if (changed(el, def, k)) { any = true; if (report) { report.push(tab + ' tab: ' + k); } } });
             Array.prototype.forEach.call(pane.querySelectorAll('input,select,textarea'), function (n) {
                 var k = keyOf(n);
-                if (k && !otherType(n, pane) && changed(el, def, k, n)) { any = true; if (report) { report.push(tab + ' tab: ' + k); } }
+                var l;
+                if (k && !otherType(n, pane) && changed(el, def, k, n)) {
+                    any = true;
+                    if (report) { report.push(tab + ' tab: ' + k); }
+                    l = H && H.labelOf(n, pane);
+                    if (l && marks.indexOf(l) === -1) { marks.push(l); }
+                }
             });
+            if (H) { H.sync(pane, marks); }
             btn = d.querySelector('[data-tab="' + tab + '"], [data-target="insp-tab-' + tab + '"], [data-insp-tab="' + tab + '"]');
             if (btn) { paint(btn, any); }
         });

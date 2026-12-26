@@ -1,0 +1,12 @@
+/* ZPP_SETTING_DOT: the individual setting that differs from the default */
+#zappoppop-settings-drawer .zpp-set-dot,
+#zappoppop-inspector-drawer .zpp-set-dot {
+    display: inline-block;
+    flex: none;
+    width: 5px;
+    height: 5px;
+    margin-left: 5px;
+    border-radius: 50%;
+    background: #ec4899;
+    vertical-align: middle;
+}

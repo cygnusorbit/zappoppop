@@ -328,8 +328,10 @@ class ZapPopPop_Admin_Assets {
             wp_enqueue_script('zappoppop-builder-saved-defaults-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-saved-defaults.js', ['jquery', 'zappoppop-builder-core-js', 'zappoppop-builder-settings-js', 'zappoppop-builder-io-js'], self::ver(), true);
             ZapPopPop_Saved_Defaults::enqueue();
             /* ZPP_SECTION_DOT */
+            wp_enqueue_style('zappoppop-builder-setting-dot-css', ZAPPOPPOP_URL . 'admin/css/builder/setting-dot.css', ['zappoppop-builder-css'], self::ver());
+            wp_enqueue_script('zappoppop-builder-setting-dot-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-setting-dot.js', ['wp-i18n'], self::ver(), true);
             wp_enqueue_style('zappoppop-builder-section-dot-css', ZAPPOPPOP_URL . 'admin/css/builder/section-dot.css', ['zappoppop-builder-css'], self::ver());
-            wp_enqueue_script('zappoppop-builder-section-dot-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-section-dot.js', ['jquery', 'wp-i18n', 'zappoppop-builder-saved-defaults-js'], self::ver(), true);
+            wp_enqueue_script('zappoppop-builder-section-dot-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-section-dot.js', ['jquery', 'wp-i18n', 'zappoppop-builder-saved-defaults-js', 'zappoppop-builder-setting-dot-js'], self::ver(), true);
             $zappoppop_section_keys = array();
             foreach (ZapPopPop_Modules::all() as $zappoppop_section_mod) {
                 $zappoppop_section_keys[$zappoppop_section_mod['slug']] = array_values((array) $zappoppop_section_mod['data_keys']);
@@ -337,7 +339,7 @@ class ZapPopPop_Admin_Assets {
             wp_localize_script('zappoppop-builder-section-dot-js', 'zappoppop_section_keys', $zappoppop_section_keys);
             /* ZPP_LAYER_DOT: pink dot on changed Layer Settings titles */
             wp_enqueue_style('zappoppop-builder-layer-dot-css', ZAPPOPPOP_URL . 'admin/css/builder/layer-dot.css', ['zappoppop-builder-css'], self::ver());
-            wp_enqueue_script('zappoppop-builder-layer-dot-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-layer-dot.js', ['jquery', 'wp-i18n'], self::ver(), true);
+            wp_enqueue_script('zappoppop-builder-layer-dot-js', ZAPPOPPOP_URL . 'admin/js/builder/builder-layer-dot.js', ['jquery', 'wp-i18n', 'zappoppop-builder-setting-dot-js'], self::ver(), true);
             do_action('zappoppop_admin_builder_assets', $builder_payload);
         }
 

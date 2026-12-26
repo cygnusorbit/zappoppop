@@ -6,8 +6,7 @@ if (!defined('ABSPATH')) {
 /**
  * Registers ZapPopPop abilities with the WordPress Abilities API (WordPress 6.9+).
  *
- * Any MCP bridge built on the Abilities API (for example the official WordPress MCP adapter) can then
- * offer them to a connected AI assistant. Every ability runs as the signed-in user and requires
+ * The tools are not offered to MCP bridges by core (the zappoppop_ai_mcp_public filter is false); ZapPopPop Pro turns it on. Every ability runs as the signed-in user and requires
  * manage_options. Nothing here publishes, deletes or changes settings: the only write is creating
  * an INACTIVE draft popup from a validated spec.
  */
@@ -43,7 +42,7 @@ class ZapPopPop_Ai_Abilities {
     protected function meta($readonly, $idempotent) {
         return array(
             'show_in_rest' => true,
-            'mcp'          => array('public' => true, 'type' => 'tool'),
+            'mcp'          => array('public' => (bool) apply_filters('zappoppop_ai_mcp_public', false), 'type' => 'tool'), /* ZPP_AI_MCP_FILTER: off in core; Pro turns it on */
             'annotations'  => array('readonly' => $readonly, 'destructive' => false, 'idempotent' => $idempotent),
         );
     }

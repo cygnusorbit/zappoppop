@@ -2,9 +2,9 @@
 #zappoppop-inspector-drawer .zpp-ls-dot {
     display: inline-block;
     flex: none;
-    width: 8px;
-    height: 8px;
-    margin-left: 8px;
+    width: 5px;
+    height: 5px;
+    margin-left: 5px;
     border-radius: 50%;
     background: #ec4899;
     vertical-align: middle;
